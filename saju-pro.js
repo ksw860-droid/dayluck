@@ -724,6 +724,29 @@
      '{B}는 {A}에게 먼저 마음을 열면 {A}도 부드러워집니다. {A}는 베푸는 만큼 감사도 말로 받으세요.']
   ];
 
+  /* 이름 뒤 조사(은/는, 이/가 …) 받침에 맞게 고르기 */
+  function hasBatchim(s) {
+    if (!s) return false;
+    var c = s.charCodeAt(s.length - 1);
+    if (c < 44032 || c > 55203) return false;
+    return (c - 44032) % 28 !== 0;
+  }
+  function josa(s, pair) {
+    var p = pair.split('/');
+    return s + (hasBatchim(String(s)) ? p[0] : p[1]);
+  }
+  function fillNames(tpl, A, B) {
+    return tpl
+      .replace(/\{A\}\s*는/g, josa(A, '은/는'))
+      .replace(/\{A\}\s*가/g, josa(A, '이/가'))
+      .replace(/\{A\}\s*을/g, josa(A, '을/를'))
+      .replace(/\{A\}/g, A)
+      .replace(/\{B\}\s*는/g, josa(B, '은/는'))
+      .replace(/\{B\}\s*가/g, josa(B, '이/가'))
+      .replace(/\{B\}\s*을/g, josa(B, '을/를'))
+      .replace(/\{B\}/g, B);
+  }
+
   /* 이름 소리 오행(초성 기준) — index.html 의 이름 풀이와 같은 배속 */
   var NAME_CHO = [0, 0, 1, 1, 1, 1, 4, 4, 4, 3, 3, 2, 3, 3, 3, 0, 1, 4, 2];
   var NAME_NOTE = ['각(角)', '치(徵)', '궁(宮)', '상(商)', '우(羽)'];
@@ -832,14 +855,14 @@
     h += '<tr><td class="rowh">띠 · 별자리</td><td>' + ANI[animalOf(A.o)] + '띠 · ' + zA[0] + '</td><td>' + ANI[animalOf(B.o)] + '띠 · ' + zB[0] + '</td></tr>';
     h += '<tr><td class="rowh">일간 기질</td><td style="font-size:10.5px">' + DAY_BRIEF[A.dayStem] + '</td><td style="font-size:10.5px">' + DAY_BRIEF[B.dayStem] + '</td></tr></table></div>';
     h += '<div class="pr-bar" style="margin-top:10px"><span>종합 궁합 · ' + compatTexts(total) + '</span><span class="track"><i class="fill" style="width:' + total + '%"></i></span><b>' + total + '</b></div>';
-    h += '<p class="pr-note">' + lblA + '과 ' + lblB + '의 종합 궁합은 <b>' + total + '점(' + compatTexts(total) + ')</b>입니다. 가장 잘 맞는 영역은 <b>' + best + ' ' + sc[best] + '점</b>, 가장 노력이 필요한 영역은 <b>' + worst + ' ' + sc[worst] + '점</b>이에요.</p></div>';
+    h += '<p class="pr-note">' + (lblA === '나' ? '나와 ' : lblA + '과 ') + lblB + '의 종합 궁합은 <b>' + total + '점(' + compatTexts(total) + ')</b>입니다. 가장 잘 맞는 영역은 <b>' + best + ' ' + sc[best] + '점</b>, 가장 노력이 필요한 영역은 <b>' + worst + ' ' + sc[worst] + '점</b>이에요.</p></div>';
 
     /* ② 일간 오행 25조합 — 감정 · 애정 표현 */
     h += '<div class="pr-sec"><h3>② 일간(천간) 오행 조합 — 감정·애정 표현 <span class="pr-tag gold">정밀</span></h3>';
-    h += '<p class="pr-note" style="margin-top:0">' + dA + '의 일간은 <b>' + stName(A.dayStem) + '(' + EL[eA] + ')</b>, ' + dB + '의 일간은 <b>' + stName(B.dayStem) + '(' + EL[eB] + ')</b>입니다. ' + dA + '에게 ' + dB + '은 <b>' + sipsung(A.dayStem, B.dayStem) + '</b>, ' + dB + '에게 ' + dA + '은 <b>' + sipsung(B.dayStem, A.dayStem) + '</b>의 관계예요.</p>';
+    h += '<p class="pr-note" style="margin-top:0">' + dA + '의 일간은 <b>' + stName(A.dayStem) + '(' + EL[eA] + ')</b>, ' + dB + '의 일간은 <b>' + stName(B.dayStem) + '(' + EL[eB] + ')</b>입니다. ' + dA + '에게 ' + josa(dB, '은/는') + ' <b>' + sipsung(A.dayStem, B.dayStem) + '</b>, ' + dB + '에게 ' + josa(dA, '은/는') + ' <b>' + sipsung(B.dayStem, A.dayStem) + '</b>의 관계예요.</p>';
     h += '<p class="pr-note">' + ELEM_PAIR_25[eA][eB] + '</p>';
-    h += '<p class="pr-note"><b style="color:#f5f3f4">연애 화법</b> — ' + COMM_STYLE[relAB][0].replace(/\{A\}/g, dA).replace(/\{B\}/g, dB) + '</p>';
-    h += '<p class="pr-note">' + COMM_STYLE[relAB][1].replace(/\{A\}/g, dA).replace(/\{B\}/g, dB) + '</p></div>';
+    h += '<p class="pr-note"><b style="color:#f5f3f4">연애 화법</b> — ' + fillNames(COMM_STYLE[relAB][0], dA, dB) + '</p>';
+    h += '<p class="pr-note">' + fillNames(COMM_STYLE[relAB][1], dA, dB) + '</p></div>';
 
     /* ③ 일지 — 생활 리듬 · 갈등 */
     h += '<div class="pr-sec"><h3>③ 배우자 자리(일지) — 합·충·형·파·해 <span class="pr-tag gold">정밀</span></h3>';
@@ -864,7 +887,7 @@
     else if (comp >= 50) balTxt = '서로의 빈 오행이 겹치는 부분이 있습니다. 금전 관리는 규칙이 필요하니 수입·지출을 함께 적어 보세요.';
     else balTxt = '오행 보완이 적은 편이라 재물 감각이 비슷해 함께 과소비하거나 함께 위축되기 쉽습니다. 자동저축처럼 기계화된 규칙이 안전합니다.';
     h += '<p class="pr-note">' + balTxt + '</p>';
-    h += '<p class="pr-note">' + dA + '가 부족한 기운 중 ' + dB + '가 채워 주는 것: <b>' + (fillNamesA.length ? fillNamesA.join(', ') : '없음(이미 균형)') + '</b> · ' + dB + '가 부족한 기운 중 ' + dA + '가 채워 주는 것: <b>' + (fillNamesB.length ? fillNamesB.join(', ') : '없음(이미 균형)') + '</b></p>';
+    h += '<p class="pr-note">' + josa(dA, '이/가') + ' 부족한 기운 중 ' + josa(dB, '이/가') + ' 채워 주는 것: <b>' + (fillNamesA.length ? fillNamesA.join(', ') : '없음(이미 균형)') + '</b> · ' + josa(dB, '이/가') + ' 부족한 기운 중 ' + josa(dA, '이/가') + ' 채워 주는 것: <b>' + (fillNamesB.length ? fillNamesB.join(', ') : '없음(이미 균형)') + '</b></p>';
     h += '<p class="pr-note">나를 돕는 기운(자당) 비율은 ' + dA + ' <b>' + stA.ratio + '%(' + stA.type + ')</b> · ' + dB + ' <b>' + stB.ratio + '%(' + stB.type + ')</b> — ' + (stA.ratio >= 50 && stB.ratio >= 50 ? '둘 다 기운이 있어 주도권을 나누는 규칙이 필요합니다.' : stA.ratio < 50 && stB.ratio < 50 ? '둘 다 부드러워 서로를 의지하는 힘이 강합니다.' : '기운이 넉넉한 쪽이 부드러운 쪽을 받쳐 주는 짝입니다.') + '</p></div>';
 
     /* ⑥ 4영역 궁합 점수 */
@@ -895,7 +918,7 @@
       var lastA = LA[LA.length - 1].e, firstB = LB[0].e, firstA = LA[0].e, lastB = LB[LB.length - 1].e;
       var dName = mod(firstB - lastA, 5);
       var nameRel = dName === 0 ? '같은 기운으로 이어져 닮은 매력이 통합니다' : (dName === 1 || dName === 4) ? '서로 살리는 상생으로 이어져 부르는 소리부터 편안합니다' : '서로 누르는 상극으로 이어져 자극적이지만 조율이 필요합니다';
-      h += '<p class="pr-note">두 이름을 나란히 부르면 ' + dA + '의 끝소리 ' + EL_S[lastA] + ' ↔ ' + dB + '의 첫소리 ' + EL_S[firstB] + ' — <b>' + nameRel + '</b>. ' + dA + '의 첫소리 ' + EL_S[firstA] + '와 ' + dB + '의 끝소리 ' + EL_S[lastB] + '는 ' + ((mod(lastB - firstA, 5) === 1 || mod(lastB - firstA, 5) === 4) ? '서로를 살려 주는 배열' : '서로 다른 결이라 각자 개성이 또렷한 배열') + '입니다.</p>';
+      h += '<p class="pr-note">두 이름을 나란히 부르면 ' + dA + '의 끝소리 ' + EL_S[lastA] + ' ↔ ' + dB + '의 첫소리 ' + EL_S[firstB] + ' — <b>' + nameRel + '</b>. ' + dA + '의 첫소리 ' + josa(EL_S[firstA], '과/와') + ' ' + dB + '의 끝소리 ' + josa(EL_S[lastB], '은/는') + ' ' + ((mod(lastB - firstA, 5) === 1 || mod(lastB - firstA, 5) === 4) ? '서로를 살려 주는 배열' : '서로 다른 결이라 각자 개성이 또렷한 배열') + '입니다.</p>';
     }
     h += '<p class="pr-note"><b style="color:#f5f3f4">' + dA + ' 맞춤 한마디</b> — 용신은 ' + EL[yA.yong] + '. ' + dA + '의 색은 ' + ELEM_GUIDE[yA.yong].color.split(' ')[0] + ', 함께 있으면 좋은 방향은 ' + ELEM_GUIDE[yA.yong].dir + ' 쪽이며, 지치기 쉬운 때는 ' + EL_S[yA.gi] + ' 기운이 강한 곳을 피하세요.</p>';
     h += '<p class="pr-note"><b style="color:#f5f3f4">' + dB + ' 맞춤 한마디</b> — 용신은 ' + EL[yB.yong] + '. ' + dB + '의 색은 ' + ELEM_GUIDE[yB.yong].color.split(' ')[0] + ', 함께 있으면 좋은 방향은 ' + ELEM_GUIDE[yB.yong].dir + ' 쪽이며, 지치기 쉬운 때는 ' + EL_S[yB.gi] + ' 기운이 강한 곳을 피하세요.</p></div>';
