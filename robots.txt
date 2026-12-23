@@ -1,0 +1,5 @@
+# 홍월 사주 · DayLuck (https://dayluck.net)
+User-agent: *
+Allow: /
+
+Sitemap: https://dayluck.net/sitemap.xml
