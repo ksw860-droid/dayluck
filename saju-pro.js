@@ -596,7 +596,7 @@
     return h;
   }
 
-  /* ⑦ 최종 종합 운세 결과 — 오늘의 운세 × 대운 연령대별 흐름 → 최종 총평 */
+  /* ⑦ 총운 리포트 — 총점·별명 · 분야별 점수표 · 뜨끔 7 · 무기/함정 · 승부처 4년 · 최종 결론 */
   var FINAL_REL = ['비겁', '식상', '재성', '관성', '인성'];
   var FINAL_FLOW = [
     '주관과 추진력이 살아나 오늘 할 일에 힘이 실리는',
@@ -605,21 +605,6 @@
     '책임과 규율이 앞서 순서를 정해 하나씩 처리하기 좋은',
     '배움과 도움, 회복이 들어와 묻고 쉬어 가기 좋은'
   ];
-  var FINAL_SS_LINE = {
-    '비견': '내 이름으로 판을 짜는 독립의 힘이 커지는 시기', '겁재': '경쟁과 변화가 치열한 대신 실력과 승부 기운이 남는 시기',
-    '식신': '재능과 표현이 꾸준히 결실로 이어지는 시기', '상관': '틀을 깨는 아이디어와 말발이 빛나는 시기',
-    '편재': '기회와 활동 반경이 넓어지고 돈의 흐름이 커지는 시기', '정재': '안정적으로 쌓아 가는 현실 감각과 살림이 단단해지는 시기',
-    '편관': '책임과 압박이 커지는 대신 실력과 승부 기운이 강해지는 시기', '정관': '명예와 자리가 오르는, 규율과 신뢰가 무기가 되는 시기',
-    '편인': '직관과 전문성이 깊어지며 안팎을 살피게 되는 시기', '정인': '배움과 보살핌, 귀인의 도움이 따르는 시기'
-  };
-  var FINAL_BADGE_LINE = {
-    '도약기': '용신 기운이 힘 있게 받쳐 주는 구간입니다. 배우고 벌여 둔 것을 가장 크게 키워 보세요.',
-    '상승기': '기운이 올라오는 흐름입니다. 새 기회를 향해 한 걸음씩 넓혀 가기 좋습니다.',
-    '결실기': '쌓아 온 것을 알차게 수확하는 시기라 무리한 확장보다 마무리와 관리가 복을 지킵니다.',
-    '안정기': '기복이 적고 균형을 지키는 시기라 기본을 다지며 다음 도약을 준비하기 좋습니다.',
-    '인내기': '기운이 잠시 눌리는 구간이니 지출·보증·무리한 확장을 줄이고 몸과 마음을 돌보세요.',
-    '주의·인내기': '흐름이 눌리는 시기라 큰 베팅은 미루고, 실력을 쌓으며 다음 상승기를 기다리세요.'
-  };
   var FINAL_AREA = {
     '비견': '자기 사업·독립', '겁재': '경쟁·영업·동업',
     '식신': '콘텐츠·기술·교육', '상관': '기획·홍보·창업',
@@ -703,6 +688,372 @@
     return list[0];
   }
 
+  /* ── 총운 리포트 계산 도우미 ── */
+  var VT_SS_ORDER = ['비견', '겁재', '식신', '상관', '편재', '정재', '편관', '정관', '편인', '정인'];
+  var VT_SS_REL = { '비견': 0, '겁재': 0, '식신': 1, '상관': 1, '편재': 2, '정재': 2, '편관': 3, '정관': 3, '편인': 4, '정인': 4 };
+  function vtJit(key, amp) { return (hash(key) % (amp * 2 + 1)) - amp; }
+  function vtPick(arr, key) { return arr[hash(key) % arr.length]; }
+  function vtTier(sc, hi, mid) { return sc >= hi ? 0 : sc >= mid ? 1 : 2; }
+  function vtFit(el, yong) { return el === yong.yong ? 9 : el === yong.hui ? 5 : el === yong.gi ? -9 : 0; }
+  function vtHas(sins, name) { for (var i = 0; i < sins.length; i++) if (sins[i].name === name) return true; return false; }
+  function vtProfile(ch) {
+    var w = {}, rel = [0, 0, 0, 0, 0], tot = 0, i;
+    for (i = 0; i < VT_SS_ORDER.length; i++) w[VT_SS_ORDER[i]] = 0;
+    function add(stemIdx, wt) {
+      var n = sipsung(ch.dayStem, stemIdx);
+      w[n] += wt; rel[VT_SS_REL[n]] += wt; tot += wt;
+    }
+    ch.P.forEach(function (r, i2) {
+      var mult = i2 === 1 ? 1.4 : (i2 === 2 ? 1.1 : 1.0);
+      if (i2 !== 2) add(r[1], mult);
+      JANG[r[2]].forEach(function (jg) { add(jg[0], TIER_W[jg[2]] * mult); });
+    });
+    var sorted = VT_SS_ORDER.slice().sort(function (a, b) { return w[b] - w[a] || VT_SS_ORDER.indexOf(a) - VT_SS_ORDER.indexOf(b); });
+    return {
+      w: w, rel: rel, tot: tot, sorted: sorted, top: sorted[0], second: sorted[1], third: sorted[2],
+      relShare: rel.map(function (v) { return tot ? v / tot * 100 : 0; }),
+      ssShare: (function () { var o = {}; VT_SS_ORDER.forEach(function (n) { o[n] = tot ? w[n] / tot * 100 : 0; }); return o; })()
+    };
+  }
+  var VT_NICK_NOUN = [
+    ['거목', '소나무', '대나무'], ['담쟁이', '화초', '들꽃'], ['태양', '아침 해', '화롯불'], ['등대불', '촛불', '별빛'],
+    ['큰 산', '너른 들판', '옥토'], ['대지', '곡식 밭', '정원'], ['강철 검', '원석', '단검'], ['보검', '보석', '진주'],
+    ['대양', '큰 강', '샘물'], ['빗줄기', '봄비', '이슬']
+  ];
+  var VT_NICK_MOD = {
+    now: ['지금 빛나는', '한창 빛나는'], rise: ['늦게 빛나는', '뒤에서 빛나는', '때를 기다린'],
+    steady: ['흔들리지 않는', '고르게 빛나는'], reborn: ['다시 오르는', '한 번 더 빛나는']
+  };
+  var VT_NICK_PHRASE = {
+    now: ['벌 줄 알고, 누릴 때 크게 누리는 사주', '때를 만나 크게 피어난 사주', '잡은 기회를 끝까지 굳히는 사주'],
+    rise: ['벌 줄 알고, 지키면 크게 되는 사주', '조용히 쌓아 큰그릇이 되는 사주', '서두르지 않을수록 크게 트이는 사주'],
+    steady: ['어느 때나 흔들림 없이 자라는 사주', '한 우물 깊게 파서 크게 거두는 사주', '기복 없이 꾸준히 오르는 사주'],
+    reborn: ['한 번 넘어져도 더 높이 오르는 사주', '위기를 기회로 바꾸는 사주', '다시 일어설 때 가장 강한 사주']
+  };
+  var VT_CAT_TEXT = {
+    money: [
+      ['큰돈이 움직이는 손 — 기회 잡는 눈이 있어요', '버는 힘과 지키는 힘을 함께 갖췄어요', '통장이 두툼해질 재물운, 흐름을 타세요'],
+      ['꾸준히 모으면 단단히 쌓이는 재물운', '버는 만큼 지키면 더 늘어나요', '큰 욕심보다 실속이 맞는 팔자'],
+      ['새는 구멍부터 막으면 돈이 남아요', '들어오는 돈보다 나가는 돈을 조심', '지키는 법을 익히면 후반에 역전해요']
+    ],
+    work: [
+      ['맡으면 키우는 사업 수완 — 승진·확장에 좋아요', '일의 자리가 올라가는 기운, 리더 자리가 어울려요', '추진력과 결단으로 판을 키우는 형'],
+      ['꾸준히 실력을 쌓으면 자리가 따라와요', '맡은 일을 정확히 해내는 신뢰형', '한 우물을 깊게 파면 크게 통해요'],
+      ['한 자리에 뿌리내려야 크게 통해요', '무리한 확장보다 실무 실력이 먼저예요', '전문 기술 한 가지가 가장 안전해요']
+    ],
+    talent: [
+      ['하나를 배우면 열을 아는 재능 — 전수해 보세요', '타고난 감각에 꾸준함까지, 전문가감', '머리와 손이 함께 돌아가는 재능형'],
+      ['배운 것을 꾸준히 굳히면 무기가 돼요', '한 분야를 깊게 파면 두각을 보여요', '감각은 있는데 실전 연습이 보약'],
+      ['재능은 늦게 피어도 끈기로 이기는 형', '한 가지 도구를 깊게 익히면 달라져요', '자격·기술 하나를 확실히 잡으면 힘이 돼요']
+    ],
+    love: [
+      ['인연이 자연스레 따르는 매력, 고백에 좋아요', '머물게 하는 애정운, 표현할수록 깊어져요', '만남과 결혼 모두 좋은 흐름이에요'],
+      ['천천히 알아가는 사이에서 오래가는 인연', '마음만 앞서지 않으면 안정된 관계', '솔직한 표현이 관계를 키워요'],
+      ['서두르지 말고 한 사람을 깊게 보세요', '감정 소비를 줄이면 귀한 인연이 와요', '일과 사랑의 균형, 한 박자 여유를 가져요']
+    ],
+    human: [
+      ['사람 덕이 많아 어디서든 환영받아요', '내 편이 많아지는 시기 — 인맥이 재산이에요', '주변의 도움이 곧 기회로 돌아와요'],
+      ['한두 명의 진심 인연을 귀하게 여기세요', '손해 볼 줄 알면 관계가 오래가요', '조직·모임의 중간에서 빛나요'],
+      ['관계의 기대를 조금만 낮추면 편해져요', '말 한마디의 온도를 높이면 인연이 붙어요', '혼자와 함께의 균형이 필요해요']
+    ],
+    health: [
+      ['오행이 고루 잡혀 회복력이 좋은 체질', '체력이 탄탄 — 규칙적인 운동이 잘 맞아요', '몸과 마음의 균형, 컨디션이 잘 받쳐줘요'],
+      ['수면과 식사를 일정하게 하면 컨디션 좋아요', '과로만 피하면 큰 탈 없이 지나가요', '스트레칭과 산책이 보약이에요'],
+      ['과로·수면 부족 조심 — 검진 한 번 챙기세요', '야식·카페인·무리한 다이어트는 독이에요', '휴식을 캘린더에 먼저 적어 두세요']
+    ],
+    dflow: [
+      ['대운이 밀어주는 시기 — 크게 벌일 때예요', '흐름이 활짝 열려 있어요', '용신이 받쳐 주는 상승 곡선'],
+      ['무난한 흐름 — 기반을 다지기 좋아요', '오르내림이 있지만 회복이 빨라요', '기본을 지키면 결실이 와요'],
+      ['눌리는 구간 — 실력을 쌓고 다음을 준비', '지키고 버티면 다음 상승기가 열려요', '무리한 확장보다 내실을 다질 때예요']
+    ]
+  };
+
+  function vtCategories(ctx, ch, st, yong, dw, ageNow, pr, sins, goldNow, goldBand, spread) {
+    var key = ctx.a + '|' + (ctx.h || '') + '|' + (ctx.gender || '') + '|vt';
+    var ep = st.p, etot = st.total || 1, i;
+    var es = [0, 0, 0, 0, 0];
+    for (i = 0; i < 5; i++) es[i] = ep[i] / etot * 100;
+    var maxEl = 0, minEl = 0;
+    for (i = 1; i < 5; i++) { if (ep[i] > ep[maxEl]) maxEl = i; if (ep[i] < ep[minEl]) minEl = i; }
+    var r = pr.relShare;
+    function has(n) { return vtHas(sins, n); }
+
+    /* 💰 재물 */
+    var wShare = r[2], wEl = yong.idx.wealth;
+    var money = 65 + clamp(wShare * 0.9, 0, 22) + vtFit(wEl, yong) * 0.75 + vtJit(key + 'money', 4);
+    if (st.ratio >= 53) money += 3; else if (st.ratio < 44 && wShare > 22) money -= 6;
+    money = clamp(Math.round(money), 58, 96);
+    var mWhy = '';
+    if (wEl === yong.yong) mWhy = '용신과 맞물려 돈의 길이 활짝 — 굴릴수록 커져요';
+    else if (wShare >= 25 && st.ratio >= 50) mWhy = '재성 풍부 — 벌 줄 알고 지킬 줄 아는 재물복';
+    else if (wShare >= 25) mWhy = '재성은 많지만 체력이 관건 — 지출 통제가 열쇠';
+    else if (wShare < 9) mWhy = '재성은 얇아도 기술·자격으로 버는 쪽이 강해요';
+    var mTier = vtTier(money, 84, 75);
+    var mText = mWhy || vtPick(VT_CAT_TEXT.money[mTier], key + 'm');
+
+    /* 💼 직업·사업 */
+    var oShare = r[3], xShare = r[1];
+    var work = 59 + clamp(oShare * 0.95, 0, 19) + clamp(xShare * 0.4, 0, 8) + vtFit(yong.idx.officer, yong) * 0.7 + vtJit(key + 'work', 4);
+    if (st.ratio >= 55) work += 4; else if (st.ratio < 42) work -= 2;
+    work = clamp(Math.round(work), 58, 96);
+    var wkWhy = '';
+    if (oShare >= 25 && st.ratio >= 50) wkWhy = '관성 탄탄 — 조직·책임의 자리에서 인정받아요';
+    else if (oShare >= 25) wkWhy = '관성은 많지만 압박에 지치기 쉬워 — 실무·내 사업 쪽';
+    else if (oShare < 9 && work < 80) wkWhy = '관성은 얇아도 내 방식대로 크는 쪽이 맞아요';
+    else if (xShare >= 24) wkWhy = '식상이 살아 기획·영업·표현에서 힘이 나요';
+    var wkTier = vtTier(work, 84, 75);
+    var wkText = wkWhy || vtPick(VT_CAT_TEXT.work[wkTier], key + 'w');
+
+    /* 🧠 재능 */
+    var talent = 54 + clamp(xShare * 0.7, 0, 15) + clamp(r[4] * 0.4, 0, 7) + vtJit(key + 'talent', 4);
+    if (has('문창귀인')) talent += 6;
+    if (has('화개살')) talent += 4;
+    if (has('도화살')) talent += 2;
+    talent = clamp(Math.round(talent), 58, 97);
+    var tWhy = '';
+    if (has('문창귀인') && talent >= 78) tWhy = '문창귀인 — 글·말·기획으로 성과를 내는 재능';
+    else if (has('화개살') && talent >= 78) tWhy = '화개가 살아 혼자 깊이 파는 분야에서 빛나요';
+    else if (xShare >= 25) tWhy = '식상이 넘쳐 표현·창작·연구 에너지가 강해요';
+    else if (has('문창귀인')) tWhy = '문창귀인은 있으나 연습이 보약 — 글·말을 꾸준히';
+    var tTier = vtTier(talent, 84, 75);
+    var tText = tWhy || vtPick(VT_CAT_TEXT.talent[tTier], key + 't');
+
+    /* ❤️ 애정 */
+    var targetRel = ctx.gender === 'F' ? 3 : 2;
+    var aEl = targetRel === 3 ? yong.idx.officer : yong.idx.wealth;
+    var aShare = r[targetRel];
+    var love = 60 + clamp(aShare * 1.0, 0, 17) + vtFit(aEl, yong) * 0.5 + vtJit(key + 'love', 4);
+    if (has('도화살')) love += 6;
+    if (has('홍염살')) love += 5;
+    if (has('천을귀인')) love += 2;
+    love = clamp(Math.round(love), 58, 96);
+    var lWhy = '';
+    if (has('도화살') && has('홍염살')) lWhy = '도화·홍염이 함께 — 사람을 끄는 매력이 두 배';
+    else if (has('도화살')) lWhy = '도화살의 매력 — 관심이 자연스레 따르는 사주';
+    else if (has('홍염살')) lWhy = '홍염살의 감성 — 분위기와 진심으로 끌어당겨요';
+    else if (aShare >= 24) lWhy = '이성 인연이 풍부 — 인기가 많은 사주';
+    else if (aShare < 8) lWhy = '인연은 적어도 한 사람에게 깊어지는 형';
+    var lTier = vtTier(love, 84, 75);
+    var lText = lWhy || vtPick(VT_CAT_TEXT.love[lTier], key + 'l');
+
+    /* 🤝 인간관계 */
+    var human = 54 + clamp(r[0] * 0.75, 0, 14) + clamp(r[4] * 0.4, 0, 7) + vtFit(yong.idx.self, yong) * 0.4 + vtJit(key + 'human', 4);
+    if (has('천을귀인')) human += 7;
+    if (has('도화살')) human += 3;
+    if (has('문창귀인')) human += 2;
+    human = clamp(Math.round(human), 58, 96);
+    var hWhy = '';
+    if (has('천을귀인')) hWhy = '천을귀인 — 위기마다 손을 건네는 귀인이 와요';
+    else if (r[0] >= 24) hWhy = '비겁이 강해 동료·친구 인연이 넓어요';
+    else if (r[4] >= 24) hWhy = '인성이 깊어 윗사람·스승의 후원이 따라요';
+    else if (r[0] < 8) hWhy = '소수의 깊은 인연이 더 맞는 형';
+    var hTier = vtTier(human, 84, 75);
+    var hText = hWhy || vtPick(VT_CAT_TEXT.human[hTier], key + 'h');
+
+    /* 🌿 건강관리 */
+    var maxSh = es[maxEl], minSh = es[minEl];
+    var health = 90 - clamp((maxSh - 20) * 0.75, 0, 15) - clamp((20 - minSh) * 0.45, 0, 9) + vtFit(yong.yong, yong) * 0.5 + vtJit(key + 'health', 4);
+    if (st.ratio >= 62) health -= 2; else if (st.ratio < 38) health -= 4;
+    health = clamp(Math.round(health), 58, 96);
+    var heWhy = '';
+    if (maxSh <= 26 && minSh >= 12) heWhy = '오행이 고루 잡혀 회복력이 좋은 체질';
+    else if (maxSh >= 34) heWhy = EL_S[maxEl] + ' 기운 편중 — 생활 리듬을 고르게';
+    else if (minSh <= 4) heWhy = EL_S[minEl] + ' 기운 부족 — 식습관·휴식으로 보충';
+    else if (st.ratio >= 62) heWhy = '기운은 넘치지만 과신이 탈 — 과로 주의';
+    else if (st.ratio < 38) heWhy = '기운이 여린 편 — 과로보다 회복이 먼저';
+    var heTier = vtTier(health, 84, 75);
+    var heText = heWhy || vtPick(VT_CAT_TEXT.health[heTier], key + 'he');
+
+    /* 🍀 대운 흐름 */
+    var curDw = dwAt(dw, ageNow);
+    var fut = dw.list.filter(function (p) { return p.age1 >= ageNow && p.k !== curDw.k; }).sort(function (a, b) { return a.age0 - b.age0; });
+    var n1 = fut[0] || curDw, n2 = fut[1] || n1;
+    var dwRaw = curDw.score * 0.42 + n1.score * 0.26 + n2.score * 0.12 + dw.best.score * 0.20;
+    var dflow = clamp(Math.round(77 + (dwRaw - 70.8) * 1.15 + vtJit(key + 'dw', 3)), 60, 96);
+    var dfWhy = '';
+    if (goldNow) dfWhy = '지금이 황금기 — 흐름을 타면 크게 트여요';
+    else if (goldBand && goldBand.a0 > ageNow) dfWhy = '황금기는 늦게 온다 — 늦게 크게 트이는 형';
+    else if (spread <= 4) dfWhy = '기복 적고 고른 인생 곡선';
+    var dfTier = vtTier(dflow, 84, 75);
+    var dfText = dfWhy || vtPick(VT_CAT_TEXT.dflow[dfTier], key + 'df');
+
+    var cats = [
+      { k: 'money', ic: '💰', label: '재물', score: money, text: mText },
+      { k: 'work', ic: '💼', label: '직업·사업', score: work, text: wkText },
+      { k: 'talent', ic: '🧠', label: '재능', score: talent, text: tText },
+      { k: 'love', ic: '❤️', label: '애정', score: love, text: lText },
+      { k: 'human', ic: '🤝', label: '인간관계', score: human, text: hText },
+      { k: 'health', ic: '🌿', label: '건강관리', score: health, text: heText },
+      { k: 'dflow', ic: '🍀', label: '대운 흐름', score: dflow, text: dfText }
+    ];
+    var raw = money * 0.17 + work * 0.17 + talent * 0.15 + love * 0.12 + human * 0.12 + health * 0.12 + dflow * 0.15;
+    return { cats: cats, raw: raw, maxSh: maxSh, minSh: minSh, maxEl: maxEl, minEl: minEl, es: es };
+  }
+
+  var VT_STEM_TING = [
+    '한 번 세운 원칙은 끝까지 가는 고집. 남들이 ‘유연하게 가자’고 해도 속으로는 ‘내가 맞다’고 참아 온 적 많죠.',
+    '부탁을 거절하지 못해 남의 짐을 대신 들고, 정작 내 필요는 뒤로 미뤄 둔 적이 많아요.',
+    '기분이 얼굴에 그대로 써요. 좋을 땐 폭발적이지만, 서운한 건 말끝에 티가 나서 손해를 봐요.',
+    '겉은 조용한데 속은 누구보다 예민해요. 남들은 모르는 생각을 혼자 밤새 곱씹곤 하죠.',
+    '내가 아니면 안 된다는 책임감에 뭐든 떠맡아요. 도와달라는 한마디가 제일 어렵죠.',
+    '다 챙겨 놓고 혼자 뒤에서 한숨 쉬어요. 드러내지 않고 속으로 삭이는 스타일.',
+    '맺고 끊는 칼 같은 판단. 다만 그 단호함이 가끔 가까운 사람에게 상처가 돼요.',
+    '작은 흠까지 눈에 들어와 완성도를 높이는 대신, 스스로를 남보다 더 혹독하게 채찍질해요.',
+    '생각이 바다처럼 넓어 계획이 계속 커져요. 시작은 거창한데 마무리가 늦어질 때가 있어요.',
+    '눈치가 빨라 상대 기분을 먼저 읽어요. 그래서 하고 싶은 말을 끝까지 삼킨 적이 많아요.'
+  ];
+  var VT_SS_TING = {
+    '비견': '혼자 하는 게 편해서 ‘같이 하자’는 말이 부담스러워요. 고집이 아니라 내 페이스를 지키려는 마음인 걸 주변은 잘 몰라요.',
+    '겁재': '경쟁이 붙으면 물러서지 못해요. 이기고 나서도 마음이 허전할 때가 있죠.',
+    '식신': '내 자식 같은 결과물엔 누구보다 엄격해요. 잘 만들어 놓고도 ‘이 정도로 만족하나’ 하고 한숨 쉬곤 하죠.',
+    '상관': '머리가 칼처럼 좋아 문제를 먼저 찾아내요. 그런데 ‘그래서 네가 뭘 했는데?’ 소리가 들릴까 봐 식은땀 나는 순간이 있어요.',
+    '편재': '눈에 들어오는 기회가 많아 이것저것 벌여요. 그러다 수습이 몰려오는 밤이 한두 번이 아니죠.',
+    '정재': '안정을 위해 참고 버티는 게 습관이 됐어요. 남들이 모르는 지출 걱정을 혼자 해 왔을지도 몰라요.',
+    '편관': '긴장의 끈을 잘 못 놓아요. 쉬어도 쉬는 것 같지 않고, 스트레스를 몸이 먼저 받아요.',
+    '정관': '‘남들은 잘하는데 나는…’ 하고 남과 비교하는 마음이 은근히 있어요. 체면 때문에 힘든 것도 말하지 않죠.',
+    '편인': '생각이 많아 시작 전에 머리로 세 번 접는 경우가 있어요. 완벽해서 놓치면 아쉬움 가득.',
+    '정인': '도와주는 사람이 있어도 ‘민폐 아닐까’ 하고 먼저 사양해요. 베푸는 건 잘해도 받는 건 서툴죠.'
+  };
+  var VT_WEAK_EL_TING = [
+    '목(木)이 얇아 시작하는 힘이 약해요. 마음은 앞서는데 ‘첫발’을 떼는 데 시간이 걸리죠.',
+    '화(火)가 부족해 속마음을 표현하는 게 서툴러요. 좋다고 느껴도 표정이 무덤덤해 오해받아요.',
+    '토(土)가 약해 ‘한 곳에 뿌리내리기’가 어려워요. 새 일이 눈에 들어오면 기존 것을 놓치고 싶어지죠.',
+    '금(金)이 부족해 ‘아니면 아니’라고 칼같이 자르는 게 힘들어요. 미련 때문에 뒤끝이 길어지기도 해요.',
+    '수(水)가 메마른 탓에 휴식·여유가 부족해요. 쉬는 날에도 머리가 일을 놓지 않아요.'
+  ];
+  var VT_DOM_EL_TING = [
+    '목(木)이 넘쳐 고집과 확장욕이 앞서요. 여러 가지를 한꺼번에 벌리다 지쳐요.',
+    '화(火)가 넘쳐 감정 기복·조급함이 올라와요. 한 박자 참는 게 보약이에요.',
+    '토(土)가 넘쳐 걱정·집착이 커요. 안 해도 될 고민을 혼자 끌어안아요.',
+    '금(金)이 넘쳐 날카로움·완벽주의가 과해져요. 자신과 남에게 칼집 없는 말을 던지기 쉬워요.',
+    '수(水)가 넘쳐 생각이 꼬리에 꼬리를 물어요. 결정을 미루다 기회를 흘려보낸 적 있죠.'
+  ];
+  var VT_STR_TING = {
+    '신강': '기운이 강해서 ‘나 혼자 해낼 수 있다’는 자부심이 크죠. 주변 조언을 ‘잔소리’로 들을 때 손해를 봐요.',
+    '중화신강': '강한데 균형도 잡혀 있어 잘 풀리면 오만해지기 쉬워요. ‘이번엔 다를 수도’라는 겸손이 열쇠.',
+    '중화': '어느 쪽으로도 기울지 않아 ‘내 것이 뭐지?’ 하고 정체성을 고민해 본 적 있을 거예요.',
+    '중화신약': '균형은 잡혔는데 기운이 조금 여려서 결단을 남에게 미루는 일이 생겨요.',
+    '신약': '기운이 부드럽고 섬세해 남의 말에 상처받기 쉬워요. ‘내가 너무 예민한가’ 하며 자책하죠.'
+  };
+  var VT_SINSAL_TING = {
+    '도화살': '도화살이 있어 눈에 잘 띄어요. 다만 인기만 좇다가 ‘이게 사랑인가?’ 헷갈릴 때가 있어요.',
+    '역마살': '역마살 때문에 한곳에 있으면 답답해요. 안정을 구해 놓고 마음은 다시 떠나 있죠.',
+    '화개살': '화개살이 있어 혼자만의 시간이 없으면 숨이 막혀요. 남들이 ‘왜 저래’ 하는 생각이 깊어요.',
+    '천을귀인': '천을귀인이 있어 위기 때 도와주는 사람이 나타나요. 다만 그 고마움을 당연하게 여길 때 귀인이 멀어져요.',
+    '문창귀인': '문창귀인이 있어 말·글솜씨가 있으면서도 발표·시험 전에 유독 긴장해요.',
+    '홍염살': '홍염살이 있어 매력과 감성이 넘치지만, 감정이 예민해 좋아하는 사람 앞에서 더 서투르죠.',
+    '양인살': '양인살이 있어 추진력이 칼처럼 날카로워요. 화가 나면 참지 못하고 벼락같이 쏘아붙여요.',
+    '백호대살': '백호대살이 있어 한번 폭발하면 주변이 놀랄 만큼 강해요. 그 기세를 일과 건강으로 돌려야 해요.',
+    '괴강살': '괴강살이 있어 남에게 기대기보다 혼자 해결해요. 그 독한 자립심이 때론 외로움으로 돌아오죠.'
+  };
+  var VT_YONG_TING = [
+    '목(木) 기운이 필요한 사주라 ‘새 시작·배움·성장’이 보약이에요. 사람과 모임, 아침이 운을 열어 줘요.',
+    '화(火) 기운이 필요한 사주라 표현과 햇볕이 보약이에요. 속에 담아 두기보다 밖으로 꺼내야 운이 열려요.',
+    '토(土) 기운이 필요한 사주라 뿌리·안정·정리된 공간이 보약이에요. 식사·수면을 규칙적으로 하면 흐름이 바뀌어요.',
+    '금(金) 기운이 필요한 사주라 결단·정리·규칙이 보약이에요. 끌고 가는 일을 딱 자르는 연습이 개운이에요.',
+    '수(水) 기운이 필요한 사주라 충분한 잠과 유연함이 보약이에요. 밤잠을 줄이면 그만큼 운이 메마르게 느껴질 거예요.'
+  ];
+  function vtTingList(ch, st, yong, pr, sins, key) {
+    var ep = st.p, etot = st.total || 1, i;
+    var es = [0, 0, 0, 0, 0];
+    for (i = 0; i < 5; i++) es[i] = ep[i] / etot * 100;
+    var maxEl = 0, minEl = 0;
+    for (i = 1; i < 5; i++) { if (ep[i] > ep[maxEl]) maxEl = i; if (ep[i] < ep[minEl]) minEl = i; }
+    var c = [];
+    function push(kind, id, w, text) { if (text) c.push({ kind: kind, id: id, w: w + (hash(key + '|' + id) % 500), text: text }); }
+    push('stem', 'stem', 900, VT_STEM_TING[ch.dayStem]);
+    push('ss', 'ss1', 820, VT_SS_TING[pr.top]);
+    push('el', 'weak', 770, VT_WEAK_EL_TING[minEl]);
+    push('str', 'str', 720, VT_STR_TING[st.type]);
+    if (pr.ssShare[pr.second] >= 6) push('ss', 'ss2', 620, VT_SS_TING[pr.second]);
+    if (es[maxEl] >= 26) push('el', 'dom', 650, VT_DOM_EL_TING[maxEl]);
+    push('yong', 'yong', 560, VT_YONG_TING[yong.yong]);
+    sins.forEach(function (s) { if (VT_SINSAL_TING[s.name]) push('sin', 'sin_' + s.name, 680, VT_SINSAL_TING[s.name]); });
+    if (pr.ssShare[pr.third] >= 5 && pr.third !== pr.top && pr.third !== pr.second) push('ss', 'ss3', 420, VT_SS_TING[pr.third]);
+    c.sort(function (a, b) { return b.w - a.w; });
+    var out = [], sinN = 0, ssN = 0;
+    for (i = 0; i < c.length && out.length < 7; i++) {
+      if (c[i].kind === 'sin') { if (sinN >= 2) continue; sinN++; }
+      if (c[i].kind === 'ss') { if (ssN >= 2) continue; ssN++; }
+      out.push(c[i]);
+    }
+    return out;
+  }
+
+  var VT_WEAPON_SS = { '비견': '자기주관', '겁재': '승부욕', '식신': '표현력', '상관': '재치·언변', '편재': '사업감각', '정재': '현실감각', '편관': '돌파력', '정관': '신뢰·명예', '편인': '직관·전문성', '정인': '학습·포용' };
+  var VT_WEAPON_EL = ['성장·기획', '열정·표현', '안정·중재', '결단·정리', '지혜·유연'];
+  var VT_WEAPON_SIN = { '도화살': '매력', '역마살': '활동력', '화개살': '집중력', '천을귀인': '귀인복', '문창귀인': '문재', '홍염살': '감성', '양인살': '추진력', '백호대살': '폭발력', '괴강살': '카리스마' };
+  var VT_TRAP_STR = { '신강': '독주·과신', '중화신강': '오만', '중화': '우유부단', '중화신약': '미루는 버릇', '신약': '눈치·자책' };
+  var VT_TRAP_WEAK = ['시작이 느림', '표현 부족', '뿌리 약함', '끝맺음 약함', '휴식 부족'];
+  var VT_TRAP_DOM = ['일 벌리기', '조급함·기복', '걱정·집착', '날카로움', '생각 과다'];
+  var VT_TRAP_GI = ['충동 확장', '감정 소비', '정체·답답', '완벽 집착', '우유부단'];
+  var VT_TRAP_LOWREL = ['남 눈치', '표현을 참음', '현실 감각 부족', '절제·규율 약함', '휴식·배움 소홀'];
+  function vtWeaponsTraps(st, yong, pr, sins, maxEl, minEl) {
+    var has = function (n) { return vtHas(sins, n); };
+    var wl = [];
+    function wadd(x) { if (x && wl.indexOf(x) < 0 && wl.length < 3) wl.push(x); }
+    wadd(VT_WEAPON_SS[pr.top]);
+    wadd(VT_WEAPON_EL[maxEl]);
+    wadd(VT_WEAPON_SS[pr.second]);
+    ['천을귀인', '문창귀인', '도화살', '화개살', '역마살', '양인살'].forEach(function (n) { if (has(n)) wadd(VT_WEAPON_SIN[n]); });
+    wadd(VT_WEAPON_EL[yong.yong]);
+    var tl = [];
+    function tadd(x) { if (x && tl.indexOf(x) < 0 && tl.length < 3) tl.push(x); }
+    tadd(VT_TRAP_STR[st.type]);
+    tadd(VT_TRAP_WEAK[minEl]);
+    if (pr.maxSh >= 26) tadd(VT_TRAP_DOM[maxEl]); else tadd(VT_TRAP_GI[yong.gi]);
+    var lowRel = 0, i;
+    for (i = 1; i < 5; i++) if (pr.relShare[i] < pr.relShare[lowRel]) lowRel = i;
+    tadd(VT_TRAP_LOWREL[lowRel]);
+    return { weapons: wl, traps: tl };
+  }
+
+  var VT_YEARS = [{ y: 2027, s: 3, b: 7 }, { y: 2028, s: 4, b: 8 }, { y: 2029, s: 5, b: 9 }, { y: 2030, s: 6, b: 10 }];
+  var VT_YEAR_TXT = {
+    '비견': ['내 이름을 걸고 독립·독자 노선을 밀기 좋은 해. 새 간판·새 프로젝트에 도전하세요.', '내 페이스를 지키되 동업·공동 지출은 비율부터 정하세요.', '경쟁심이 과하면 내 편을 잃어요. 단독 승부는 한 박자 미루세요.'],
+    '겁재': ['경쟁에서 이기고 실력이 남는 해. 동료를 가리면 크게 벌어요.', '들어오는 돈보다 나가는 돈을 먼저 점검하세요.', '빌려주기·보증·충동 지출 금지. 사람을 가려야 재물이 지켜져요.'],
+    '식신': ['만들어 둔 재능이 소득으로 꽃피는 해. 결과물을 세상에 보여 주세요.', '하나씩 끝내고 공유하면 기회가 붙어요.', '느긋함이 게으름이 되지 않게 마감을 정해 두세요.'],
+    '상관': ['틀을 깨는 기획·홍보·창업이 통하는 해. 말과 아이디어가 돈이 돼요.', '제안은 좋지만 말이 앞서지 않게 한 박자 늦추세요.', '윗사람·고객과 말다툼 조심. 계약서가 말보다 안전해요.'],
+    '편재': ['새 시장·새 거래가 열리는 해. 기회를 잡는 눈이 빛나요.', '작게 시험하고 키우세요. 잃어도 되는 금액을 먼저 정하세요.', '과욕과 분산이 화를 불러요. 큰 베팅은 쉬어 가세요.'],
+    '정재': ['수입이 차곡차곡 쌓이고 실물 자산이 단단해지는 해.', '고정 지출을 정리하고 수입의 일부를 자동 저축하세요.', '지키는 데 급급하면 기회가 지나가요. 한 번 더 보세요.'],
+    '편관': ['책임이 커지는 만큼 실력이 남는 해. 승부처가 와도 흔들리지 않아요.', '압박 속에서도 우선순위 하나만 잡고 밀고 가세요.', '과로·스트레스·건강 경고. 큰 결정은 한 사람의 조언을 더 들으세요.'],
+    '정관': ['승진·합격·인정이 따르는 해. 공식 석상에서 정면승부하세요.', '규율과 서류, 계약 확인에서 이기는 해예요.', '체면·형식에 매이기 쉬워요. 내 실속을 먼저 챙기세요.'],
+    '편인': ['직관이 예리해지는 해. 공부·자격·새 전문성으로 갈아타기 좋아요.', '아이디어는 노트에 적고, 실행은 하루 하나만 옮기세요.', '생각만 많아지고 실행이 늦어요. 몸을 먼저 움직이세요.'],
+    '정인': ['배움·자격·귀인의 도움이 따르는 해. 시험·면접·발표에 좋아요.', '선배·스승의 조언이 길을 밝혀 줘요. 문서를 꼼꼼히 챙기세요.', '도움을 기다리다 미루는 습관이 들 수 있어요. 먼저 손을 내밀세요.']
+  };
+  function vtYears(ch, yong, key) {
+    return VT_YEARS.map(function (Y) {
+      var ss = sipsung(ch.dayStem, Y.s), eS = Math.floor(Y.s / 2), eB = BEL[Y.b], adj = 0;
+      if (yong.yong === eS) adj += 8; else if (yong.hui === eS) adj += 4; else if (yong.gi === eS) adj -= 8;
+      if (yong.yong === eB) adj += 8; else if (yong.hui === eB) adj += 4; else if (yong.gi === eB) adj -= 8;
+      var score = clamp(Math.round(SS_BASE[ss] + adj + 5 + vtJit(key + 'yr' + Y.y, 4)), 48, 96);
+      var tier = vtTier(score, 78, 67);
+      return { y: Y.y, s: Y.s, b: Y.b, ss: ss, score: score, tier: tier, gz: STEM[Y.s] + BR[Y.b], gzH: STEM_H[Y.s] + BR_H[Y.b], text: VT_YEAR_TXT[ss][tier] };
+    });
+  }
+
+  var VT_SS_TODO = {
+    '비견': '내 이름으로 독립·새 판 벌이기', '겁재': '동료와 선의의 경쟁 붙이기', '식신': '만든 결과물을 세상에 공개하기', '상관': '틀을 바꾸는 제안을 글로 남기기',
+    '편재': '작은 돈으로 새 시장 시험하기', '정재': '수입 10% 자동 저축 시작하기', '편관': '체력·건강 검진부터 챙기기', '정관': '자격·계약·서류를 정면으로 챙기기',
+    '편인': '전문 자격·공부로 무기 만들기', '정인': '스승·멘토에게 배움을 요청하기'
+  };
+  var VT_STEM_QUOTE = [
+    '뿌리 깊은 나무는 바람에 꺾이지 않습니다. 때가 오면 당신은 숲이 됩니다.',
+    '유연한 풀은 거센 바람도 이깁니다. 부드러움이 당신의 가장 단단한 힘입니다.',
+    '해는 구름 뒤에서도 언제나 빛납니다. 당신은 이기는 자리에 태어난 사람입니다.',
+    '한 점 촛불이 어둠을 밝히듯, 작은 성실이 결국 큰 길을 만듭니다.',
+    '우뚝 선 산은 쉽게 움직이지 않아도, 그 자리로 사람을 품습니다.',
+    '기름진 밭은 때를 만나 반드시 결실을 냅니다. 지금 쌓는 것이 다음 계절의 곡식입니다.',
+    '단단한 쇠일수록 오래 벼린 뒤에야 진짜 검의 빛이 납니다. 당신의 때는 반드시 옵니다.',
+    '흙 속 보석은 빛을 감춘 만큼, 꺼내는 순간 세상이 놀랄 만큼 빛납니다.',
+    '큰 강은 굽어 흘러도 결국 바다에 닿습니다. 방향만 잃지 않으면 당신이 이깁니다.',
+    '이슬이 모여 강이 되고 강물이 바다를 채웁니다. 작은 꾸준함이 당신의 가장 큰 무기입니다.'
+  ];
+  var VT_FLOW_LEAD = {
+    now: '지금이 당신의 계절이다 — ', rise: '기다림은 준비다 — ',
+    steady: '흔들리지 않는 것이 가장 강하다 — ', reborn: '다시 오르는 사람이 결국 가장 높이 선다 — '
+  };
+
   function secFinalSummary(ctx, ch, st, yong, dw) {
     var t = todayObj(), tDate = { y: t.y, m: t.m, d: t.d };
     var ageNow = ageAtDate(ch, tDate), krAge = t.y - ch.o.y + 1;
@@ -744,11 +1095,6 @@
 
     /* 오늘의 운세 한 줄 */
     var tier = tScore >= 80 ? '매우 좋은 흐름' : tScore >= 70 ? '순조로운 흐름' : tScore >= 60 ? '무난한 흐름' : tScore >= 50 ? '균형을 다져야 할 흐름' : '한 박자 쉬어 가야 할 흐름';
-    var eS = Math.floor(tgS / 2), eB = BEL[tgB], adj = 0;
-    if (yong.yong === eS) adj += 1; else if (yong.gi === eS) adj -= 1;
-    if (yong.yong === eB) adj += 1; else if (yong.gi === eB) adj -= 1;
-    var elNote = adj > 0 ? '오늘 일진은 용신 ' + EL_S[yong.yong] + ' 기운을 받쳐 주는 날입니다.' : adj < 0 ? '오늘 일진에는 기신 ' + EL_S[yong.gi] + ' 기운이 섞여 있어 큰 결정은 한 박자 천천히 하는 게 좋습니다.' : '오늘 일진은 내 사주와 무난하게 흐르는 날입니다.';
-    var todayNote = FINAL_FLOW[rel] + ' 날입니다. ' + elNote + ' 오늘 리포트 점수 ' + tScore + '점을 출발점으로 삼고, 평생 대운의 흐름을 함께 보았습니다.';
 
     /* 최종 종합 결론 */
     var todayPart = '오늘의 운세는 ' + tScore + '점의 ' + tier + '(' + FINAL_REL[rel] + ' 기운)';
@@ -771,7 +1117,6 @@
     /* 최종 등급 · 키워드 */
     var bandAvg = Math.round(bands.reduce(function (s, b) { return s + b.score; }, 0) / bands.length);
     var overall = Math.round(goldBand.score * 0.45 + goldDw.score * 0.15 + bandAvg * 0.25 + tScore * 0.15);
-    var grade = overall >= 88 ? 'S+' : overall >= 80 ? 'S' : overall >= 73 ? 'A+' : overall >= 65 ? 'A' : overall >= 57 ? 'B+' : 'B';
     var spread = bestScore - worstScore;
     var kw;
     if (spread <= 4) kw = '고른 흐름 · 안정 성장형';
@@ -779,52 +1124,112 @@
     else if (goldBand.a0 > ageNow) kw = '인내 후 대성 · ' + (yong.strong ? '후반 도약형' : '지혜 결실형');
     else kw = '경험을 딛고 다시 오르는 형';
 
-    /* 조심할 시기 · 개운 습관 */
-    var cautionKey = dwBandWord(cautionDw) + '(' + cautionDw.age0 + '~' + cautionDw.age1 + '세) ' + gzOf(cautionDw) + ' ' + cautionDw.ss + ' 대운 — ' +
-      (cautionDw.score <= 60 ? '큰 지출·보증·무리한 확장은 미루고, 건강 검진과 비상금으로 몸과 살림을 먼저 챙기세요.' : cautionDw.score <= 68 ? '지출과 감정 기복을 조절하며 한 박자 천천히, 실력을 쌓는 데 집중하세요.' : '유난히 눌리는 구간은 아니니 교만해지지 말고 기본과 건강을 꾸준히 챙기세요.');
-    var yg = ELEM_GUIDE[yong.yong];
-    var habit1 = yg.habit.split(',')[0].trim();
-    var habitKey = habit1 + ' — ' + yg.color.split(' (')[0] + ' 색 소품을 곁들이고 ' + yg.time + '에 잠깐이라도 나를 돌보는 습관';
+    /* ── 총운 리포트: 점수표 · 별명 · 뜨끔 7 · 무기/함정 · 승부처 ── */
+    var key = ctx.a + '|' + (ctx.h || '') + '|' + (ctx.gender || '') + '|vt';
+    var prSs = vtProfile(ch), sins = sinsal(ch);
+    var catsRes = vtCategories(ctx, ch, st, yong, dw, ageNow, prSs, sins, goldNow, goldBand, spread);
+    var cats = catsRes.cats;
+    var maxEl = catsRes.maxEl, minEl = catsRes.minEl, maxSh = catsRes.maxSh, minSh = catsRes.minSh;
+    var total = clamp(Math.round(81.5 + (catsRes.raw - 78) * 2.4 + vtJit(key + 'total', 2)), 64, 94);
+    var grade = total >= 90 ? 'S+' : total >= 85 ? 'S' : total >= 78 ? 'A+' : total >= 71 ? 'A' : 'B+';
+
+    /* 별명 한 줄: 일간 10천간 × 신강/신약 × 대운 흐름 */
+    var vtFlow;
+    if (spread <= 4) vtFlow = 'steady';
+    else if (goldNow) vtFlow = 'now';
+    else if (goldBand.a0 > ageNow) vtFlow = 'rise';
+    else vtFlow = 'reborn';
+    var strCls = (st.type === '신강' || st.type === '중화신강') ? 0 : (st.type === '신약') ? 2 : 1;
+    var nickNoun = VT_NICK_NOUN[ch.dayStem][strCls];
+    var nickMod = vtPick(VT_NICK_MOD[vtFlow], key + 'nm');
+    var nickPhrase = vtPick(VT_NICK_PHRASE[vtFlow], key + 'np');
+    var nick = '“' + nickMod + ' ' + nickNoun + '형: ' + nickPhrase + '”';
+
+    var wt = vtWeaponsTraps(st, yong, { top: prSs.top, second: prSs.second, relShare: prSs.relShare, maxSh: maxSh }, sins, maxEl, minEl);
+    var tings = vtTingList(ch, st, yong, prSs, sins, key);
+    var years = vtYears(ch, yong, key);
+    var bestY = years[0], cautY = years[0];
+    years.forEach(function (x) { if (x.score > bestY.score) bestY = x; if (x.score < cautY.score) cautY = x; });
+
+    /* 할 것 · 피할 것 · 행운 · 한마디 */
+    var yg = ELEM_GUIDE[yong.yong], giG = ELEM_GUIDE[yong.gi];
+    var h1 = yg.habit.split(',')[0].trim();
+    var todos = [
+      h1 + ' — 매일 작게라도 실천하는 개운 습관',
+      '행운 색 ' + yg.color.split(' (')[0] + ' 소품을 곁들이기',
+      bestY.y + '년(' + bestY.ss + ') — ' + VT_SS_TODO[bestY.ss]
+    ];
+    var avoids = [
+      EL_S[yong.gi] + ' 기운 과다 — ' + giG.color.split(' (')[0] + ' 계열·' + giG.dir + ' 방향 장시간 체류',
+      (function () {
+        var m = { '신강': '혼자 결정하고 밀어붙이는 독주', '중화신강': '잘 풀릴 때 오만해지기', '중화': '결정을 미루는 우유부단', '중화신약': '중요한 일을 뒤로 미루는 버릇', '신약': '남 눈치 보며 자책하기' };
+        return m[st.type] || '무리한 확장';
+      })(),
+      cautY.y + ' ' + cautY.gz + '년(' + cautY.score + '점) — ' + (cautY.score <= 62 ? '큰 베팅·보증·무리한 확장' : cautY.score <= 74 ? '지출 확대와 감정적 결정' : '기본과 건강을 소홀히 하기')
+    ];
+    var luckyLine = '색상 ' + yg.color.split(' (')[0] + ' · 방위 ' + yg.dir + ' · 숫자 ' + LUCKY_NUM[yong.yong][0] + '·' + LUCKY_NUM[yong.hui][1];
+    var handi = (VT_FLOW_LEAD[vtFlow] || '') + VT_STEM_QUOTE[ch.dayStem];
 
     var h = '';
     h += '<div class="pr-sec pr-final" id="pr-final-summary">';
-    h += '<div class="pr-final-kicker">FINAL SUMMARY · 인생 총정리</div>';
-    h += '<h3>⑦ 최종 종합 운세 결과 <span class="pr-tag gold">최종</span></h3>';
-    h += '<p class="pr-final-age-line">만 ' + ageNow + '세(한국 나이 ' + krAge + '세) · 지금 ' + (curBand ? '<b>' + curBand.label + '</b> 구간' : '구간') + '을 지나는 중</p>';
+    h += '<div class="pr-final-kicker">TOTAL FORTUNE REPORT · 총운 리포트</div>';
+    h += '<h3>⑦ 최종 종합 운세 결과 <span class="pr-tag gold">총운</span></h3>';
+    h += '<p class="pr-final-age-line">만 ' + ageNow + '세(한국 나이 ' + krAge + '세) · 지금 ' + (curBand ? '<b>' + curBand.label + '</b>' : '구간') + ' 구간을 지나는 중</p>';
 
-    h += '<div class="pr-final-today"><div class="pr-final-score"><b>' + tScore + '</b><span>점</span><em>오늘</em></div>';
-    h += '<div class="pr-final-today-txt"><b>' + STEM[tgS] + BR[tgB] + '일(' + STEM_H[tgS] + BR_H[tgB] + ') · ' + FINAL_REL[rel] + ' 기운</b><span>' + esc(todayNote) + '</span></div></div>';
+    /* 1. 총점 + 별명 */
+    h += '<div class="pr-vt-hero"><div class="pr-vt-hero-top"><span class="pr-vt-hero-lb">🏆 총점</span><span class="pr-vt-hero-score"><b>' + total + '</b>점<em> / 100</em></span><span class="pr-vt-grade">' + grade + '</span></div>';
+    h += '<div class="pr-vt-nick">' + esc(nick) + '</div>';
+    h += '<div class="pr-vt-hero-sub">오늘 ' + STEM[tgS] + BR[tgB] + '일(' + STEM_H[tgS] + BR_H[tgB] + ') · ' + FINAL_REL[rel] + ' 기운 ' + tScore + '점 → 평생 흐름 종합</div>';
+    h += '<div class="pr-vt-kw">🏅 ' + esc(kw) + '</div></div>';
 
-    h += '<div class="pr-final-arrow">오늘의 기운 → 평생 대운 흐름</div><div class="pr-final-bands">';
-    bands.forEach(function (b) {
-      var cls = 'pr-final-band' + (b.cur ? ' cur' : '') + (b.best ? ' best' : '') + (b.worst && !b.best ? ' worst' : '');
-      h += '<div class="' + cls + '"><div class="pr-final-band-head"><b class="pr-final-age">' + b.label + '</b>';
-      if (b.cur) h += '<span class="pr-final-nowtag">현재</span>';
-      if (b.best) h += '<span class="pr-final-startag">★ 황금기</span>';
-      if (b.care && !b.best) h += '<span class="pr-final-care-tag">⚠ 주의 구간</span>';
-      h += '<span class="pr-final-badge ' + b.badgeCls + '">' + b.badge + ' · ' + b.score + '점</span></div>';
-      h += '<div class="pr-final-gj">' + b.dws.map(function (p) { return p.age0 + '~' + p.age1 + '세 ' + gzOf(p) + '(' + p.ss + ')'; }).join(' → ') + '</div>';
-      h += '<div class="pr-final-meter"><i style="width:' + clamp(b.score, 20, 96) + '%"></i></div>';
-      var pref = [];
-      if (b.cur) pref.push('지금 지나는 시기입니다.');
-      if (b.best) pref.push('인생에서 가장 크게 트이는 황금기입니다.');
-      var line = (pref.length ? pref.join(' ') + ' ' : '') + FINAL_SS_LINE[b.dom.ss] + '. ' + FINAL_BADGE_LINE[b.badge];
-      if (cautionDw && cautionDw.k !== goldDw.k && b.a0 <= cautionDw.age0 && cautionDw.age0 <= b.a1) {
-        line += ' 이 가운데 ' + cautionDw.age0 + '~' + cautionDw.age1 + '세 ' + gzOf(cautionDw) + '(' + cautionDw.ss + ') 대운은 특히 신중하게 지나가세요.';
-      }
-      h += '<p class="pr-final-band-p">' + esc(line) + '</p></div>';
+    /* 2. 분야별 점수표 */
+    h += '<div class="pr-vt-h">📊 분야별 점수표</div><div class="pr-vt-cats">';
+    cats.forEach(function (c) {
+      var tc = vtTier(c.score, 84, 75);
+      h += '<div class="pr-vt-cat t' + tc + '"><div class="pr-vt-cat-top"><span class="lb">' + c.ic + ' ' + c.label + '</span><span class="mt"><i style="width:' + c.score + '%"></i></span><span class="sc">' + c.score + '<em>점</em></span></div>';
+      h += '<p class="pr-vt-cat-tx">' + esc(c.text) + '</p></div>';
     });
     h += '</div>';
 
-    h += '<div class="pr-final-verdict"><div class="pr-final-verdict-k">최종 종합 결론</div><p class="pr-final-conclusion">' + esc(conclusion) + '</p></div>';
+    /* 3. 뜨끔할 수 있는 7가지 */
+    h += '<div class="pr-vt-h">😳 뜨끔할 수 있는 7가지</div><ol class="pr-vt-ting">';
+    tings.forEach(function (x, i2) { h += '<li><b>' + (i2 + 1) + '</b><span>' + esc(x.text) + '</span></li>'; });
+    h += '</ol>';
 
-    h += '<div class="pr-final-keys">';
-    h += '<div class="pr-final-medal"><b>' + grade + '</b><div><strong>🏆 ' + esc(kw) + '</strong><span>최종 운세 등급 ' + grade + ' · 종합 ' + overall + '점</span></div></div>';
-    h += '<div class="pr-final-key k-care"><b>⚠️ 가장 조심할 시기</b><p>' + esc(cautionKey) + '</p></div>';
-    h += '<div class="pr-final-key k-habit"><b>✨ 꼭 챙길 개운 습관 1가지</b><p>' + esc(habitKey) + '</p></div>';
+    /* 4. 최고 무기와 최대 함정 */
+    h += '<div class="pr-vt-h">⚖️ 최고 무기와 최대 함정</div><div class="pr-vt-wt">';
+    h += '<div class="pr-vt-wpn"><b>무기 <em>타고난 강점</em></b><div class="pr-vt-chips">' + wt.weapons.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div></div>';
+    h += '<div class="pr-vt-trap"><b>함정 <em>놓치기 쉬운 약점</em></b><div class="pr-vt-chips">' + wt.traps.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div></div>';
     h += '</div>';
-    h += '<p class="pr-final-disc">전통 명리학(십성·대운·용신) 계산을 바탕으로 한 재미·참고용 총평입니다. 건강·투자 등 중요한 결정은 전문가와 상의하세요.</p>';
-    h += '<button type="button" class="pr-final-share" data-pro-action="share">🔗 내 최종 운세 카드 공유하기</button>';
+
+    /* 5. 앞으로의 승부처 2027~2030 + 연령대별 흐름 */
+    h += '<div class="pr-vt-h">📅 앞으로의 승부처 <span>2027 · 2028 · 2029 · 2030년</span></div><div class="pr-vt-years">';
+    years.forEach(function (yr) {
+      var cls = 'pr-vt-year' + (yr === bestY ? ' best' : '') + (yr === cautY && bestY !== cautY ? ' care' : '');
+      h += '<div class="' + cls + '"><div class="pr-vt-yh"><b class="yr">' + yr.y + '</b><span class="gz">' + yr.gz + '(' + yr.gzH + ') · ' + yr.ss + '</span><span class="sc">' + yr.score + '<em>점</em></span></div>';
+      h += '<div class="pr-vt-ym"><i style="width:' + clamp(yr.score, 30, 96) + '%"></i></div>';
+      h += '<p>' + esc(yr.text) + '</p></div>';
+    });
+    h += '</div><div class="pr-vt-ybest">🏅 최고의 해 <b>' + bestY.y + ' ' + bestY.gz + ' · ' + bestY.score + '점</b><span>⚠ 조심할 해 <b>' + cautY.y + ' ' + cautY.gz + ' · ' + cautY.score + '점</b></span></div>';
+
+    h += '<div class="pr-vt-h sub">📈 연령대별 흐름</div><div class="pr-vt-ages">';
+    bands.forEach(function (b) {
+      var cls = 'pr-vt-age' + (b.cur ? ' cur' : '') + (b.best ? ' best' : '') + (b.worst && !b.best ? ' worst' : '');
+      h += '<div class="' + cls + '"><span class="lb">' + b.label + (b.cur ? '<em>현재</em>' : '') + '</span>';
+      h += '<span class="mt"><i style="width:' + clamp(b.score, 20, 96) + '%"></i></span>';
+      h += '<span class="bd">' + (b.best ? '★ ' : (b.care && !b.best ? '⚠ ' : '')) + b.badge + ' · ' + b.score + '점</span></div>';
+    });
+    h += '</div>';
+
+    /* 6. 최종 결론 + 한마디 */
+    h += '<div class="pr-vt-h">✅ 최종 결론</div>';
+    h += '<div class="pr-final-verdict"><div class="pr-final-verdict-k">최종 종합 결론</div><p class="pr-final-conclusion">' + esc(conclusion) + '</p></div>';
+    h += '<div class="pr-vt-do ok"><div class="pr-vt-do-h">✔ 할 것</div><ul>' + todos.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+    h += '<div class="pr-vt-do no"><div class="pr-vt-do-h">✘ 피할 것</div><ul>' + avoids.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+    h += '<div class="pr-vt-lucky"><b>🍀 행운 요소</b><span>' + esc(luckyLine) + '</span></div>';
+    h += '<div class="pr-vt-one"><span>한마디</span><p>' + esc(handi) + '</p></div>';
+    h += '<p class="pr-final-disc">' + esc('점수는 사주 해석을 보기 쉽게 매긴 것이니 재미와 참고용으로 보세요.') + ' 건강·투자 등 중요한 결정은 전문가와 상의하세요.</p>';
+    h += '<button type="button" class="pr-final-share" data-pro-action="share">🔗 내 총운 리포트 공유하기</button>';
     h += '</div>';
     return h;
   }
