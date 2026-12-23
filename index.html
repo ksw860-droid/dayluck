@@ -284,6 +284,55 @@ table.pr-guide{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:6
 .pr-share-msg b{color:#ffd479}
 .pr-share-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .pr-share-btns button{padding:10px 18px;border-radius:99px;border:1px solid var(--line);background:#141416;font-size:13px;font-weight:700;color:var(--fg)}
+/* ===== ⑦ 최종 종합 운세 결과 카드 ===== */
+.pr-final{position:relative;overflow:hidden;padding:18px 15px 16px;border-radius:20px;border:1px solid #6d5320;background:radial-gradient(120% 90% at 100% 0%,rgba(255,47,85,.26),transparent 52%),radial-gradient(90% 70% at 0% 100%,rgba(255,212,121,.14),transparent 55%),linear-gradient(155deg,#241b09,#190c10 48%,#101013)}
+.pr-final-kicker{font-size:10px;font-weight:800;letter-spacing:.14em;color:#ffb86b;margin-bottom:2px}
+.pr-final h3{color:#fff}
+.pr-final-age-line{margin:0 0 10px;font-size:11.5px;color:var(--sub)}
+.pr-final-age-line b{color:#ffd479}
+.pr-final-today{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:14px;border:1px solid #5b3a41;background:#101013cc}
+.pr-final-score{flex:0 0 auto;text-align:center;line-height:1;padding-right:12px;border-right:1px solid var(--line)}
+.pr-final-score b{display:inline-block;font-size:32px;font-weight:900;color:#ffd479;letter-spacing:-.02em}
+.pr-final-score span{font-size:12px;color:#ffd479;margin-left:1px}
+.pr-final-score em{display:block;font-style:normal;font-size:10px;color:var(--sub);margin-top:4px}
+.pr-final-today-txt b{display:block;font-size:13px;color:#f5f3f4}
+.pr-final-today-txt span{display:block;font-size:11px;line-height:1.55;color:var(--sub);margin-top:2px}
+.pr-final-arrow{display:flex;align-items:center;gap:8px;margin:12px 0 6px;font-size:10.5px;font-weight:700;letter-spacing:.04em;color:#ffb86b}
+.pr-final-arrow:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#6d5320,transparent)}
+.pr-final-bands{display:grid;gap:8px}
+.pr-final-band{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#101013}
+.pr-final-band.cur{border-color:#b3394f;box-shadow:0 0 0 1px rgba(255,47,85,.22),0 0 18px rgba(255,47,85,.12);background:linear-gradient(160deg,#221017,#101013)}
+.pr-final-band.best{border-color:#6d5320;background:linear-gradient(160deg,#241b09,#101013)}
+.pr-final-band.best.cur{border-color:#c99a3a}
+.pr-final-band-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pr-final-age{font-size:15px;font-weight:900;letter-spacing:-.01em}
+.pr-final-nowtag{font-size:9.5px;font-weight:800;color:#fff;background:var(--red);border-radius:99px;padding:1px 7px}
+.pr-final-startag{font-size:9.5px;font-weight:800;color:#ffd479;border:1px solid #6d5320;background:#2a2008;border-radius:99px;padding:1px 7px}
+.pr-final-care-tag{font-size:9.5px;font-weight:800;color:#8fc3ef;border:1px solid #23415d;background:#131a26;border-radius:99px;padding:1px 7px}
+.pr-final-badge{margin-left:auto;font-size:10px;font-weight:800;padding:1px 8px;border-radius:99px;white-space:nowrap}
+.pr-final-badge.g-old{background:#2a2008;color:#ffd479;border:1px solid #6d5320}
+.pr-final-badge.g-up{background:#27161b;color:#ff8f6b;border:1px solid #5d2c22}
+.pr-final-badge.g-ok{background:#131f1a;color:#7fd9a8;border:1px solid #23523b}
+.pr-final-badge.g-care{background:#131a26;color:#7fb2d9;border:1px solid #23415d}
+.pr-final-gj{font-size:10.5px;color:var(--sub);margin-top:4px;line-height:1.5}
+.pr-final-meter{height:5px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 2px}
+.pr-final-meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7a1730,#ff2f55,#ffd479)}
+.pr-final-band-p{margin:4px 0 0;font-size:11.5px;line-height:1.6;color:#d9d5da}
+.pr-final-verdict{margin-top:12px;padding:13px 13px 12px;border-radius:16px;border:1px solid #6d5320;background:linear-gradient(160deg,#2a2008,#190c10 70%);position:relative}
+.pr-final-verdict-k{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.08em;color:#1a1207;background:linear-gradient(90deg,#ffd479,#ffb86b);border-radius:99px;padding:2px 9px;margin-bottom:6px}
+.pr-final-conclusion{margin:0;font-size:13.5px;font-weight:700;line-height:1.75;color:#fff;letter-spacing:-.01em}
+.pr-final-keys{display:grid;gap:8px;margin-top:12px}
+.pr-final-medal{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:14px;border:1px solid #6d5320;background:linear-gradient(135deg,#2a2008,#1a0d11 75%)}
+.pr-final-medal>b{flex:0 0 auto;width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;font-size:24px;font-weight:900;color:#1a1207;background:linear-gradient(160deg,#ffe39a,#e0a83a);box-shadow:0 0 16px rgba(255,212,121,.35)}
+.pr-final-medal strong{display:block;font-size:13.5px;color:#fff}
+.pr-final-medal span{display:block;font-size:10.5px;color:var(--sub);margin-top:1px}
+.pr-final-key{padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:#101013}
+.pr-final-key b{display:block;font-size:11.5px;color:#ffd479;margin-bottom:2px}
+.pr-final-key.k-care b{color:#8fc3ef}
+.pr-final-key.k-habit b{color:#7fd9a8}
+.pr-final-key p{margin:0;font-size:12px;line-height:1.6;color:#ece9ee}
+.pr-final-disc{margin:10px 0 0;font-size:10px;line-height:1.55;color:#8b878d}
+.pr-final-share{display:block;width:100%;margin-top:10px;padding:12px 14px;border-radius:99px;border:1px solid #6d5320;background:linear-gradient(90deg,#7a1730,#b3243f);font-size:13.5px;font-weight:800;color:#fff;box-shadow:0 6px 18px rgba(255,47,85,.25)}
 @media (max-width:340px){.lucky-grid{grid-template-columns:1fr}.pr-4,.pr-luck,.pr-time4{grid-template-columns:1fr}}
 /* ===== 인쇄 스타일: PDF 인쇄·저장용 깔끔한 리포트 ===== */
 @media print{
@@ -317,6 +366,14 @@ table.pr-guide{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:6
   .pr-combo-keep b{color:#7a4d00!important}
   .pr-combo-keep p{color:#111!important}
   .pr-combo-table td:last-child{color:#111!important}
+  .pr-final{background:#fff!important;border-color:#bbb!important;color:#111!important}
+  .pr-final-today,.pr-final-band,.pr-final-band.cur,.pr-final-band.best,.pr-final-verdict,.pr-final-medal,.pr-final-key{background:#fff!important;border-color:#ccc!important;color:#111!important;box-shadow:none!important;break-inside:avoid;page-break-inside:avoid}
+  .pr-final-kicker,.pr-final-arrow,.pr-final-age-line b,.pr-final-startag,.pr-final-medal strong,.pr-final-key b,.pr-final-medal span,.pr-final-today-txt b,.pr-final-band-p,.pr-final-conclusion,.pr-final-key p{color:#111!important}
+  .pr-final-score b,.pr-final-score span{color:#7a4d00!important}
+  .pr-final-badge{color:#555!important;background:#fff!important;border-color:#aaa!important}
+  .pr-final-medal>b{color:#111!important;background:#eee!important;box-shadow:none!important}
+  .pr-final-verdict-k{color:#fff!important;background:#7a4d00!important}
+  .pr-final-share{display:none!important}
   h2,h3{page-break-after:avoid}
   a{color:#111!important;text-decoration:none!important}
 }
@@ -375,7 +432,7 @@ table.pr-guide{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:6
 </footer>
 </main>
 <nav aria-label="메뉴" id="nav"></nav>
-<script src="saju-pro.js?v=20261223e"></script>
+<script src="saju-pro.js?v=20261223f"></script>
 <script src="tarot.js?v=20261223"></script>
 <script>
 const $=id=>document.getElementById(id);

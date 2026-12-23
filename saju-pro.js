@@ -596,6 +596,239 @@
     return h;
   }
 
+  /* ⑦ 최종 종합 운세 결과 — 오늘의 운세 × 대운 연령대별 흐름 → 최종 총평 */
+  var FINAL_REL = ['비겁', '식상', '재성', '관성', '인성'];
+  var FINAL_FLOW = [
+    '주관과 추진력이 살아나 오늘 할 일에 힘이 실리는',
+    '표현과 아이디어가 잘 흘러 말과 글로 성과가 나기 좋은',
+    '현실 감각과 재물의 흐름이 움직여 일정과 지출을 정리하기 좋은',
+    '책임과 규율이 앞서 순서를 정해 하나씩 처리하기 좋은',
+    '배움과 도움, 회복이 들어와 묻고 쉬어 가기 좋은'
+  ];
+  var FINAL_SS_LINE = {
+    '비견': '내 이름으로 판을 짜는 독립의 힘이 커지는 시기', '겁재': '경쟁과 변화가 치열한 대신 실력과 승부 기운이 남는 시기',
+    '식신': '재능과 표현이 꾸준히 결실로 이어지는 시기', '상관': '틀을 깨는 아이디어와 말발이 빛나는 시기',
+    '편재': '기회와 활동 반경이 넓어지고 돈의 흐름이 커지는 시기', '정재': '안정적으로 쌓아 가는 현실 감각과 살림이 단단해지는 시기',
+    '편관': '책임과 압박이 커지는 대신 실력과 승부 기운이 강해지는 시기', '정관': '명예와 자리가 오르는, 규율과 신뢰가 무기가 되는 시기',
+    '편인': '직관과 전문성이 깊어지며 안팎을 살피게 되는 시기', '정인': '배움과 보살핌, 귀인의 도움이 따르는 시기'
+  };
+  var FINAL_BADGE_LINE = {
+    '도약기': '용신 기운이 힘 있게 받쳐 주는 구간입니다. 배우고 벌여 둔 것을 가장 크게 키워 보세요.',
+    '상승기': '기운이 올라오는 흐름입니다. 새 기회를 향해 한 걸음씩 넓혀 가기 좋습니다.',
+    '결실기': '쌓아 온 것을 알차게 수확하는 시기라 무리한 확장보다 마무리와 관리가 복을 지킵니다.',
+    '안정기': '기복이 적고 균형을 지키는 시기라 기본을 다지며 다음 도약을 준비하기 좋습니다.',
+    '인내기': '기운이 잠시 눌리는 구간이니 지출·보증·무리한 확장을 줄이고 몸과 마음을 돌보세요.',
+    '주의·인내기': '흐름이 눌리는 시기라 큰 베팅은 미루고, 실력을 쌓으며 다음 상승기를 기다리세요.'
+  };
+  var FINAL_AREA = {
+    '비견': '자기 사업·독립', '겁재': '경쟁·영업·동업',
+    '식신': '콘텐츠·기술·교육', '상관': '기획·홍보·창업',
+    '편재': '사업·유통·재테크', '정재': '재물·관리·부동산',
+    '편관': '직장·승부·전문직', '정관': '직업·명예·조직',
+    '편인': '연구·자격·전문성', '정인': '학문·교육·귀인'
+  };
+  var FINAL_STRENGTH_LINE = {
+    '신강': '스스로 길을 여는 힘이 강해 밀어붙일 때 크게 트입니다.',
+    '중화신강': '밀고 물러설 때를 스스로 고르는 균형이 좋습니다.',
+    '중화': '어느 흐름에도 무난히 적응하는 그릇입니다.',
+    '중화신약': '무리한 확장보다 준비와 협력으로 쌓을 때 크게 결실됩니다.',
+    '신약': '주변의 도움과 배움이 큰 힘이 되는 사주입니다.'
+  };
+  function gzOf(p) { return STEM_H[p.s] + BR_H[p.b]; }
+  function ageAtDate(ch, t) { var o = ch.o; return t.y - o.y - ((t.m < o.m || (t.m === o.m && t.d < o.d)) ? 1 : 0); }
+  function todayReportScore(ctx) { var t = todayObj(); return 58 + hash(String(ctx.a) + t.y + '-' + t.m + '-' + t.d + ctx.id) % 40; }
+  function dwAt(dw, age) {
+    var L = dw.list, i;
+    if (age <= L[0].age0) return L[0];
+    for (i = 0; i < L.length; i++) if (age >= L[i].age0 && age <= L[i].age1) return L[i];
+    return L[L.length - 1];
+  }
+  function finalBandDefs(ageNow) {
+    var d = [];
+    if (ageNow < 10) d.push({ label: '10대 미만', a0: 0, a1: 9 });
+    if (ageNow < 20) d.push({ label: '10대', a0: 10, a1: 19 });
+    d.push({ label: '20대', a0: 20, a1: 29 });
+    d.push({ label: '30대', a0: 30, a1: 39 });
+    d.push({ label: '40대', a0: 40, a1: 49 });
+    d.push({ label: '50대', a0: 50, a1: 59 });
+    d.push({ label: '60대+', a0: 60, a1: 79 });
+    return d;
+  }
+  function buildFinalBands(dw, ageNow) {
+    return finalBandDefs(ageNow).map(function (d) {
+      var sum = 0, n = 0, map = {}, age;
+      for (age = d.a0; age <= d.a1; age++) {
+        var p = dwAt(dw, age);
+        sum += p.score; n++;
+        if (!map[p.k]) map[p.k] = { p: p, yrs: 0 };
+        map[p.k].yrs++;
+      }
+      var arr = Object.keys(map).map(function (k) { return map[k]; });
+      arr.sort(function (x, y) { return y.yrs - x.yrs; });
+      var dws = arr.map(function (x) { return x.p; }).sort(function (x, y) { return x.age0 - y.age0; });
+      var peak = dws.slice().sort(function (x, y) { return y.score - x.score; })[0];
+      var low = dws.slice().sort(function (x, y) { return x.score - y.score; })[0];
+      return {
+        label: d.label, a0: d.a0, a1: d.a1, score: Math.round(sum / n),
+        dom: arr[0].p, dws: dws, peak: peak, low: low,
+        cur: ageNow >= d.a0 && ageNow <= d.a1
+      };
+    });
+  }
+  function finalBandBadge(b) {
+    var sc = b.score;
+    if (sc >= 80 || (b.best && sc >= 76)) return ['도약기', 'g-old'];
+    if (sc >= 72 || (b.best && sc >= 68)) return ['상승기', 'g-up'];
+    if (b.worst && sc <= 66) return ['인내기', 'g-care'];
+    if (sc >= 65) return ['결실기', 'g-ok'];
+    if (sc >= 58) return ['안정기', 'g-ok'];
+    if (sc >= 52) return ['인내기', 'g-care'];
+    return ['주의·인내기', 'g-care'];
+  }
+  function dwBandWord(p) {
+    var d0 = Math.floor(p.age0 / 10) * 10, d1 = Math.floor(p.age1 / 10) * 10;
+    function nm(d) { return d === 0 ? '10대 미만' : d + '대'; }
+    if (d0 === d1) return nm(d0);
+    if (p.age0 % 10 >= 5 && p.age1 % 10 <= 5) return nm(d0) + ' 후반~' + nm(d1) + ' 초반';
+    return nm(d0) + '~' + nm(d1);
+  }
+  function bandPeakDw(b, ageNow) {
+    var list = b.dws.slice().sort(function (x, y) { return y.score - x.score || x.age0 - y.age0; });
+    if (b.cur) { var fut = list.filter(function (p) { return p.age1 >= ageNow; }); if (fut.length) return fut[0]; }
+    return list[0];
+  }
+  function bandCautionDw(b, ageNow) {
+    var list = b.dws.slice().sort(function (x, y) { return x.score - y.score || x.age0 - y.age0; });
+    if (b.cur) { var fut = list.filter(function (p) { return p.age1 >= ageNow; }); if (fut.length) return fut[0]; }
+    return list[0];
+  }
+
+  function secFinalSummary(ctx, ch, st, yong, dw) {
+    var t = todayObj(), tDate = { y: t.y, m: t.m, d: t.d };
+    var ageNow = ageAtDate(ch, tDate), krAge = t.y - ch.o.y + 1;
+    var ti = dayIdx(tDate), tgS = ti % 10, tgB = ti % 12;
+    var rel = todayRel(ch), tScore = todayReportScore(ctx);
+    var bands = buildFinalBands(dw, ageNow), i;
+    var bestScore = -1, worstScore = 999, curBand = null;
+    bands.forEach(function (b) {
+      if (b.score > bestScore) bestScore = b.score;
+      if (b.score < worstScore) worstScore = b.score;
+      if (b.cur) curBand = b;
+    });
+    bands.forEach(function (b) {
+      b.best = (b.score === bestScore);
+      b.worst = (b.score === worstScore);
+      var bd = finalBandBadge(b);
+      b.badge = bd[0]; b.badgeCls = bd[1];
+    });
+    var future = bands.filter(function (b) { return b.a1 >= ageNow; });
+    if (!future.length) future = [bands[bands.length - 1]];
+    var goldBand = future.slice().sort(function (a, b) { return b.score - a.score || a.a0 - b.a0; })[0];
+    var cautionBand = future.slice().sort(function (a, b) { return a.score - b.score || a.a0 - b.a0; })[0];
+    var goldDw = bandPeakDw(goldBand, ageNow), cautionDw = bandCautionDw(cautionBand, ageNow);
+    if (goldDw.k === cautionDw.k && future.length > 1) {
+      var rest = dw.list.filter(function (p) { return p.age1 >= ageNow; });
+      if (rest.length > 1) {
+        goldDw = rest.slice().sort(function (a, b) { return b.score - a.score; })[0];
+        cautionDw = rest.slice().sort(function (a, b) { return a.score - b.score; })[0];
+        goldBand = bands.filter(function (b) { return goldDw.age0 >= b.a0 && goldDw.age0 <= b.a1; })[0] || goldBand;
+        cautionBand = bands.filter(function (b) { return cautionDw.age0 >= b.a0 && cautionDw.age0 <= b.a1; })[0] || cautionBand;
+      }
+    }
+    var goldNow = goldBand.cur, cautionNow = cautionBand.cur;
+    if (cautionBand && cautionDw && cautionBand !== goldBand && !cautionBand.best && cautionDw.score <= 66) {
+      cautionBand.badge = (cautionDw.score <= 55) ? '주의·인내기' : '인내기';
+      cautionBand.badgeCls = 'g-care';
+    }
+    if (cautionBand) cautionBand.care = true;
+
+    /* 오늘의 운세 한 줄 */
+    var tier = tScore >= 80 ? '매우 좋은 흐름' : tScore >= 70 ? '순조로운 흐름' : tScore >= 60 ? '무난한 흐름' : tScore >= 50 ? '균형을 다져야 할 흐름' : '한 박자 쉬어 가야 할 흐름';
+    var eS = Math.floor(tgS / 2), eB = BEL[tgB], adj = 0;
+    if (yong.yong === eS) adj += 1; else if (yong.gi === eS) adj -= 1;
+    if (yong.yong === eB) adj += 1; else if (yong.gi === eB) adj -= 1;
+    var elNote = adj > 0 ? '오늘 일진은 용신 ' + EL_S[yong.yong] + ' 기운을 받쳐 주는 날입니다.' : adj < 0 ? '오늘 일진에는 기신 ' + EL_S[yong.gi] + ' 기운이 섞여 있어 큰 결정은 한 박자 천천히 하는 게 좋습니다.' : '오늘 일진은 내 사주와 무난하게 흐르는 날입니다.';
+    var todayNote = FINAL_FLOW[rel] + ' 날입니다. ' + elNote + ' 오늘 리포트 점수 ' + tScore + '점을 출발점으로 삼고, 평생 대운의 흐름을 함께 보았습니다.';
+
+    /* 최종 종합 결론 */
+    var todayPart = '오늘의 운세는 ' + tScore + '점의 ' + tier + '(' + FINAL_REL[rel] + ' 기운)';
+    var chartPart = stName(ch.dayStem) + ' 일간의 ' + st.type + ' 사주(자당 ' + st.ratio + '%)로 용신은 ' + EL[yong.yong] + ' 기운이며, ' + FINAL_STRENGTH_LINE[st.type];
+    var area = FINAL_AREA[goldDw.ss];
+    var cautionLead = (cautionDw.score >= 68) ? '만 슬기롭게 넘기시면' : '만 잘 버티며 기반을 다지시면';
+    var cautionWord = dwBandWord(cautionDw);
+    var cautionFull = cautionWord + '의 ' + gzOf(cautionDw) + '(' + cautionDw.ss + ') 대운(' + cautionDw.age0 + '~' + cautionDw.age1 + '세)';
+    var goldFull = goldBand.label + '(' + goldDw.age0 + '~' + goldDw.age1 + '세)의 ' + gzOf(goldDw) + '(' + goldDw.ss + ') 대운';
+    var cPref = cautionNow ? '지금 지나고 있는 ' : '앞으로 다가올 ';
+    var conclusion;
+    if (goldBand === cautionBand || goldDw.k === cautionDw.k) {
+      conclusion = todayPart + '이지만, ' + chartPart + ' ' + (goldNow ? '지금 지나고 있는 ' : '종합적으로 보았을 때 ') + goldFull + '에서 ' + area + ' 영역으로 가장 크게 성취할 운세입니다.';
+    } else if (goldNow) {
+      conclusion = todayPart + '이지만, ' + chartPart + ' 지금 지나고 있는 ' + goldFull + '이 가장 크게 트이는 황금기이고, ' + cPref + cautionFull + cautionLead + ' ' + area + ' 영역에서 크게 성취할 운세입니다.';
+    } else {
+      conclusion = todayPart + '이지만, ' + chartPart + ' ' + cPref + cautionFull + cautionLead + ', 종합적으로 보았을 때 ' + goldFull + '에서 ' + area + ' 영역으로 가장 크게 성취할 운세입니다.';
+    }
+
+    /* 최종 등급 · 키워드 */
+    var bandAvg = Math.round(bands.reduce(function (s, b) { return s + b.score; }, 0) / bands.length);
+    var overall = Math.round(goldBand.score * 0.45 + goldDw.score * 0.15 + bandAvg * 0.25 + tScore * 0.15);
+    var grade = overall >= 88 ? 'S+' : overall >= 80 ? 'S' : overall >= 73 ? 'A+' : overall >= 65 ? 'A' : overall >= 57 ? 'B+' : 'B';
+    var spread = bestScore - worstScore;
+    var kw;
+    if (spread <= 4) kw = '고른 흐름 · 안정 성장형';
+    else if (goldNow) kw = '지금이 황금기 · ' + (yong.strong ? '주도 개척형' : '지혜 협력형');
+    else if (goldBand.a0 > ageNow) kw = '인내 후 대성 · ' + (yong.strong ? '후반 도약형' : '지혜 결실형');
+    else kw = '경험을 딛고 다시 오르는 형';
+
+    /* 조심할 시기 · 개운 습관 */
+    var cautionKey = dwBandWord(cautionDw) + '(' + cautionDw.age0 + '~' + cautionDw.age1 + '세) ' + gzOf(cautionDw) + ' ' + cautionDw.ss + ' 대운 — ' +
+      (cautionDw.score <= 60 ? '큰 지출·보증·무리한 확장은 미루고, 건강 검진과 비상금으로 몸과 살림을 먼저 챙기세요.' : cautionDw.score <= 68 ? '지출과 감정 기복을 조절하며 한 박자 천천히, 실력을 쌓는 데 집중하세요.' : '유난히 눌리는 구간은 아니니 교만해지지 말고 기본과 건강을 꾸준히 챙기세요.');
+    var yg = ELEM_GUIDE[yong.yong];
+    var habit1 = yg.habit.split(',')[0].trim();
+    var habitKey = habit1 + ' — ' + yg.color.split(' (')[0] + ' 색 소품을 곁들이고 ' + yg.time + '에 잠깐이라도 나를 돌보는 습관';
+
+    var h = '';
+    h += '<div class="pr-sec pr-final" id="pr-final-summary">';
+    h += '<div class="pr-final-kicker">FINAL SUMMARY · 인생 총정리</div>';
+    h += '<h3>⑦ 최종 종합 운세 결과 <span class="pr-tag gold">최종</span></h3>';
+    h += '<p class="pr-final-age-line">만 ' + ageNow + '세(한국 나이 ' + krAge + '세) · 지금 ' + (curBand ? '<b>' + curBand.label + '</b> 구간' : '구간') + '을 지나는 중</p>';
+
+    h += '<div class="pr-final-today"><div class="pr-final-score"><b>' + tScore + '</b><span>점</span><em>오늘</em></div>';
+    h += '<div class="pr-final-today-txt"><b>' + STEM[tgS] + BR[tgB] + '일(' + STEM_H[tgS] + BR_H[tgB] + ') · ' + FINAL_REL[rel] + ' 기운</b><span>' + esc(todayNote) + '</span></div></div>';
+
+    h += '<div class="pr-final-arrow">오늘의 기운 → 평생 대운 흐름</div><div class="pr-final-bands">';
+    bands.forEach(function (b) {
+      var cls = 'pr-final-band' + (b.cur ? ' cur' : '') + (b.best ? ' best' : '') + (b.worst && !b.best ? ' worst' : '');
+      h += '<div class="' + cls + '"><div class="pr-final-band-head"><b class="pr-final-age">' + b.label + '</b>';
+      if (b.cur) h += '<span class="pr-final-nowtag">현재</span>';
+      if (b.best) h += '<span class="pr-final-startag">★ 황금기</span>';
+      if (b.care && !b.best) h += '<span class="pr-final-care-tag">⚠ 주의 구간</span>';
+      h += '<span class="pr-final-badge ' + b.badgeCls + '">' + b.badge + ' · ' + b.score + '점</span></div>';
+      h += '<div class="pr-final-gj">' + b.dws.map(function (p) { return p.age0 + '~' + p.age1 + '세 ' + gzOf(p) + '(' + p.ss + ')'; }).join(' → ') + '</div>';
+      h += '<div class="pr-final-meter"><i style="width:' + clamp(b.score, 20, 96) + '%"></i></div>';
+      var pref = [];
+      if (b.cur) pref.push('지금 지나는 시기입니다.');
+      if (b.best) pref.push('인생에서 가장 크게 트이는 황금기입니다.');
+      var line = (pref.length ? pref.join(' ') + ' ' : '') + FINAL_SS_LINE[b.dom.ss] + '. ' + FINAL_BADGE_LINE[b.badge];
+      if (cautionDw && cautionDw.k !== goldDw.k && b.a0 <= cautionDw.age0 && cautionDw.age0 <= b.a1) {
+        line += ' 이 가운데 ' + cautionDw.age0 + '~' + cautionDw.age1 + '세 ' + gzOf(cautionDw) + '(' + cautionDw.ss + ') 대운은 특히 신중하게 지나가세요.';
+      }
+      h += '<p class="pr-final-band-p">' + esc(line) + '</p></div>';
+    });
+    h += '</div>';
+
+    h += '<div class="pr-final-verdict"><div class="pr-final-verdict-k">최종 종합 결론</div><p class="pr-final-conclusion">' + esc(conclusion) + '</p></div>';
+
+    h += '<div class="pr-final-keys">';
+    h += '<div class="pr-final-medal"><b>' + grade + '</b><div><strong>🏆 ' + esc(kw) + '</strong><span>최종 운세 등급 ' + grade + ' · 종합 ' + overall + '점</span></div></div>';
+    h += '<div class="pr-final-key k-care"><b>⚠️ 가장 조심할 시기</b><p>' + esc(cautionKey) + '</p></div>';
+    h += '<div class="pr-final-key k-habit"><b>✨ 꼭 챙길 개운 습관 1가지</b><p>' + esc(habitKey) + '</p></div>';
+    h += '</div>';
+    h += '<p class="pr-final-disc">전통 명리학(십성·대운·용신) 계산을 바탕으로 한 재미·참고용 총평입니다. 건강·투자 등 중요한 결정은 전문가와 상의하세요.</p>';
+    h += '<button type="button" class="pr-final-share" data-pro-action="share">🔗 내 최종 운세 카드 공유하기</button>';
+    h += '</div>';
+    return h;
+  }
+
   /* ───── 리포트 도구(인쇄·공유) — 전 기능 100% 무료 ───── */
   function proAdSlot(name) {
     return (typeof G.DAYLUCK_AD_SLOT === 'function') ? G.DAYLUCK_AD_SLOT(name, 'detail') : '';
@@ -617,7 +850,7 @@
     var hText = (ctx.h !== '' && ctx.h != null) ? HOURS_L[Number(ctx.h)] : '태어난 시간 모름';
     var gText = ctx.gender === 'M' ? '남성' : ctx.gender === 'F' ? '여성' : '성별 미입력';
     var metaLine = '생년월일 ' + ctx.a + ' (양력) · ' + hText + ' · ' + gText + ' · 절기 보정 만세력' + (ctx.name ? ' · ' + esc(ctx.name) : '');
-    var body = secSipsung(ch) + secStrength(ch, st, yong) + secMonths2027(ch, yong, months) + proAdSlot('monthly-2027-banner') + secDaewoon(ch, dw) + secToday(tb);
+    var body = secSipsung(ch) + secStrength(ch, st, yong) + secMonths2027(ch, yong, months) + proAdSlot('monthly-2027-banner') + secDaewoon(ch, dw) + secToday(tb) + secFinalSummary(ctx, ch, st, yong, dw);
     return '<section class="pro" id="pro-report">' + heroHTML(meta[1], metaLine) + freePreviewSingle(ch, yong, st) + body + toolsBar() + '</section>';
   }
 
