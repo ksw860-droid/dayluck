@@ -361,7 +361,7 @@ table.pr-guide{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:6
 </footer>
 </main>
 <nav aria-label="메뉴" id="nav"></nav>
-<script src="saju-pro.js?v=20261223"></script>
+<script src="saju-pro.js?v=20261223b"></script>
 <script src="tarot.js?v=20261223"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -414,22 +414,22 @@ function go(v){views.forEach(i=>$(i).hidden=i!==v);syncAdSlots(v);document.query
 function open(id){
  const it=ITEMS.find(i=>i.id===id),two=id==='match';
  $('detail').innerHTML=`<button class="sub" id="back">← 목록으로</button><h2>${it.name}</h2><p class="sub">${it.sub}</p>
- <form class="box" id="f"><label for="nm">${two?'나의 이름':'이름'} (한글, 선택)</label><input id="nm" maxlength="6" autocomplete="off"><label for="hr">태어난 시간 (선택)</label><select id="hr"><option value="">모름</option>${HOURS.map((t,i)=>`<option value="${i}">${t}</option>`).join('')}</select><label for="gn">성별 (선택 · 10년 대운 계산용)</label><select id="gn"><option value="">선택 안 함</option><option value="M">남성</option><option value="F">여성</option></select><label for="a">나의 생년월일 (양력)</label><input id="a" type="date" required min="1920-01-01" max="${today}">${two?`<label for="b">상대의 생년월일 (양력)</label><input id="b" type="date" required min="1920-01-01" max="${today}">`:''}<button class="go">풀이 보기</button></form><div id="out"></div>`;
- $('a').value=get('hw-birth');$('nm').value=get('hw-name');$('hr').value=get('hw-hour');$('gn').value=get('hw-gender');
+ <form class="box" id="f"><label for="nm">${two?'나의 이름':'이름'} (한글, 선택)</label><input id="nm" maxlength="6" autocomplete="off"><label for="hr">태어난 시간 (선택)</label><select id="hr"><option value="">모름</option>${HOURS.map((t,i)=>`<option value="${i}">${t}</option>`).join('')}</select><label for="gn">성별 (선택 · 10년 대운 계산용)</label><select id="gn"><option value="">선택 안 함</option><option value="M">남성</option><option value="F">여성</option></select><label for="a">나의 생년월일 (양력)</label><input id="a" type="date" required min="1920-01-01" max="${today}">${two?`<label for="b">상대의 생년월일 (양력)</label><input id="b" type="date" required min="1920-01-01" max="${today}"><label for="pn">상대방 이름 (한글, 선택)</label><input id="pn" maxlength="6" autocomplete="off">`:''}<button class="go">풀이 보기</button></form><div id="out"></div>`;
+ $('a').value=get('hw-birth');$('nm').value=get('hw-name');$('hr').value=get('hw-hour');$('gn').value=get('hw-gender');if($('pn'))$('pn').value=get('hw-pname');
  $('back').onclick=()=>go('home');
- $('f').onsubmit=e=>{e.preventDefault();put('hw-birth',$('a').value);put('hw-name',$('nm').value.trim());put('hw-hour',$('hr').value);put('hw-gender',$('gn').value);
-  const a=parse($('a').value);let score,body,line;
-  if(two){const b=parse($('b').value),x=animal(a),y=animal(b),d=mod(x-y,12);
-   const six=[[0,1],[2,11],[3,10],[4,9],[5,8],[6,7]].some(p=>x!==y&&p.includes(x)&&p.includes(y));
-   const [zs,zt]=six?[95,'육합으로 서로 빈 곳을 채워 주는 짝입니다.']:d===4||d===8?[92,'삼합으로 지향이 비슷해 함께할 때 힘이 납니다.']:d===6?[58,'충이 있어 끌림만큼 부딪힐 수 있습니다. 대화 규칙을 정해 두세요.']:d===0?[76,'같은 띠라 잘 통하지만 고집도 닮았습니다.']:[72,'무난한 사이로, 쌓아 가는 만큼 깊어집니다.'];
-   const p=sign(a)[2],q=sign(b)[2],good=p===q||['불공기','공기불','흙물','물흙'].includes(p+q);
-   score=Math.round((zs+(good?90:68))/2);line=`${ANI[x]}띠와 ${ANI[y]}띠`;
-   body=`<p>${zt}</p><h3>별자리</h3><p>${sign(a)[0]}와 ${sign(b)[0]}. ${good?'리듬이 잘 맞아 편안합니다.':'속도가 달라 서로의 방식을 배워 가는 사이입니다.'}</p>`;
-  }else{const el=mod(Math.floor((ti%10)/2)-Math.floor((dayIdx(a)%10)/2),5);
-   score=58+hash($('a').value+key+id)%40;line=`${ANI[animal(a)]}띠 · ${sign(a)[0]} · ${STEM[dayIdx(a)%10]}${BR[dayIdx(a)%12]}일생`;
-   body=`<p>${TEXT[id][el]}</p>`}
-  $('out').innerHTML=`<div class="box"><p class="sub">${key} · ${STEM[ti%10]}${BR[ti%12]}일 · ${line}</p><div class="score">${score}점</div>${body}<p class="sub" style="margin:8px 0 0">🎉 완전 무료 · 공유하면 오늘의 운세도 함께 확인할 수 있어요.</p></div>`+adSlot('result-top-banner','detail')+(two?pairRead(a,parse($('b').value))+saju(a,$('hr').value)+nameRead($('nm').value.trim()):deep(id,a,$('nm').value.trim(),$('hr').value))+'<div id="pro-report"></div>'+luckyCard(mod(Math.floor((ti%10)/2)-Math.floor((dayIdx(a)%10)/2),5));
-  if(window.SajuPro)SajuPro.mount($('pro-report'),{id:id,a:$('a').value,b:two?$('b').value:'',name:$('nm').value.trim(),h:$('hr').value,gender:$('gn').value,two:two});
+ $('f').onsubmit=e=>{e.preventDefault();put('hw-birth',$('a').value);put('hw-name',$('nm').value.trim());put('hw-hour',$('hr').value);put('hw-gender',$('gn').value);if(two)put('hw-pname',$('pn').value.trim());
+  const a=parse($('a').value);const el=mod(Math.floor((ti%10)/2)-Math.floor((dayIdx(a)%10)/2),5);
+  if(two){
+   const nmA=$('nm').value.trim(),nmB=$('pn').value.trim();
+   $('out').innerHTML='<div id="pro-report"></div>'+adSlot('result-top-banner','detail')+luckyCard(el);
+   if(window.SajuPro)SajuPro.mount($('pro-report'),{id:'match',a:$('a').value,b:$('b').value,name:nmA,pname:nmB,h:$('hr').value,gender:$('gn').value,two:true});
+   if(typeof syncAdSlots==='function')syncAdSlots('detail');
+   save(it.name,`${nmA||'나'} ♥ ${nmB||'상대방'}의 궁합 리포트`);
+   $('out').scrollIntoView({behavior:'smooth'});return;
+  }
+  const score=58+hash($('a').value+key+id)%40;const line=`${ANI[animal(a)]}띠 · ${sign(a)[0]} · ${STEM[dayIdx(a)%10]}${BR[dayIdx(a)%12]}일생`;const body=`<p>${TEXT[id][el]}</p>`;
+  $('out').innerHTML=`<div class="box"><p class="sub">${key} · ${STEM[ti%10]}${BR[ti%12]}일 · ${line}</p><div class="score">${score}점</div>${body}<p class="sub" style="margin:8px 0 0">🎉 완전 무료 · 공유하면 오늘의 운세도 함께 확인할 수 있어요.</p></div>`+adSlot('result-top-banner','detail')+deep(id,a,$('nm').value.trim(),$('hr').value)+'<div id="pro-report"></div>'+luckyCard(el);
+  if(window.SajuPro)SajuPro.mount($('pro-report'),{id:id,a:$('a').value,b:'',name:$('nm').value.trim(),pname:'',h:$('hr').value,gender:$('gn').value,two:false});
   if(typeof syncAdSlots==='function')syncAdSlots('detail');
   save(it.name,`${score}점 · ${line}`);$('out').scrollIntoView({behavior:'smooth'})};
  go('detail');
@@ -567,7 +567,7 @@ const ANS=['지금 해도 좋아요.','하루만 더 지켜보세요.','작게 �
 $('qf').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();if(!q)return;const a=ANS[hash(q+key)%ANS.length];$('ans').hidden=false;$('ans').textContent=a;save('질문 · '+q,a)};
 $('s').oninput=()=>{const q=$('s').value.trim(),r=ITEMS.filter(i=>(i.cat+i.name+i.sub).includes(q));$('found').innerHTML=r.length?r.map(row).join(''):'<p class="sub">맞는 풀이가 없어요. 사랑이나 운명으로 찾아보세요.</p>';wire($('found'))};
 function renderSaved(){const h=hist();$('history').replaceChildren(...(h.length?h:[{title:'아직 기록이 없어요',text:'풀이를 보면 여기에 쌓입니다.',d:''}]).map(x=>{const d=document.createElement('div');d.className='box';for(const[t,v,c]of[['b',x.title],['p',x.text],['p',x.d,'sub']]){const e=document.createElement(t);e.textContent=v;if(c)e.className=c;d.append(e)}return d}))}
-$('wipe').onclick=()=>{try{localStorage.removeItem('hw-hist');localStorage.removeItem('hw-birth');localStorage.removeItem('hw-name');localStorage.removeItem('hw-hour');localStorage.removeItem('hw-gender');localStorage.removeItem('unse')}catch(e){}renderSaved()};
+$('wipe').onclick=()=>{try{localStorage.removeItem('hw-hist');localStorage.removeItem('hw-birth');localStorage.removeItem('hw-name');localStorage.removeItem('hw-pname');localStorage.removeItem('hw-hour');localStorage.removeItem('hw-gender');localStorage.removeItem('unse')}catch(e){}renderSaved()};
 $('lucky-home').innerHTML=luckyCard();
 /* ---- 광고 슬롯: 승인 전(단위 비어 있음)에는 모두 hidden, 채워지면 해당 화면에서만 표시 ---- */
 function adUnitOn(name){const a=window.DAYLUCK_ADS||{};return !!(a.enabled&&a.client&&a.units&&a.units[name]);}

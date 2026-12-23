@@ -646,6 +646,111 @@
 
   function compatTexts(score) { return score >= 80 ? '최상' : score >= 70 ? '좋음' : score >= 60 ? '무난' : score >= 50 ? '노력' : '주의'; }
 
+  /* 25가지 일간 오행 조합 — 감정 · 애정 표현 관점 (ELEM_PAIR_25[나][상대], 0목 1화 2토 3금 4수) */
+  var ELEM_PAIR_25 = [
+    [
+      '둘 다 목(木) — 곧게 뻗는 성장의 기운이 나란히 서 있습니다. 서로의 성장을 응원하되, 고집이 만나면 둘 다 굽히지 않으니 먼저 한 걸음 양보하는 쪽이 관계를 부드럽게 합니다.',
+      '나의 목(木)이 상대의 화(火)를 지펴 주는 사이 — 내가 먼저 다가가고 표현할수록 상대의 애정이 밝게 타오릅니다. 다만 내가 지치지 않게 받는 것도 연습하세요.',
+      '나의 목(木)이 상대의 토(土)를 파고드는 사이 — 내가 주도권을 쥐기 쉬우니, 상대의 페이스를 묻는 한마디가 관계를 편안하게 만듭니다.',
+      '상대의 금(金)이 나의 목(木)을 다듬는 사이 — 상대의 지적이 성장의 가지치기가 되기도 하지만, 말이 날카로우면 상처가 되니 부드러운 말투를 약속하세요.',
+      '상대의 수(水)가 나의 목(木)을 키워 주는 사이 — 상대 곁에서 마음이 자라고 기대고 싶어집니다. 고마움을 말로 자주 돌려주세요.'
+    ],
+    [
+      '상대의 목(木)이 나의 화(火)를 키워 주는 사이 — 상대가 챙겨 줄수록 내 표현이 밝아집니다. 상대의 수고를 알아봐 주는 한마디를 잊지 마세요.',
+      '둘 다 화(火) — 열정과 표현이 둘 다 뜨겁습니다. 신이 나면 즐겁지만 화가 날 때는 더 뜨거워지니, 불을 식히는 한 박자의 침묵을 규칙으로 정해 보세요.',
+      '나의 화(火)가 상대의 토(土)를 데워 주는 사이 — 내 열정이 상대에게 안정과 결실을 줍니다. 다만 감정을 쏟아내기보다 상대의 속도를 기다려 주세요.',
+      '나의 화(火)가 상대의 금(金)을 녹이는 사이 — 내 말이 상대에겐 강하게 들릴 수 있습니다. 칭찬 세 마디 뒤에 한 마디를 덧붙이는 화법이 좋습니다.',
+      '상대의 수(水)가 나의 화(火)를 차분히 가라앉히는 사이 — 흥분할 때 상대의 한마디가 진정제가 됩니다. 다만 서운함을 쌓지 말고 그때그때 표현하세요.'
+    ],
+    [
+      '상대의 목(木)이 나의 토(土)를 파고드는 사이 — 상대의 제안이 부담으로 느껴질 수 있습니다. 상대는 “왜 그런지”를 함께 설명하면 좋습니다.',
+      '상대의 화(火)가 나의 토(土)를 따뜻하게 데워 주는 사이 — 상대의 열정이 나에게 활력을 줍니다. 고마움을 표현하고 함께 즐거운 일을 만들면 오래갑니다.',
+      '둘 다 토(土) — 넓고 든든해 서로를 편안하게 합니다. 다만 변화를 꺼리는 기색이 겹치면 정체될 수 있으니, 한 달에 한 번은 새로운 시도를 함께 해 보세요.',
+      '나의 토(土)가 상대의 금(金)을 빚어 주는 사이 — 내가 안정된 기반을 만들어 주면 상대의 결단력이 빛납니다. 다만 머리로만 이끌지 말고 마음을 표현하세요.',
+      '나의 토(土)가 상대의 수(水)를 막는 사이 — 내가 중심을 잡으려다 상대의 감정이 고일 수 있습니다. 결론보다 상대의 감정을 먼저 들어 주세요.'
+    ],
+    [
+      '나의 금(金)이 상대의 목(木)을 다듬는 사이 — 내 판단이 상대에겐 통제로 느껴질 수 있습니다. 상대의 의견을 먼저 묻는 습관을 들이세요.',
+      '상대의 화(火)가 나의 금(金)을 녹이는 사이 — 상대의 열기가 내 원칙을 흔들 수 있지만, 한 걸음 유연해지는 쪽이 관계에 도움이 됩니다.',
+      '상대의 토(土)가 나의 금(金)을 만들어 주는 사이 — 상대가 받쳐 줄 때 내 결단이 빛납니다. 무뚝뚝함 대신 감사를 말로 표현하세요.',
+      '둘 다 금(金) — 단단하고 옳고 그름이 분명합니다. 원칙이 같으면 최강의 팀이지만, 둘 다 물러서지 않으면 날이 서니 “오늘은 여기까지” 규칙을 정하세요.',
+      '나의 금(金)이 상대의 수(水)를 흐르게 하는 사이 — 내 결단과 정리가 상대의 감정에 흐름을 줍니다. 다만 상대의 감정을 재단하지 말고 흘려보내 주세요.'
+    ],
+    [
+      '나의 수(水)가 상대의 목(木)을 키워 주는 사이 — 내 포용이 상대의 성장을 돕습니다. 다만 받기만 하는 관계가 되지 않게 바라는 바를 말하세요.',
+      '나의 수(水)가 상대의 화(火)를 누르는 사이 — 내 차분함이 상대의 열정을 꺾지 않도록, 지적 대신 공감을 먼저 건네세요.',
+      '상대의 토(土)가 나의 수(水)를 막는 사이 — 상대의 기준이 나를 답답하게 할 수 있습니다. 다르다는 것을 틀림으로 받지 않도록 대화를 규칙화하세요.',
+      '상대의 금(金)이 나의 수(水)를 불려 주는 사이 — 상대의 단단함이 나에게 방향을 줍니다. 받는 만큼 고마움을 말로 표현하세요.',
+      '둘 다 수(水) — 깊고 유연해 서로의 마음을 잘 읽습니다. 다만 둘 다 흐름에 맡기면 결정이 늦어지니, 기한을 정해 결정하는 습관이 좋습니다.'
+    ]
+  ];
+
+  /* 일지(배우자 자리) 관계 — 생활 리듬 · 갈등 관점 */
+  var BRANCH_DAY_TXT = {
+    yukhap: '일지 육합 — 배우자 자리가 서로 끌어당깁니다. 함께 있으면 편안하고 생활 습관도 자연스럽게 맞아 갑니다. 다만 너무 붙어 있으면 각자의 시간을 잊지 마세요.',
+    samhap: '일지 삼합 — 목표 지향이 비슷해 함께할 때 힘이 배로 납니다. 공동 계획을 세우면 관계가 단단해집니다.',
+    chung: '일지 충 — 정반대의 생활 리듬이 끌림과 동시에 부딪힘을 만듭니다. 돈·집안일·시간 같은 생활 규칙을 글로 정해 두면 충돌이 크게 줄어듭니다.',
+    hyeong: '일지 형 — 서로의 결점을 예민하게 건드리는 관계입니다. 지적할 일은 칭찬 세 마디 뒤에 한 마디로 꺼내세요.',
+    pa: '일지 파 — 작은 오해가 서운함으로 쌓이기 쉽습니다. 사소할 때 바로 말하는 습관이 보약입니다.',
+    hae: '일지 해 — 말하지 않아도 서운함이 스며들 수 있습니다. 짐작 대신 직접 확인하는 대화를 늘리세요.',
+    same: '일지가 같은 지지 — 기질이 닮아 편안하지만 고집도 비슷합니다. 번갈아 양보하는 규칙을 정해 두세요.',
+    none: '일지에 특별한 합충이 없습니다 — 관계의 리듬을 스스로 만들어 가는 짝입니다. 안 맞는 것이 아니라 기본에 충실하면 오래가는 타입입니다.'
+  };
+
+  /* 연지(띠) 관계 — 가족 · 사회 · 장기 미래 관점 */
+  var BRANCH_YEAR_TXT = {
+    yukhap: '띠 육합 — 함께 있으면 주변이 편안해하는 한 쌍입니다. 양가 가족과의 관계도 무난하고, 함께 만든 것을 오래 지키는 힘이 있습니다.',
+    samhap: '띠 삼합 — 큰 목표를 함께 세울 때 시너지가 나는 짝입니다. 여행·사업·집 같은 장기 계획을 함께 세워 보세요.',
+    chung: '띠 충 — 기본 성향이 정반대라 초반엔 낯설 수 있지만, 서로에게 없는 것을 배우게 돕니다. 고집 대결만 피하면 균형 잡힌 짝입니다.',
+    wonjin: '띠 원진 — 사소한 말투에 서운함이 생기기 쉬운 관계입니다. “왜 그렇게 말했어?”보다 “어떻게 들렸어?”를 먼저 물어보세요.',
+    hyeong: '띠 형 — 서로의 생활 기준이 부딪히기 쉽지만, 규칙을 세우면 단단해집니다.',
+    pa: '띠 파 — 오래 가면 권태가 올 수 있어 주기적인 새로움이 필요합니다. 기념일과 짧은 여행을 계획해 보세요.',
+    hae: '띠 해 — 겉으로는 괜찮지만 속으로 서운함이 쌓일 수 있는 관계입니다. 표현을 조금 더 자주 하세요.',
+    same: '같은 띠 — 공감대가 커서 말이 잘 통합니다. 다만 같은 고집이 부딪치지 않게 한 템포 쉬어 가세요.',
+    none: '연지에 특별한 합충이 없는 무난한 띠 조합입니다 — 각자의 개성을 살리며 함께 만들어 가는 짝입니다.'
+  };
+
+  /* 관계 유형별 연애 화법 — {A}=나, {B}=상대 ([나→상대, 상대→나]) */
+  var COMM_STYLE = [
+    ['{A}는 {B}에게 “같이 정하자”고 물을 때 마음이 열립니다. {B}는 결론만 말하기보다 함께 고민을 나누면 좋습니다.',
+     '{B}는 {A}에게 먼저 속마음을 꺼내면 편안해지고, {A}는 {B}의 속도를 재촉하지 않는 것이 좋습니다.'],
+    ['{A}가 먼저 다가가고 표현할수록 {B}의 마음이 열립니다. {B}는 받은 마음을 고마움으로 돌려주세요.',
+     '{B}는 {A}의 재능과 아이디어를 구체적으로 칭찬해 주면 관계가 빨리 가까워집니다.'],
+    ['{A}는 {B}에게 일과 돈 이야기를 구체적으로 나누면 신뢰가 생깁니다. 결정에는 이유를 한 줄 덧붙이세요.',
+     '{B}는 {A}의 현실감각을 믿고 맡기되, 마음 이야기도 함께 꺼내면 좋습니다.'],
+    ['{A}는 {B}의 기준과 방향을 먼저 물어보세요. {B}는 지적 대신 부탁으로 말하면 관계가 부드러워집니다.',
+     '{B}는 {A}에게 기대하는 바를 구체적으로 말하고, {A}는 그 기대를 존중하는 태도를 보여 주세요.'],
+    ['{A}는 {B}의 조언을 기분 좋게 받아들이고, {B}는 {A}의 자율을 인정해 주면 서로 편안합니다.',
+     '{B}는 {A}에게 먼저 마음을 열면 {A}도 부드러워집니다. {A}는 베푸는 만큼 감사도 말로 받으세요.']
+  ];
+
+  /* 이름 소리 오행(초성 기준) — index.html 의 이름 풀이와 같은 배속 */
+  var NAME_CHO = [0, 0, 1, 1, 1, 1, 4, 4, 4, 3, 3, 2, 3, 3, 3, 0, 1, 4, 2];
+  var NAME_NOTE = ['각(角)', '치(徵)', '궁(宮)', '상(商)', '우(羽)'];
+  function nameSound(name) {
+    var L = [];
+    for (var i = 0; i < name.length; i++) {
+      var c = name.charCodeAt(i);
+      if (c >= 44032 && c <= 55203) {
+        var idx = Math.floor((c - 44032) / 588);
+        L.push({ ch: name[i], e: NAME_CHO[idx] });
+      }
+    }
+    return L;
+  }
+  function nameFlowText(L) {
+    if (L.length < 2) return '';
+    var good = 0, bad = 0, pairs = [];
+    for (var i = 0; i < L.length - 1; i++) {
+      var d = mod(L[i + 1].e - L[i].e, 5);
+      if (d === 0) pairs.push(L[i].ch + '→' + L[i + 1].ch + ' 같은 ' + EL_S[L[i].e]);
+      else if (d === 1 || d === 4) { good++; pairs.push(L[i].ch + '→' + L[i + 1].ch + ' ' + EL_S[L[i].e] + '·' + EL_S[L[i + 1].e] + ' 상생'); }
+      else { bad++; pairs.push(L[i].ch + '→' + L[i + 1].ch + ' ' + EL_S[L[i].e] + '·' + EL_S[L[i + 1].e] + ' 상극'); }
+    }
+    var verdict = good > bad ? '소리의 흐름이 서로 살리는 쪽이라 부를수록 편안한 이름입니다.' : bad > good ? '힘 있는 상극 배열로 주관이 또렷한 이름입니다.' : '생과 극이 고루 섞여 안정과 개성이 함께 있는 이름입니다.';
+    return pairs.join(', ') + ' — ' + verdict;
+  }
+
   function buildMatch(ctx) {
     var A = chartOf(ctx.a, ctx.h), B = chartOf(ctx.b, '');
     var stA = strength(A), yA = yongshen(A, stA), stB = strength(B), yB = yongshen(B, stB);
@@ -677,50 +782,131 @@
       '연애': clamp(base + relOff + (yr.hasHap ? 5 : 0) + v(3), 30, 98),
       '소통': clamp(base + (relAB === 0 ? 5 : (relAB === 1 || relAB === 4) ? 4 : -2) + (zGood ? 4 : 0) + v(4), 30, 98)
     };
+    var keys = ['재물', '결혼', '연애', '소통'], best = keys[0], worst = keys[0];
+    keys.forEach(function (k) { if (sc[k] > sc[best]) best = k; if (sc[k] < sc[worst]) worst = k; });
+    var avg = Math.round((sc['재물'] + sc['결혼'] + sc['연애'] + sc['소통']) / 4);
+    var total = clamp(Math.round(avg * 0.65 + comp * 0.35), 30, 98);
 
+    /* 이름과 호칭 */
+    var nameA = (ctx.name || '').trim() || '나';
+    var nameB = (ctx.pname || '').trim() || '상대방';
+    var lblA = nameA === '나' ? '나' : nameA + '님';
+    var lblB = nameB === '상대방' ? '상대방' : nameB + '님';
+    var dA = nameA === '나' ? '나' : esc(nameA);
+    var dB = nameB === '상대방' ? '상대방' : esc(nameB);
+
+    /* 관계 판정 */
+    var dSame = A.dayBranch === B.dayBranch, dYuk = isYukhap(A.dayBranch, B.dayBranch), dSam = isSamhap(A.dayBranch, B.dayBranch);
+    var dChung = mod(A.dayBranch - B.dayBranch, 12) === 6, dHyeong = isHyeong(A.dayBranch, B.dayBranch);
+    var dPa = isPa(A.dayBranch, B.dayBranch), dHae = isHae(A.dayBranch, B.dayBranch);
+    var dKey = dChung ? 'chung' : dHae ? 'hae' : dHyeong ? 'hyeong' : dPa ? 'pa' : dSam ? 'samhap' : dYuk ? 'yukhap' : dSame ? 'same' : 'none';
+    var dLabels = [];
+    if (dYuk) dLabels.push('육합'); if (dSam) dLabels.push('삼합'); if (dChung) dLabels.push('충(沖)');
+    if (dHyeong) dLabels.push('형(刑)'); if (dPa) dLabels.push('파(破)'); if (dHae) dLabels.push('해(害)');
+    if (dSame) dLabels.push('같은 지지'); if (!dLabels.length) dLabels.push('특별한 합충 없음');
+
+    var ya = A.P[0][2], yb = B.P[0][2];
+    var ySame = ya === yb, yYuk = isYukhap(ya, yb), ySam = isSamhap(ya, yb);
+    var yChung = mod(ya - yb, 12) === 6, yHyeong = isHyeong(ya, yb), yPa = isPa(ya, yb), yHae = isHae(ya, yb);
+    var yWonjin = [[0, 7], [1, 6], [2, 9], [3, 8], [4, 11], [5, 10]].some(function (p) { return (p[0] === ya && p[1] === yb) || (p[1] === ya && p[0] === yb); });
+    var yKey = yChung ? 'chung' : yWonjin ? 'wonjin' : yHae ? 'hae' : yHyeong ? 'hyeong' : yPa ? 'pa' : ySam ? 'samhap' : yYuk ? 'yukhap' : ySame ? 'same' : 'none';
+    var yLabels = [];
+    if (yYuk) yLabels.push('육합'); if (ySam) yLabels.push('삼합'); if (yChung) yLabels.push('상충(相沖)'); if (yWonjin) yLabels.push('원진(怨嗔)');
+    if (yHyeong) yLabels.push('형(刑)'); if (yPa) yLabels.push('파(破)'); if (yHae) yLabels.push('해(害)');
+    if (ySame) yLabels.push('같은 띠'); if (!yLabels.length) yLabels.push('특별한 합충 없음');
+
+    var eA = Math.floor(A.dayStem / 2), eB = Math.floor(B.dayStem / 2);
     var hText = (ctx.h !== '' && ctx.h != null) ? HOURS_L[Number(ctx.h)] : '태어난 시간 모름';
     var gText = ctx.gender === 'M' ? '남성' : ctx.gender === 'F' ? '여성' : '성별 미입력';
-    var metaLine = '나 ' + ctx.a + ' · 상대 ' + ctx.b + ' · ' + gText + ' · 절기 보정 만세력';
-    var h = '<section class="pro" id="pro-report">' + heroHTML('두 사람의 정밀 궁합 리포트', metaLine);
+    var metaLine = (nameA === '나' ? '나' : dA) + ' ' + ctx.a + (ctx.h !== '' && ctx.h != null ? ' (' + hText + ')' : '') + ' · ' + (nameB === '상대방' ? '상대방' : dB) + ' ' + ctx.b + ' · ' + gText + ' · 절기 보정 만세력';
+    var title = lblA + ' ♥ ' + lblB + '의 궁합 리포트';
 
-    /* ① 무료 공개 */
-    h += '<div class="pr-sec"><h3>① 두 사람 한눈에 <span class="pr-tag">무료 공개</span></h3>';
-    h += '<div class="pr-tablewrap"><table class="pr-table"><tr><th></th><th>나</th><th>상대</th></tr>';
+    var h = '<section class="pro" id="pro-report">' + heroHTML(title, metaLine);
+
+    /* ① 두 사람 한눈에 + 종합 점수 */
+    h += '<div class="pr-sec"><h3>① 두 사람 한눈에 <span class="pr-tag">기본</span></h3>';
+    h += '<div class="pr-tablewrap"><table class="pr-table"><tr><th></th><th>' + dA + '</th><th>' + dB + '</th></tr>';
     h += '<tr><td class="rowh">생년월일</td><td>' + ctx.a + '</td><td>' + ctx.b + '</td></tr>';
     h += '<tr><td class="rowh">일주</td><td><b>' + stName(A.dayStem) + ' ' + brName(A.dayBranch) + '</b></td><td><b>' + stName(B.dayStem) + ' ' + brName(B.dayBranch) + '</b></td></tr>';
+    h += '<tr><td class="rowh">일간</td><td><b>' + EL[eA] + '</b> · ' + stA.type + '</td><td><b>' + EL[eB] + '</b> · ' + stB.type + '</td></tr>';
     h += '<tr><td class="rowh">띠 · 별자리</td><td>' + ANI[animalOf(A.o)] + '띠 · ' + zA[0] + '</td><td>' + ANI[animalOf(B.o)] + '띠 · ' + zB[0] + '</td></tr>';
     h += '<tr><td class="rowh">일간 기질</td><td style="font-size:10.5px">' + DAY_BRIEF[A.dayStem] + '</td><td style="font-size:10.5px">' + DAY_BRIEF[B.dayStem] + '</td></tr></table></div>';
-    h += '<p class="pr-note">일간 관계: 나에게 상대는 <b>' + sipsung(A.dayStem, B.dayStem) + '</b> — ' + COMP_REL_NAME[relAB].split('(')[0] + '의 관계입니다. 오행 보완도 <b>' + comp + '%</b>.</p></div>';
+    h += '<div class="pr-bar" style="margin-top:10px"><span>종합 궁합 · ' + compatTexts(total) + '</span><span class="track"><i class="fill" style="width:' + total + '%"></i></span><b>' + total + '</b></div>';
+    h += '<p class="pr-note">' + lblA + '과 ' + lblB + '의 종합 궁합은 <b>' + total + '점(' + compatTexts(total) + ')</b>입니다. 가장 잘 맞는 영역은 <b>' + best + ' ' + sc[best] + '점</b>, 가장 노력이 필요한 영역은 <b>' + worst + ' ' + sc[worst] + '점</b>이에요.</p></div>';
 
-    /* ②~⑤ 정밀 */
-    var b = '';
-    b += '<div class="pr-sec"><h3>② 겉궁합 — 띠 · 별자리 · 일지 합충 <span class="pr-tag gold">정밀</span></h3>';
-    b += '<p class="pr-note">띠(년지): ' + BR[A.P[0][2]] + ' ↔ ' + BR[B.P[0][2]] + ' — <b>' + yr.labels.join(' · ') + '</b></p>';
-    b += '<p class="pr-note">별자리: ' + zA[0] + '(' + zA[2] + ') ↔ ' + zB[0] + '(' + zB[2] + ') — <b>' + (zGood ? '리듬이 잘 맞아 편안한 배합' : '속도가 달라 서로의 방식을 배워 가는 배합') + '</b></p>';
-    b += '<p class="pr-note">일지(배우자 자리): ' + BR[A.dayBranch] + ' ↔ ' + BR[B.dayBranch] + ' — <b>' + dr.labels.join(' · ') + '</b>' + (dr.hasHap ? ' — 서로를 채워 주는 합이 있습니다.' : dr.hasChung ? ' — 충이 있어 끌림만큼 부딪힐 수 있으니 대화 규칙을 정해 두세요.' : '') + '</p>';
-    b += '<p class="pr-note">년주·일주 네 글자(年·月·日·時 중 지지 합산) 기준: 띠에서 ' + (yr.hasHap ? '합' : yr.hasChung ? '충' : '무난') + ', 배우자 자리에서 ' + (dr.hasHap ? '합' : dr.hasChung ? '충' : '무난') + '입니다.</p></div>';
+    /* ② 일간 오행 25조합 — 감정 · 애정 표현 */
+    h += '<div class="pr-sec"><h3>② 일간(천간) 오행 조합 — 감정·애정 표현 <span class="pr-tag gold">정밀</span></h3>';
+    h += '<p class="pr-note" style="margin-top:0">' + dA + '의 일간은 <b>' + stName(A.dayStem) + '(' + EL[eA] + ')</b>, ' + dB + '의 일간은 <b>' + stName(B.dayStem) + '(' + EL[eB] + ')</b>입니다. ' + dA + '에게 ' + dB + '은 <b>' + sipsung(A.dayStem, B.dayStem) + '</b>, ' + dB + '에게 ' + dA + '은 <b>' + sipsung(B.dayStem, A.dayStem) + '</b>의 관계예요.</p>';
+    h += '<p class="pr-note">' + ELEM_PAIR_25[eA][eB] + '</p>';
+    h += '<p class="pr-note"><b style="color:#f5f3f4">연애 화법</b> — ' + COMM_STYLE[relAB][0].replace(/\{A\}/g, dA).replace(/\{B\}/g, dB) + '</p>';
+    h += '<p class="pr-note">' + COMM_STYLE[relAB][1].replace(/\{A\}/g, dA).replace(/\{B\}/g, dB) + '</p></div>';
 
-    b += '<div class="pr-sec"><h3>③ 속궁합 — 일간 십성 관계와 오행 보완 <span class="pr-tag gold">정밀</span></h3>';
-    b += '<p class="pr-note">나(' + stName(A.dayStem) + ')에게 상대(' + stName(B.dayStem) + ')는 <b>' + sipsung(A.dayStem, B.dayStem) + '</b> — ' + PAIR_TEXT[relAB] + '</p>';
-    b += '<p class="pr-note">상대에게 나는 <b>' + sipsung(B.dayStem, A.dayStem) + '</b> — ' + PAIR_TEXT[mod(Math.floor(A.dayStem / 2) - Math.floor(B.dayStem / 2), 5)] + '</p>';
-    b += '<div class="pr-bar"><span>오행 보완도</span><span class="track"><i class="fill" style="width:' + comp + '%"></i></span><b>' + comp + '%</b></div>';
-    b += '<p class="pr-note">내가 부족한 오행 중 상대가 채워 주는 것: <b>' + (fillNamesA.length ? fillNamesA.join(', ') : '없음(이미 균형)') + '</b> · 상대가 부족한 오행 중 내가 채워 주는 것: <b>' + (fillNamesB.length ? fillNamesB.join(', ') : '없음(이미 균형)') + '</b></p>';
-    b += '<p class="pr-note">나의 자당 ' + stA.ratio + '%(' + stA.type + ') · 상대의 자당 ' + stB.ratio + '%(' + stB.type + ') — ' + (stA.ratio >= 50 && stB.ratio >= 50 ? '둘 다 힘이 있어 주도권을 나누는 규칙이 필요합니다.' : stA.ratio < 50 && stB.ratio < 50 ? '둘 다 부드러워 서로를 의지하는 힘이 강합니다.' : '힘 있는 쪽과 부드러운 쪽이 서로를 받쳐 주는 짝입니다.') + '</p></div>';
+    /* ③ 일지 — 생활 리듬 · 갈등 */
+    h += '<div class="pr-sec"><h3>③ 배우자 자리(일지) — 합·충·형·파·해 <span class="pr-tag gold">정밀</span></h3>';
+    h += '<p class="pr-note" style="margin-top:0">' + dA + '의 일지 <b>' + BR[A.dayBranch] + '</b> ↔ ' + dB + '의 일지 <b>' + BR[B.dayBranch] + '</b> — <b>' + dLabels.join(' · ') + '</b></p>';
+    h += '<p class="pr-note">' + BRANCH_DAY_TXT[dKey] + '</p></div>';
 
-    b += '<div class="pr-sec"><h3>④ 4영역 궁합 점수 <span class="pr-tag gold">정밀</span></h3>';
-    ['재물', '결혼', '연애', '소통'].forEach(function (k, i) {
-      b += '<div class="pr-bar"><span>' + k + ' · ' + compatTexts(sc[k]) + '</span><span class="track"><i class="fill" style="width:' + sc[k] + '%"></i></span><b>' + sc[k] + '</b></div>';
+    /* ④ 연지(띠) · 별자리 — 가족 · 장기 미래 */
+    h += '<div class="pr-sec"><h3>④ 띠(연지)·별자리 — 삼합·육합·충·원진 <span class="pr-tag gold">정밀</span></h3>';
+    h += '<p class="pr-note" style="margin-top:0">' + ANI[animalOf(A.o)] + '띠(' + BR[ya] + ') ↔ ' + ANI[animalOf(B.o)] + '띠(' + BR[yb] + ') — <b>' + yLabels.join(' · ') + '</b></p>';
+    h += '<p class="pr-note">' + BRANCH_YEAR_TXT[yKey] + '</p>';
+    h += '<p class="pr-note">별자리: ' + zA[0] + '(' + zA[2] + ') ↔ ' + zB[0] + '(' + zB[2] + ') — <b>' + (zGood ? '리듬이 잘 맞아 편안한 배합' : '속도가 달라 서로의 방식을 배워 가는 배합') + '</b>. ' + (zGood ? '여행과 새로운 경험을 함께하면 기억이 오래 남습니다.' : '각자 좋아하는 것을 존중해 주면 오히려 시야가 넓어집니다.') + '</p></div>';
+
+    /* ⑤ 오행 보완도 — 금전 · 생활 */
+    h += '<div class="pr-sec"><h3>⑤ 오행 보완도 — 서로 채워 주는 기운 <span class="pr-tag gold">정밀</span></h3>';
+    h += '<div class="pr-bar"><span>오행 보완도</span><span class="track"><i class="fill" style="width:' + comp + '%"></i></span><b>' + comp + '%</b></div>';
+    h += '<div class="pr-chips" style="margin-top:8px">' + EL_S.map(function (nm2, i) {
+      return '<span class="pr-chip">' + nm2 + ' ' + dA + ' ' + Math.round(sA[i] * 100) + '% · ' + dB + ' ' + Math.round(sB[i] * 100) + '%</span>';
+    }).join('') + '</div>';
+    var balTxt;
+    if (comp >= 80) balTxt = '서로 부족한 오행을 알맞게 채워 주는 편입니다. 함께 살림을 꾸릴 때 소비와 저축의 균형이 잘 잡히고, 한쪽이 새는 곳을 다른 쪽이 메워 줍니다.';
+    else if (comp >= 65) balTxt = '보완이 어느 정도 되는 편입니다. 내가 강한 분야는 상대가 채워 주니, 큰 지출만 함께 의논해도 살림이 안정됩니다.';
+    else if (comp >= 50) balTxt = '서로의 빈 오행이 겹치는 부분이 있습니다. 금전 관리는 규칙이 필요하니 수입·지출을 함께 적어 보세요.';
+    else balTxt = '오행 보완이 적은 편이라 재물 감각이 비슷해 함께 과소비하거나 함께 위축되기 쉽습니다. 자동저축처럼 기계화된 규칙이 안전합니다.';
+    h += '<p class="pr-note">' + balTxt + '</p>';
+    h += '<p class="pr-note">' + dA + '가 부족한 기운 중 ' + dB + '가 채워 주는 것: <b>' + (fillNamesA.length ? fillNamesA.join(', ') : '없음(이미 균형)') + '</b> · ' + dB + '가 부족한 기운 중 ' + dA + '가 채워 주는 것: <b>' + (fillNamesB.length ? fillNamesB.join(', ') : '없음(이미 균형)') + '</b></p>';
+    h += '<p class="pr-note">나를 돕는 기운(자당) 비율은 ' + dA + ' <b>' + stA.ratio + '%(' + stA.type + ')</b> · ' + dB + ' <b>' + stB.ratio + '%(' + stB.type + ')</b> — ' + (stA.ratio >= 50 && stB.ratio >= 50 ? '둘 다 기운이 있어 주도권을 나누는 규칙이 필요합니다.' : stA.ratio < 50 && stB.ratio < 50 ? '둘 다 부드러워 서로를 의지하는 힘이 강합니다.' : '기운이 넉넉한 쪽이 부드러운 쪽을 받쳐 주는 짝입니다.') + '</p></div>';
+
+    /* ⑥ 4영역 궁합 점수 */
+    h += '<div class="pr-sec"><h3>⑥ 4영역 궁합 점수 <span class="pr-tag gold">정밀</span></h3>';
+    keys.forEach(function (k) {
+      h += '<div class="pr-bar"><span>' + k + ' · ' + compatTexts(sc[k]) + '</span><span class="track"><i class="fill" style="width:' + sc[k] + '%"></i></span><b>' + sc[k] + '</b></div>';
       var idx = sc[k] >= 72 ? 0 : sc[k] >= 58 ? 1 : 2;
-      b += '<p class="pr-note">' + AREA_TEXT[k][idx] + '</p>';
+      h += '<p class="pr-note">' + AREA_TEXT[k][idx] + '</p>';
     });
-    b += '</div>';
+    h += '</div>';
 
-    b += '<div class="pr-sec"><h3>⑤ 갈등 해결 규칙 · 데이트·협업 방식 <span class="pr-tag gold">정밀</span></h3>';
-    b += '<p class="pr-note" style="margin-top:0"><b style="color:#f5f3f4">갈등 해결 3원칙</b></p><ul style="padding-left:18px;margin:4px 0;font-size:12px;line-height:1.65;color:var(--sub)">';
-    CONFLICT_RULES[relAB].forEach(function (r) { b += '<li>' + r + '</li>'; });
-    b += '</ul><p class="pr-note"><b style="color:#f5f3f4">잘 맞는 데이트·협업</b> — ' + DATE_COOP[relAB][0] + ' ' + DATE_COOP[relAB][1] + '</p></div>';
+    /* ⑦ 이름 · 생일 맞춤 조언 */
+    var LA = nameA === '나' ? [] : nameSound(nameA);
+    var LB = nameB === '상대방' ? [] : nameSound(nameB);
+    h += '<div class="pr-sec"><h3>⑦ 이름·생일 맞춤 조언 <span class="pr-tag gold">맞춤</span></h3>';
+    if (LA.length >= 2) {
+      var domA = [0, 0, 0, 0, 0]; LA.forEach(function (x) { domA[x.e]++; });
+      h += '<p class="pr-note" style="margin-top:0"><b style="color:#f5f3f4">' + dA + '의 이름 소리</b> — ' + LA.map(function (x) { return x.ch + '(' + EL_S[x.e] + ')'; }).join(' · ') + '. ' + nameFlowText(LA) + '</p>';
+    } else {
+      h += '<p class="pr-note" style="margin-top:0"><b style="color:#f5f3f4">' + dA + '의 이름</b> — 이름을 입력하지 않으셨어요. 이름을 넣으면 초성 소리 오행까지 맞춰 드립니다. 대신 생일로 보면 ' + dA + '의 태어난 달 기운은 <b>' + EL[mainEl(A.P[1][2])] + '</b>입니다.</p>';
+    }
+    if (LB.length >= 2) {
+      h += '<p class="pr-note"><b style="color:#f5f3f4">' + dB + '의 이름 소리</b> — ' + LB.map(function (x) { return x.ch + '(' + EL_S[x.e] + ')'; }).join(' · ') + '. ' + nameFlowText(LB) + '</p>';
+    } else {
+      h += '<p class="pr-note"><b style="color:#f5f3f4">' + dB + '의 이름</b> — 이름을 입력하지 않으셨어요. 이름을 넣으면 초성 소리 오행까지 맞춰 드립니다. 대신 생일로 보면 ' + dB + '의 태어난 달 기운은 <b>' + EL[mainEl(B.P[1][2])] + '</b>입니다.</p>';
+    }
+    if (LA.length >= 2 && LB.length >= 2) {
+      var lastA = LA[LA.length - 1].e, firstB = LB[0].e, firstA = LA[0].e, lastB = LB[LB.length - 1].e;
+      var dName = mod(firstB - lastA, 5);
+      var nameRel = dName === 0 ? '같은 기운으로 이어져 닮은 매력이 통합니다' : (dName === 1 || dName === 4) ? '서로 살리는 상생으로 이어져 부르는 소리부터 편안합니다' : '서로 누르는 상극으로 이어져 자극적이지만 조율이 필요합니다';
+      h += '<p class="pr-note">두 이름을 나란히 부르면 ' + dA + '의 끝소리 ' + EL_S[lastA] + ' ↔ ' + dB + '의 첫소리 ' + EL_S[firstB] + ' — <b>' + nameRel + '</b>. ' + dA + '의 첫소리 ' + EL_S[firstA] + '와 ' + dB + '의 끝소리 ' + EL_S[lastB] + '는 ' + ((mod(lastB - firstA, 5) === 1 || mod(lastB - firstA, 5) === 4) ? '서로를 살려 주는 배열' : '서로 다른 결이라 각자 개성이 또렷한 배열') + '입니다.</p>';
+    }
+    h += '<p class="pr-note"><b style="color:#f5f3f4">' + dA + ' 맞춤 한마디</b> — 용신은 ' + EL[yA.yong] + '. ' + dA + '의 색은 ' + ELEM_GUIDE[yA.yong].color.split(' ')[0] + ', 함께 있으면 좋은 방향은 ' + ELEM_GUIDE[yA.yong].dir + ' 쪽이며, 지치기 쉬운 때는 ' + EL_S[yA.gi] + ' 기운이 강한 곳을 피하세요.</p>';
+    h += '<p class="pr-note"><b style="color:#f5f3f4">' + dB + ' 맞춤 한마디</b> — 용신은 ' + EL[yB.yong] + '. ' + dB + '의 색은 ' + ELEM_GUIDE[yB.yong].color.split(' ')[0] + ', 함께 있으면 좋은 방향은 ' + ELEM_GUIDE[yB.yong].dir + ' 쪽이며, 지치기 쉬운 때는 ' + EL_S[yB.gi] + ' 기운이 강한 곳을 피하세요.</p></div>';
 
-    h += b + toolsBar() + '</section>';
+    /* ⑧ 갈등 해결 규칙 · 데이트·협업 */
+    h += '<div class="pr-sec"><h3>⑧ 갈등 해결 규칙 · 잘 맞는 데이트·협업 <span class="pr-tag gold">정밀</span></h3>';
+    h += '<p class="pr-note" style="margin-top:0"><b style="color:#f5f3f4">' + dA + ' · ' + dB + '의 갈등 해결 3원칙</b></p><ul style="padding-left:18px;margin:4px 0;font-size:12px;line-height:1.65;color:var(--sub)">';
+    CONFLICT_RULES[relAB].forEach(function (r) { h += '<li>' + r + '</li>'; });
+    h += '</ul><p class="pr-note"><b style="color:#f5f3f4">잘 맞는 데이트·협업</b> — ' + DATE_COOP[relAB][0] + ' ' + DATE_COOP[relAB][1] + '</p></div>';
+
+    h += toolsBar() + '</section>';
     return h;
   }
 
