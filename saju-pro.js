@@ -5,10 +5,9 @@
  *  · 신강/신약 + 용신·희신·기신 개운 처방
  *  · 2027 정미년(丁未) 12개월 운세 · 10년 대운 · 오늘의 시간대별 운세
  *  · 정밀 궁합(겉궁합·속궁합·4영역 점수)
- *  · 프리미엄 잠금/무료 1건 체험/단건 결제 안내 UI (프론트 localStorage 기반)
+ *  · 전 기능 100% 무료 공개 (잠금·결제 없음) · PDF 인쇄·저장 · 공유하기
  *
  *  ※ 이 파일은 재미·참고용 운세 콘텐츠를 위한 간이 명리 계산기입니다.
- *    실제 결제(PG) 연동 전에는 클라이언트 잠금만으로 완전한 보호가 되지 않습니다.
  */
 (function () {
   'use strict';
@@ -597,42 +596,18 @@
     return h;
   }
 
-  /* ───── 프리미엄 잠금/무료/결제 안내 UI ───── */
-  function lockWrap(body, mode, ctx) {
-    if (mode === 'open') {
-      return body + (isAdminDemo() ? '<p class="pr-note" style="text-align:center;color:#ffd479">🔓 관리자 데모 모드로 전체 공개 중입니다. (제작자 검수용 화면 · 일반 방문자 화면 아님)</p>' : '<p class="pr-note" style="text-align:center;color:#7fd9a8">🎁 무료 체험으로 이 리포트 전체가 열렸습니다.</p>');
-    }
-    var overlay;
-    if (mode === 'free') {
-      overlay = '<div class="pr-overlay"><div class="pr-lockcard"><div class="pr-lock-ico">🎁</div><h4>첫 1건은 무료로 전체 열람</h4>' +
-        '<p>정밀 리포트 전체 — 십성·지장간·12운성·신살, 용신 개운 처방, 2027년 12개월 월별 운세, 10년 대운, 시간대별 운세 — 를 이 한 건에 한해 무료로 보여 드립니다.</p>' +
-        '<button type="button" class="pr-free-btn" data-pro-action="claim-free">🎁 첫 1건 무료로 전체 보기<small>← 누르면 이 리포트 전체가 열립니다 (1회)</small></button>' +
-        naverLoginBtn('pr-naver-btn') +
-        '<p class="pr-paynote">네이버로 로그인하면 무료 체험 1건과 열람 기록을 계정에 저장해 다른 기기에서도 이어 볼 수 있어요. (네이버 로그인 연동 준비 중)</p>' +
-        '<p class="pr-paynote">무료 체험은 브라우저 기준 1회입니다. 다른 주제·다른 생년월일·궁합 리포트는 네이버페이 단건 결제로 열람합니다.</p></div></div>';
-    } else {
-      var isMatch = ctx.id === 'match';
-      var order = isMatch ? ['match', 'single', 'pack2027'] : ['single', 'match', 'pack2027'];
-      overlay = '<div class="pr-overlay"><div class="pr-lockcard"><div class="pr-lock-ico">🔒</div><h4>정밀 리포트 전체 보기</h4>' +
-        '<p>이미 무료 체험 1건을 사용하셨습니다. 아래 단건 상품을 <b>네이버페이</b>로 결제하면 이 리포트의 정밀 영역을 모두 열람할 수 있습니다.</p><div class="pr-prices">';
-      order.forEach(function (sku, i) {
-        var it = PAY_SKUS[sku];
-        overlay += '<div class="pr-price' + (i === 0 ? ' is-main' : '') + '"><div class="pr-price-info"><b>' + it.name + ' <em>' + won(it.amount) + '원</em></b><span>' + it.desc + '</span></div>' +
-          '<button type="button" class="naverpay-btn" data-pro-action="pay" data-sku="' + sku + '"><i class="np-mark">N</i><span>네이버페이 결제</span></button></div>';
-      });
-      overlay += '</div><p class="pr-paynote"><span class="np-tag">N pay</span> <b>네이버페이 가맹점 심사·연동 준비 중</b> — 지금 버튼을 누르면 안내만 표시되며 실제 결제는 이루어지지 않습니다.</p>' +
-        '<p class="pr-paynote">결제 후에는 네이버 로그인 계정에 열람 권한이 저장됩니다. (로그인 연동 준비 중 — 현재는 브라우저 기준 첫 1건 무료 체험만 가능)</p>' +
-        naverLoginBtn('pr-naver-btn') + '</div></div>';
-    }
-    return '<div class="pr-locked"><div class="pr-blur" aria-hidden="true">' + body + '</div>' + overlay + '</div>';
+  /* ───── 리포트 도구(인쇄·공유) — 전 기능 100% 무료 ───── */
+  function proAdSlot(name) {
+    return (typeof G.DAYLUCK_AD_SLOT === 'function') ? G.DAYLUCK_AD_SLOT(name, 'detail') : '';
   }
-  function toolsBar(mode) {
-    if (mode !== 'open') return '';
-    return '<div class="pr-tools"><button type="button" data-pro-action="print">🖨 PDF 인쇄·저장</button><span class="pr-note" style="margin:0">정밀 리포트 전체를 깔끔한 인쇄용 문서로 저장합니다.</span></div>';
+  function toolsBar() {
+    return '<div class="pr-tools"><button type="button" data-pro-action="print">🖨 PDF 인쇄·저장</button><span class="pr-note" style="margin:0">정밀 리포트 전체를 깔끔한 인쇄용 문서로 저장합니다.</span></div>' +
+      '<div class="pr-share"><p class="pr-share-msg">🎉 <b>완전 무료</b> · 공유하면 오늘의 운세도 함께 확인할 수 있어요.</p>' +
+      '<div class="pr-share-btns"><button type="button" data-pro-action="share">🔗 공유하기</button></div></div>';
   }
 
   /* ───── 단건 리포트 (total/love/money/health/work) ───── */
-  function buildSingle(ctx, mode) {
+  function buildSingle(ctx) {
     var ch = chartOf(ctx.a, ctx.h);
     var st = strength(ch), yong = yongshen(ch, st);
     var months = months2027(ch, yong);
@@ -642,8 +617,8 @@
     var hText = (ctx.h !== '' && ctx.h != null) ? HOURS_L[Number(ctx.h)] : '태어난 시간 모름';
     var gText = ctx.gender === 'M' ? '남성' : ctx.gender === 'F' ? '여성' : '성별 미입력';
     var metaLine = '생년월일 ' + ctx.a + ' (양력) · ' + hText + ' · ' + gText + ' · 절기 보정 만세력' + (ctx.name ? ' · ' + esc(ctx.name) : '');
-    var body = secSipsung(ch) + secStrength(ch, st, yong) + secMonths2027(ch, yong, months) + secDaewoon(ch, dw) + secToday(tb);
-    return '<section class="pro" id="pro-report">' + heroHTML(meta[1], metaLine) + freePreviewSingle(ch, yong, st) + lockWrap(body, mode, ctx) + toolsBar(mode) + '</section>';
+    var body = secSipsung(ch) + secStrength(ch, st, yong) + secMonths2027(ch, yong, months) + proAdSlot('monthly-2027-banner') + secDaewoon(ch, dw) + secToday(tb);
+    return '<section class="pro" id="pro-report">' + heroHTML(meta[1], metaLine) + freePreviewSingle(ch, yong, st) + body + toolsBar() + '</section>';
   }
 
   /* ───── 정밀 궁합 (match) ───── */
@@ -671,7 +646,7 @@
 
   function compatTexts(score) { return score >= 80 ? '최상' : score >= 70 ? '좋음' : score >= 60 ? '무난' : score >= 50 ? '노력' : '주의'; }
 
-  function buildMatch(ctx, mode) {
+  function buildMatch(ctx) {
     var A = chartOf(ctx.a, ctx.h), B = chartOf(ctx.b, '');
     var stA = strength(A), yA = yongshen(A, stA), stB = strength(B), yB = yongshen(B, stB);
     var relAB = mod(Math.floor(B.dayStem / 2) - Math.floor(A.dayStem / 2), 5);
@@ -745,27 +720,19 @@
     CONFLICT_RULES[relAB].forEach(function (r) { b += '<li>' + r + '</li>'; });
     b += '</ul><p class="pr-note"><b style="color:#f5f3f4">잘 맞는 데이트·협업</b> — ' + DATE_COOP[relAB][0] + ' ' + DATE_COOP[relAB][1] + '</p></div>';
 
-    h += lockWrap(b, mode, ctx) + toolsBar(mode) + '</section>';
+    h += b + toolsBar() + '</section>';
     return h;
   }
 
   /* ════════════════════════════════════════════════════════
-     7. 네이버 로그인 · 네이버페이 결제 슬롯 (미연동 시 안내 모달)
+     7. 네이버 로그인 (선택) · 공유하기 · 안내 모달
      ════════════════════════════════════════════════════════ */
-  var PAY_SKUS = {
-    single: { name: '단건 정밀 사주 리포트', amount: 3900, desc: '십성·용신 처방·2027년 12개월 월별 운세·10년 대운 전체' },
-    match: { name: '정밀 궁합 4영역 리포트', amount: 4900, desc: '겉궁합·속궁합·오행 보완도·4영역 점수·갈등 해결 규칙 전체' },
-    pack2027: { name: '2027 정미년 신년 종합팩', amount: 9900, desc: '2027년 월별 운세 + 10년 대운 곡선 + 용신 개운 처방' }
-  };
-  function naverLoginBtn(cls) {
-    return '<button type="button" class="naver-login-btn ' + (cls || '') + '" data-pro-action="naver-login"><i class="n-mark">N</i>네이버로 3초 로그인</button>';
-  }
   function naverLogin() {
     var cfg = G.NAVER_LOGIN_CONFIG || {};
     if (!cfg.NAVER_CLIENT_ID) {
       showModal('네이버 로그인 연동 준비 중입니다',
-        '<p>네이버 로그인 연동 준비 중입니다.<br>현재는 브라우저 기준 <b>첫 1건 무료 체험</b>을 바로 이용할 수 있어요.</p>' +
-        '<p class="pr-paynote">네이버 개발자센터에서 Client ID를 발급받아 <code>hw-naver-auth</code> 설정의 NAVER_CLIENT_ID 한 줄만 채우면 로그인이 연결됩니다. (자세한 절차: README_광고승인_체크리스트.md)</p>');
+        '<p>네이버 로그인 연동 준비 중입니다.<br>지금은 로그인 없이도 <b>모든 풀이를 무료로</b> 바로 이용할 수 있어요.</p>' +
+        '<p class="pr-paynote">네이버 개발자센터에서 Client ID를 발급받아 <code>hw-naver-auth</code> 설정의 NAVER_CLIENT_ID 한 줄만 채우면 로그인이 연결됩니다.</p>');
       return;
     }
     var url = (cfg.AUTH_URL || 'https://nid.naver.com/oauth2.0/authorize') +
@@ -774,35 +741,31 @@
       '&state=' + encodeURIComponent(cfg.STATE || 'dayluck_login');
     try { G.location.href = url; } catch (e) { }
   }
-  function naverPay(sku) {
-    var cfg = G.NAVERPAY_CONFIG || {};
-    var it = PAY_SKUS[sku] || PAY_SKUS.single;
-    if (!cfg.NAVERPAY_CLIENT_ID || !cfg.NAVERPAY_CHAIN_ID || typeof Naver === 'undefined' || !Naver.Pay || typeof Naver.Pay.create !== 'function') {
-      showModal('네이버페이 가맹점 심사·연동 준비 중',
-        '<p><b>' + it.name + ' · ' + won(it.amount) + '원</b></p>' +
-        '<p>네이버페이 결제는 지금 <b>가맹점 심사·연동 준비 중</b>입니다. 실제 결제는 이루어지지 않습니다.</p>' +
-        '<p class="pr-paynote">연동 후에는 이 버튼으로 네이버페이 결제창(Naver.Pay.create)이 열립니다. 제작자 검수는 푸터의 관리자 데모로 잠금을 해제해 확인하세요.</p>');
-      return;
-    }
-    /* 공식 SDK Naver.Pay.create 호출 자리.
-       실제 결제는 (1) Cloudflare Workers 등 서버에서 네이버페이 '결제 준비(apply)' API 호출 → paymentId 수령 →
-       (2) 아래처럼 클라이언트에서 Naver.Pay.create({...}) 호출 순서로 진행합니다.
-       API 키·Client Secret·Partner Key 는 절대 이 파일에 넣지 마세요. */
+  function shareReport() {
+    var url = 'https://dayluck.net/';
+    var title = '홍월 사주 · DayLuck — 완전 무료 사주·운세';
+    var text = '생년월일 하나로 오늘의 운세·정밀 사주·궁합까지 전부 무료! 오늘의 운세도 함께 확인해 보세요.';
     try {
-      Naver.Pay.create({
-        mode: (cfg.MODE === 'production') ? 'production' : 'development',
-        clientId: cfg.NAVERPAY_CLIENT_ID,
-        chainId: cfg.NAVERPAY_CHAIN_ID,
-        methodType: 'CARD',
-        productItems: [{ categoryType: 'ETC', categoryId: 'ETC', uid: (state.key || 'dayluck') + '|' + sku, name: it.name, payReferer: 'dayluck.net', count: 1 }],
-        totalPayAmount: it.amount,
-        taxScopeAmount: it.amount,
-        taxExcludedAmount: 0,
-        returnUrl: (G.location ? G.location.origin : 'https://dayluck.net') + '/pay/return.html'
-      });
-    } catch (e) {
-      showModal('네이버페이 결제 안내', '<p>결제 창을 여는 중 문제가 있었습니다. 잠시 후 다시 시도해 주세요.</p>');
+      if (G.navigator && typeof G.navigator.share === 'function') {
+        G.navigator.share({ title: title, text: text, url: url }).catch(function () { });
+        return;
+      }
+    } catch (e) { }
+    function copyFallback() {
+      try {
+        if (G.navigator && G.navigator.clipboard && G.navigator.clipboard.writeText) {
+          G.navigator.clipboard.writeText(url).then(function () {
+            showModal('공유하기', '<p>링크가 복사되었습니다!<br><b>' + url + '</b></p><p class="pr-paynote">친구에게 붙여넣어 공유하면 오늘의 운세도 함께 확인할 수 있어요.</p>');
+          }, function () { showSimpleCopy(); });
+          return;
+        }
+      } catch (e) { }
+      showSimpleCopy();
     }
+    function showSimpleCopy() {
+      showModal('공유하기', '<p>아래 주소를 복사해 친구에게 보내 주세요.<br><b>' + url + '</b></p><p class="pr-paynote">공유하면 오늘의 운세도 함께 확인할 수 있어요.</p>');
+    }
+    copyFallback();
   }
   function showModal(title, bodyHtml) {
     try {
@@ -828,37 +791,17 @@
   }
 
   /* ════════════════════════════════════════════════════════
-     8. 상태 · 저장(localStorage) · 이벤트
+     8. 상태 · 이벤트 (전 기능 무료 — 잠금/결제 상태 없음)
      ════════════════════════════════════════════════════════ */
-  var LS_UNLOCK = 'hw-unlocked', LS_FREE = 'hw-free-used', LS_ADMIN = 'hw-admin-demo';
   var state = { container: null, ctx: null, key: '' };
-
-  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
-  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) { } }
-  function isAdminDemo() { return lsGet(LS_ADMIN) === '1'; }
-  function getUnlocked() { try { return JSON.parse(lsGet(LS_UNLOCK) || '{}') || {}; } catch (e) { return {}; } }
   function reportKey(ctx) { return [ctx.id, ctx.a, ctx.b || '', ctx.h || ''].join('|'); }
-  function isUnlocked(key) { return isAdminDemo() || !!getUnlocked()[key]; }
-  function modeOf(ctx) {
-    if (isUnlocked(reportKey(ctx))) return 'open';
-    if (lsGet(LS_FREE) === '1') return 'pay';
-    return 'free';
-  }
 
   function render() {
-    if (!state.container || !state.ctx) { updateAdminLink(); return; }
-    var mode = modeOf(state.ctx);
-    state.container.innerHTML = (state.ctx.id === 'match') ? buildMatch(state.ctx, mode) : buildSingle(state.ctx, mode);
-    updateAdminLink();
-  }
-  function updateAdminLink() {
-    var el = null;
-    try { el = document.getElementById('admin-demo'); } catch (e) { }
-    if (!el) return;
-    var note = '';
-    if (isAdminDemo()) el.textContent = '관리자 데모: 켜짐 (누르면 잠금 해제 해제 · 무료 횟수 초기화)';
-    else el.textContent = '관리자 데모: 잠금 해제/무료 횟수 초기화';
+    if (!state.container || !state.ctx) return;
+    state.container.innerHTML = (state.ctx.id === 'match') ? buildMatch(state.ctx) : buildSingle(state.ctx);
+    if (typeof G.DAYLUCK_ON_REPORT_RENDERED === 'function') {
+      try { G.DAYLUCK_ON_REPORT_RENDERED(); } catch (e) { }
+    }
   }
   function mount(container, ctx) {
     state.container = container; state.ctx = ctx; state.key = reportKey(ctx);
@@ -868,44 +811,22 @@
         var b = ev.target && ev.target.closest ? ev.target.closest('[data-pro-action]') : null;
         if (!b) return;
         var act = b.getAttribute('data-pro-action');
-        if (act === 'claim-free') claimFree();
-        else if (act === 'print') printReport();
+        if (act === 'print') printReport();
+        else if (act === 'share') shareReport();
         else if (act === 'naver-login') naverLogin();
-        else if (act === 'pay') naverPay(b.getAttribute('data-sku') || 'single');
       });
     }
     render();
   }
-  function claimFree() {
-    if (!state.ctx) return;
-    lsSet(LS_FREE, '1');
-    var u = getUnlocked();
-    u[state.key] = { item: state.ctx.id, birth: state.ctx.a, partner: state.ctx.b || '', hour: state.ctx.h || '', name: state.ctx.name || '', at: new Date().toISOString() };
-    lsSet(LS_UNLOCK, JSON.stringify(u));
-    render();
-    if (state.container && state.container.scrollIntoView) {
-      try { state.container.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { }
-    }
-  }
   function printReport() {
-    if (!isUnlocked(state.key)) {
-      lsSet(LS_ADMIN, '1'); /* 검수·인쇄용 데모: 잠긴 상태에서 인쇄를 누르면 관리자 데모로 전체 공개 후 인쇄 */
-    }
-    render();
     setTimeout(function () { try { window.print(); } catch (e) { } }, 80);
-  }
-  function adminToggle() {
-    var on = isAdminDemo();
-    if (on) lsDel(LS_ADMIN); else lsSet(LS_ADMIN, '1');
-    lsDel(LS_FREE); lsDel(LS_UNLOCK);
-    render(); updateAdminLink();
   }
 
   /* ════════════════════════════════════════════════════════
      9. 공개 API
      ════════════════════════════════════════════════════════ */
   G.SajuPro = {
-    version: '1.1',
+    version: '2.0',
     pillars: pillars,
     chart: chartOf,
     strength: strength,
@@ -916,13 +837,10 @@
     timeBlocks: timeBlocks,
     termsOfYear: termsOfYear,
     mount: mount,
-    adminToggle: adminToggle,
-    claimFree: claimFree,
     printReport: printReport,
+    shareReport: shareReport,
     naverLogin: naverLogin,
-    naverPay: naverPay,
     showModal: showModal,
-    refreshAdminLink: updateAdminLink,
     _state: state
   };
 })();

@@ -34,31 +34,36 @@
      <meta name="google-site-verification" content="여기에-확인코드">
      ══════════════════════════════════════════════════════════════════ -->
 
+<!-- ══════════ 광고 슬롯 설정 — 애드센스 승인 후 아래 3개 값만 채우면 4곳에 자동 표시 ══════════
+     · enabled: true · client: 'ca-pub-실제ID' · units: 각 광고 단위의 숫자 data-ad-slot ID
+     · 값이 비어 있는 동안에는 어떤 광고 박스도 화면에 보이지 않습니다(hidden). -->
+<script id="dl-ad-config">
+window.DAYLUCK_ADS = {
+  enabled: false,
+  client: '',
+  units: {
+    'home-bottom-banner': '',
+    'result-top-banner': '',
+    'monthly-2027-banner': '',
+    'footer-banner': '',
+    'tarot-result-banner': ''
+  }
+};
+</script>
+
 <!-- ══════════════════════════════════════════════════════════════════════════
-     네이버 로그인 · 네이버페이 연동 설정 (값만 채우면 연결되는 자리)
+     네이버 로그인 연동 설정 (선택 로그인 — 로그인하지 않아도 모든 풀이 100% 무료)
      · 네이버 로그인 : developers.naver.com > 내 애플리케이션 > 네이버 로그인 > Client ID
-     · 네이버페이    : admin.pay.naver.com(가맹점) > 연동 정보 > Client ID / Chain ID
-     · Client Secret·Partner Key 는 절대 이 정적 HTML 에 넣지 말고 Cloudflare Workers 환경변수로!
+     · Client Secret 은 절대 이 정적 HTML 에 넣지 말고 Cloudflare Workers 환경변수로!
      ══════════════════════════════════════════════════════════════════════════ -->
 <script id="hw-naver-auth">
 window.NAVER_LOGIN_CONFIG = {
-  NAVER_CLIENT_ID: 'O4o7AB0KGvdqlpR1w1L8',                                   /* ← 발급받으면 이 한 줄만 채우면 로그인 연결 */
+  NAVER_CLIENT_ID: 'O4o7AB0KGvdqlpR1w1L8',
   CALLBACK_URL: 'https://dayluck.net/auth/callback',
   AUTH_URL: 'https://nid.naver.com/oauth2.0/authorize',
   STATE: 'dayluck_login'
 };
 </script>
-<script id="hw-naverpay">
-window.NAVERPAY_CONFIG = {
-  NAVERPAY_CLIENT_ID: '',                                /* ← 네이버페이 Client ID */
-  NAVERPAY_CHAIN_ID: '',                                 /* ← 가맹점 Chain ID */
-  MODE: 'development',                                   /* 'development' | 'production' */
-  API_BASE: '/api/naverpay'                              /* Cloudflare Workers 결제 준비/승인 엔드포인트 (README 참조) */
-};
-</script>
-<!-- ══════════ 네이버페이 공식 SDK 슬롯 (가맹점 심사·연동 후 주석 해제) ══════════
-     <script src="https://nsp.pay.naver.com/sdk/js/naverpay.min.js"></script>
-     ══════════════════════════════════════════════════════════════════════════ -->
 </head>
 <body>
 <style>
@@ -89,9 +94,67 @@ input,select{width:100%;min-width:0;font:inherit;background:#000;color:var(--fg)
 label{display:block;font-size:13px;color:var(--sub);margin:12px 0 4px}
 .go{display:block;width:100%;background:var(--red);color:#fff;border-radius:14px;padding:13px;font-weight:700;margin-top:14px}
 .score{font-size:56px;font-weight:900;color:var(--red);line-height:1.1;font-variant-numeric:tabular-nums}
-.deck{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
-.tarot{aspect-ratio:2/3;border:1px solid var(--red);border-radius:12px;background:radial-gradient(#3a0813,#0b0203);font-size:13px}
-.tarot b{display:block;font-size:26px}
+.tr-topiclines{margin:4px 0 0;padding-left:16px;font-size:11.5px;color:var(--fg);line-height:1.65}
+/* ===== 타로운세 3장 스프레드 ===== */
+.tr-topics{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}
+.tr-topics button{padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:#141416;font-size:12px;color:var(--sub)}
+.tr-topics button[aria-pressed=true]{border-color:var(--red);color:var(--fg);background:#2a0c14;font-weight:700}
+.tr-progress{font-size:12px;line-height:1.7;color:var(--sub);margin:4px 0 8px}
+.tr-progress b{color:#ffd479}
+.tr-deck{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:4px}
+.tr-card-btn{aspect-ratio:2/3;border-radius:10px;border:1px solid #5b3a41;background:radial-gradient(circle at 50% 35%,#3a0813,#0b0203 70%);font-size:19px;color:#ff8fa3;display:flex;align-items:center;justify-content:center;transition:transform .15s ease,opacity .2s ease}
+.tr-card-btn:hover,.tr-card-btn:focus-visible{border-color:var(--red);transform:translateY(-3px)}
+.tr-card-btn.picked{opacity:.22;transform:scale(.92);pointer-events:none}
+.tr-spread{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 6px}
+.tr-slot{text-align:center;min-width:0}
+.tr-pos{font-size:10.5px;color:var(--sub);line-height:1.4;margin-bottom:5px}
+.tr-pos b{display:block;font-size:12.5px;color:#ffd479}
+.tc-flip{perspective:900px;width:100%;aspect-ratio:2/3}
+.tc-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.2,.75,.2,1)}
+.tc-flip:not(.flipped) .tc-inner{transform:rotateY(180deg)}
+.tc-flip.flipped .tc-inner{transform:rotateY(0deg)}
+.tc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;border:1px solid #5b3a41;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px}
+.tc-back{transform:rotateY(180deg);background:radial-gradient(circle at 50% 35%,#3a0813,#0b0203 70%);border-color:var(--red)}
+.tc-back .moon{font-size:30px;color:#ff8fa3}
+.tc-front{background:linear-gradient(165deg,#1c0d11,#141416 65%)}
+.tc-front.rev .tc-art{transform:rotate(180deg)}
+.tc-art{display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.25}
+.tc-num{font-size:10px;letter-spacing:.1em;color:#ffb86b;font-weight:700}
+.tc-glyph{font-size:30px;color:#ffd479}
+.tc-cname{font-size:12.5px;font-weight:800;color:var(--fg)}
+.tc-dir{display:inline-block;margin-top:5px;font-size:10px;font-weight:700;padding:1px 7px;border-radius:99px}
+.tc-dir.up{background:#2a2008;color:#ffd479;border:1px solid #6d5320}
+.tc-dir.rev{background:#27161b;color:#ff8f6b;border:1px solid #5d2c22}
+.tr-cardtitle{margin-top:6px;font-size:11.5px;font-weight:700;line-height:1.45}
+.tr-cardtitle span{display:block;font-size:10px;font-weight:400;color:var(--sub)}
+.tr-summary{margin-top:14px;padding:16px 14px;border-radius:18px;border:1px solid #5b3a41;background:linear-gradient(160deg,#1c0d11,#141416 70%)}
+.tr-summary h3{margin:0 0 4px;font-size:16px;color:#ffd479}
+.tr-summary .tr-kicker{font-size:10px;letter-spacing:.12em;font-weight:700;color:#ffb86b}
+.tr-summary p{font-size:12px;color:var(--sub);line-height:1.7;margin:6px 0 0}
+.tr-summary p b{color:var(--fg)}
+.tr-summary .tr-act{margin-top:10px;padding:10px 12px;border-radius:12px;background:#101013;border:1px solid var(--line)}
+.tr-summary .tr-act b{display:block;font-size:11px;color:#ffd479;margin-bottom:2px}
+.tr-summary .tr-act p{margin:0;color:var(--fg)}
+.tr-depth{margin-top:12px;padding:16px 14px;border-radius:18px;border:1px solid var(--line);background:var(--card)}
+.tr-depth-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.tr-depth-head .tr-idx{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-size:11px;font-weight:900;flex:0 0 auto}
+.tr-depth-head h3{margin:0;font-size:15px}
+.tr-depth-head .tr-poslabel{font-size:10.5px;color:var(--sub);border:1px solid var(--line);border-radius:99px;padding:1px 8px;font-weight:400}
+.tr-depth .tr-meta{font-size:10.5px;color:var(--sub);margin:0 0 8px}
+.tr-field{margin-top:9px}
+.tr-field .tr-fl{display:block;font-size:10.5px;font-weight:700;letter-spacing:.04em;color:#ffb86b;margin-bottom:2px}
+.tr-field p{font-size:12px;color:var(--fg);line-height:1.7;margin:0}
+.tr-topic-main{margin-top:10px;padding:10px 12px;border-radius:12px;background:#101013;border:1px solid #6d5320}
+.tr-topic-main .tr-fl{color:#ffd479}
+.tr-topic-main p{font-size:12px;color:var(--fg);line-height:1.7;margin:0}
+.tr-more{margin-top:8px}
+.tr-more summary{cursor:pointer;font-size:11.5px;color:var(--sub);text-decoration:underline;text-underline-offset:2px}
+.tr-more ul{margin:8px 0 0;padding-left:16px;font-size:11.5px;color:var(--sub);line-height:1.65}
+.tr-more li b{color:var(--fg)}
+.tr-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tr-actions button{padding:10px 16px;border-radius:99px;border:1px solid var(--line);background:#141416;font-size:12.5px;font-weight:700;color:var(--fg)}
+.tr-actions button.primary{background:var(--red);border-color:var(--red);color:#fff}
+@media (max-width:340px){.tr-deck{grid-template-columns:repeat(4,minmax(0,1fr))}.tr-spread{grid-template-columns:1fr}}
 nav{position:fixed;left:max(14px,env(safe-area-inset-left,0px));right:max(14px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:452px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);padding:6px;border-radius:99px;border:1px solid #66636a;background:#121013e8;backdrop-filter:blur(12px);z-index:5}
 nav button{border-radius:99px;padding:8px 0;font-size:11px;line-height:1.5}
 nav svg{display:block;width:24px;height:24px;margin:0 auto 2px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -120,23 +183,12 @@ nav [aria-current=true]{background:#ffffff26}
 .site-footer .foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin-bottom:8px}
 .site-footer a{color:var(--fg);text-decoration:underline;text-underline-offset:3px;text-decoration-color:#77747b}
 .site-footer p{margin:2px 0}
-.admin-line{margin-top:10px;font-size:10.5px;line-height:1.6}
-.admin-line a{color:#7d7a82;text-decoration:underline;text-underline-offset:2px}
-.admin-line .admin-note{display:block;color:#66636a;font-size:9.5px}
-/* ===== 네이버 로그인 · 네이버페이 톤 ===== */
+/* ===== 네이버 로그인 (선택) 톤 ===== */
 .naver-login-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#03c75a;color:#fff;font-weight:700;font-size:12px;line-height:1;padding:8px 11px;border-radius:10px;white-space:nowrap;text-decoration:none;flex:0 0 auto}
 .naver-login-btn .n-mark{font-style:normal;font-weight:900;font-size:13px;letter-spacing:-.02em}
 .naver-login-btn:active{opacity:.85}
 .naver-login-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .naver-box{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#0f1012;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-.pr-naver-btn{width:100%;margin:6px 0 2px;padding:11px 12px;font-size:13px;border-radius:11px}
-.naverpay-btn{display:inline-flex;align-items:center;gap:5px;background:#00de5a;color:#06240f;font-weight:800;font-size:11.5px;line-height:1;padding:8px 10px;border-radius:9px;white-space:nowrap;flex:0 0 auto}
-.naverpay-btn .np-mark{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:4px;background:#00a542;color:#fff;font-style:normal;font-weight:900;font-size:10.5px}
-.naverpay-btn:active{opacity:.85}
-.np-tag{display:inline-block;background:#00de5a;color:#06240f;font-size:9.5px;font-weight:900;padding:1px 5px;border-radius:5px;margin-right:3px}
-.pr-price-info{flex:1;min-width:0}
-.pr-price-info b em{font-style:normal;color:#ffd479;font-weight:900;margin-left:2px}
-.pr-price-info span{color:var(--sub);font-size:10.5px;display:block;line-height:1.5}
 .dl-modal{position:fixed;inset:0;z-index:50;background:#000b;display:flex;align-items:center;justify-content:center;padding:18px}
 .dl-modal-card{width:100%;max-width:360px;background:#17131a;border:1px solid #5b3a41;border-radius:18px;padding:18px 16px 14px;box-shadow:0 18px 50px #000c}
 .dl-modal-card h4{margin:0 0 8px;font-size:16px}
@@ -214,23 +266,15 @@ table.pr-guide{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:6
 .pr-time4 div{border:1px solid var(--line);border-radius:12px;padding:9px 10px;background:#101013;font-size:11px;color:var(--sub)}
 .pr-time4 b{display:block;font-size:12.5px;color:var(--fg)}
 .pr-time4 .now{border-color:var(--red)}
-.pr-locked{position:relative;border-radius:18px;overflow:hidden}
-.pr-blur{filter:blur(5px);opacity:.7;pointer-events:none;user-select:none;max-height:460px;overflow:hidden;display:flex;flex-direction:column;gap:12px}
-.pr-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:14px;background:linear-gradient(180deg,#0008,#000c)}
-.pr-lockcard{width:100%;max-width:340px;max-height:calc(100vh - 30px);overflow-y:auto;background:#17131a;border:1px solid #5b3a41;border-radius:16px;padding:16px;text-align:center;box-shadow:0 12px 36px #000a}
-.pr-lock-ico{font-size:24px}
-.pr-lockcard h4{margin:4px 0 4px;font-size:16px}
-.pr-lockcard p{margin:4px 0;font-size:12px;color:var(--sub);line-height:1.6}
-.pr-prices{display:grid;gap:8px;margin:10px 0 8px;text-align:left}
-.pr-price{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#0d0d10;font-size:12px}
-.pr-price b{display:block;font-size:12.5px}
-.pr-price.is-main{border-color:#6d5320}
-.pr-free-btn{display:block;width:100%;margin:10px 0 4px;padding:14px;border-radius:13px;background:linear-gradient(135deg,#ff2f55,#ff8a3d);color:#fff;font-weight:900;font-size:15px;letter-spacing:-.01em}
-.pr-free-btn small{display:block;font-weight:400;font-size:10.5px;opacity:.9;margin-top:2px}
 .pr-paynote{font-size:10.5px;color:var(--sub);line-height:1.6;margin:8px 0 0}
 .pr-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:2px}
 .pr-tools button{padding:8px 12px;border:1px solid var(--line);border-radius:99px;font-size:12px;color:var(--fg);background:#141416}
 .pr-tools .pr-note{margin:0}
+.pr-share{margin-top:8px;padding:16px 14px;border:1px solid #5b3a41;border-radius:16px;background:linear-gradient(160deg,#1c0d11,#141416 70%);text-align:center}
+.pr-share-msg{margin:0 0 10px;font-size:12.5px;color:var(--fg);line-height:1.6}
+.pr-share-msg b{color:#ffd479}
+.pr-share-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.pr-share-btns button{padding:10px 18px;border-radius:99px;border:1px solid var(--line);background:#141416;font-size:13px;font-weight:700;color:var(--fg)}
 @media (max-width:340px){.lucky-grid{grid-template-columns:1fr}.pr-4,.pr-luck,.pr-time4{grid-template-columns:1fr}}
 /* ===== 인쇄 스타일: PDF 인쇄·저장용 깔끔한 리포트 ===== */
 @media print{
@@ -238,7 +282,7 @@ table.pr-guide{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:6
   :root{color-scheme:light}
   html,body{background:#fff!important}
   body{color:#111!important;font-size:12px}
-  #home,#play,#ask,#search,#saved,#detail-ads,nav#nav,.site-footer,.ad-slot,.lucky,.chips,.wrap,form#f,#back,.go,.pr-tools,.pr-overlay,.admin-line{display:none!important}
+  #home,#play,#ask,#search,#saved,nav#nav,.site-footer,.ad-slot,.lucky,.chips,.wrap,form#f,#back,.go,.pr-tools,.pr-share,.tr-deck,.tr-topics,.tr-actions{display:none!important}
   #detail{display:block!important}
   main{max-width:none!important;margin:0!important;padding:0!important}
   #detail>h2,#detail>p.sub{color:#111!important}
@@ -250,7 +294,7 @@ table.pr-guide{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:6
   .pr-table th,.pr-table td,.pr-guide th,.pr-guide td{border-color:#bbb!important}
   .pr-table th,.pr-table td.rowh,.pr-guide th{background:#f2f2f2!important;color:#333!important}
   .pr-table .big{color:#111!important}
-  .pr-month,.pr-dw,.pr-sinsal-item,.pr-luck div,.pr-time4 div,.pr-sin,.pr-price{background:#fff!important;border-color:#ccc!important;color:#111!important;break-inside:avoid;page-break-inside:avoid}
+  .pr-month,.pr-dw,.pr-sinsal-item,.pr-luck div,.pr-time4 div,.pr-sin{background:#fff!important;border-color:#ccc!important;color:#111!important;break-inside:avoid;page-break-inside:avoid}
   .pr-4 b,.pr-luck b,.pr-time4 b,.pr-pts,.pr-tip{color:#111!important}
   .pr-pts,.pr-tip,.pr-grade{color:#7a4d00!important}
   .pr-bar .track{background:#e2e2e2!important}
@@ -259,8 +303,6 @@ table.pr-guide{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:6
   .pr-three{break-inside:avoid}
   .pr-chip{border-color:#bbb!important;color:#111!important;background:#fff!important}
   .pr-tag{color:#555!important;border-color:#aaa!important;background:#fff!important}
-  .pr-locked{overflow:visible!important}
-  .pr-blur{filter:none!important;opacity:1!important;max-height:none!important;overflow:visible!important}
   h2,h3{page-break-after:avoid}
   a{color:#111!important;text-decoration:none!important}
 }
@@ -271,38 +313,41 @@ table.pr-guide{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:6
  <div class="chips" id="chips"></div>
  <div class="wrap"><div class="rail" id="rail"></div><div class="count" id="count"></div></div>
  <h2>모든 풀이</h2><div id="list"></div>
- <!-- ══════════ 광고 슬롯 ①: 홈 목록 하단 ══════════
-      [승인 후 사용법] 아래 div 에서 hidden 을 지우고 .ad-box 안에 승인된 광고 코드를 붙여 넣으세요.
-      · Google AdSense: <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
-                        <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
-      · 카카오 애드핏:   <ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-xxxxxxxx" data-ad-width="320" data-ad-height="100"></ins>
-                        <script async src="//t1.daumcdn.net/kas/static/ba.min.js"></script>
-      승인 전에는 hidden 이라 화면에 아무것도 보이지 않습니다. -->
- <div class="ad-slot" data-ad-slot="home-bottom-banner" hidden>
+ <!-- ══════════ 광고 슬롯 ①: 홈 목록 하단 (home 화면) ══════════
+      승인 후: <head> 의 window.DAYLUCK_ADS 에서 enabled:true, client, units['home-bottom-banner'] 만 채우면
+      이 슬롯이 자동으로 채워지고 표시됩니다. 비어 있는 동안에는 hidden 이라 화면에 보이지 않습니다. -->
+ <div class="ad-slot" data-ad-slot="home-bottom-banner" data-ad-view="home" hidden>
   <span class="ad-label">광고</span>
-  <div class="ad-box" id="ad-home-bottom"><!-- 여기에 승인된 광고 코드 삽입 --></div>
+  <div class="ad-box" id="ad-home-bottom"></div>
  </div>
  <!-- 데일리픽스 행운템 추천 카드(홈): 아래 script 의 luckyCard() 가 채웁니다 -->
  <div id="lucky-home"></div>
 </section>
 <section id="detail" hidden></section>
-<!-- ══════════ 광고 슬롯 ②: 풀이 결과 하단 ══════════
-     #detail 은 풀이를 그릴 때 innerHTML 로 통째로 다시 그려지므로, 광고는 그 바깥인 이 자리에
-     고정해 두었습니다. go() 가 detail 화면일 때만 보여 줍니다.
-     [승인 후 사용법] 아래 div 에서 hidden 을 지우고 .ad-box 안에 승인된 광고 코드를 붙여 넣으세요. -->
-<div class="ad-slot" id="detail-ads" data-ad-slot="result-bottom-banner" hidden>
- <span class="ad-label">광고</span>
- <div class="ad-box" id="ad-result-bottom"><!-- 여기에 승인된 광고 코드 삽입 --></div>
-</div>
-<section id="play" hidden><h2>놀이터 · 타로 한 장</h2><p class="sub">궁금한 일을 떠올리고 카드를 고르세요.</p><div class="deck" id="deck"></div><div class="box" id="tres" hidden></div><button class="go" id="again">다시 섞기</button></section>
+<!-- 광고 슬롯 ②는 풀이 결과를 그릴 때(index.html 의 adSlot('result-top-banner'))
+     점수 박스 바로 아래에 함께 생성됩니다. ③ monthly-2027-banner 는 saju-pro.js 의
+     2027 월별 운세 아래에 생성됩니다. 모두 승인 전에는 hidden 이라 보이지 않습니다. -->
+<section id="play" hidden>
+ <h2>타로운세 · 타로 3장 스프레드</h2>
+ <p class="sub">질문을 떠올리고 주제를 고른 뒤, 22장의 카드 중 끌리는 <b>3장</b>을 차례로 골라 주세요.<br>1번 과거·배경 → 2번 현재·핵심 → 3번 미래·조언</p>
+ <div class="tr-topics" id="tr-topics" role="group" aria-label="타로 질문 주제"></div>
+ <div class="tr-progress" id="tr-progress">선택 0 / 3</div>
+ <div class="tr-deck" id="tr-deck" aria-label="타로 카드 22장"></div>
+ <div id="tr-result"></div>
+</section>
 <section id="ask" hidden><h2>질문하기</h2><p class="sub">예·아니오로 답할 수 있는 질문을 적으면 달의 한마디를 뽑아 드려요. 무작위로 고르는 재미용 답입니다.</p><form id="qf"><label for="q">질문</label><input id="q" maxlength="60" required placeholder="이번 주에 연락해도 될까?"><button class="go">한마디 뽑기</button></form><div class="box" id="ans" hidden></div></section>
 <section id="search" hidden><h2>검색</h2><input id="s" type="search" aria-label="풀이 검색" placeholder="사랑, 재물, 운명"><div id="found"></div></section>
 <section id="saved" hidden><h2>보관함</h2><div id="history"></div><button class="go" id="wipe">보관한 기록 모두 지우기</button><p class="sub">기록과 생년월일은 이 기기의 브라우저에만 저장됩니다. 운세는 재미와 참고용입니다.</p>
  <div class="naver-box">
   <button type="button" class="naver-login-btn" data-naver-login><i class="n-mark">N</i>네이버로 3초 로그인</button>
-  <p class="sub" style="margin:0">네이버로 로그인하면 무료 체험 1건과 열람 기록을 계정에 저장해 다른 기기에서도 이어 볼 수 있어요. (네이버 로그인 연동 준비 중)</p>
+  <p class="sub" style="margin:0">네이버 로그인은 선택이에요. 로그인하지 않아도 모든 풀이를 무료로 이용할 수 있습니다.</p>
  </div>
 </section>
+<!-- ══════════ 광고 슬롯 ④: 하단 푸터 위 (모든 화면) ══════════ -->
+<div class="ad-slot" data-ad-slot="footer-banner" hidden>
+ <span class="ad-label">광고</span>
+ <div class="ad-box" id="ad-footer"></div>
+</div>
 <footer class="site-footer">
  <div class="foot-links" role="navigation" aria-label="사이트 안내">
   <a href="guide.html">사주 가이드</a>
@@ -310,14 +355,14 @@ table.pr-guide{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:6
   <a href="terms.html">이용약관</a>
   <a href="privacy.html">개인정보처리방침</a>
  </div>
- <p>홍월 사주 · DayLuck · dayluck.net</p>
+ <p>홍월 사주 · DayLuck · dayluck.net · <b>모든 풀이 100% 무료</b></p>
  <p>운세는 재미와 참고용이며, 의료·법률·재무 등 전문 상담을 대신하지 않습니다.</p>
- <p>이 사이트는 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받을 수 있습니다.</p>
- <p class="admin-line"><a href="#" id="admin-demo">관리자 데모: 잠금 해제/무료 횟수 초기화</a><span class="admin-note">제작자 검수용 · 일반 방문자용 아님</span></p>
+ <p>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 </footer>
 </main>
 <nav aria-label="메뉴" id="nav"></nav>
 <script src="saju-pro.js"></script>
+<script src="tarot.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const STEM='갑을병정무기경신임계',BR='자축인묘진사오미신유술해',ANI=['쥐','소','호랑이','토끼','용','뱀','말','양','원숭이','닭','개','돼지'];
@@ -328,7 +373,6 @@ const dayIdx=o=>mod(54+Math.round((Date.UTC(o.y,o.m-1,o.d)-Date.UTC(2000,0,1))/8
 const animal=o=>mod((o.m<2||(o.m===2&&o.d<4)?o.y-1:o.y)-4,12);
 const sign=o=>SIGNS.find(s=>o.m*100+o.d<=s[1]);
 function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,2246822507);return(h^(h>>>13))>>>0}
-const CARDS=['바보|새 출발|가볍게 첫걸음을 떼 보세요.','마법사|실행력|필요한 재료는 이미 손에 있습니다.','여사제|직관|서두르지 말고 속마음을 살피세요.','여황제|풍요|정성을 들인 것이 자라납니다.','황제|질서|규칙을 정하면 흔들림이 줄어듭니다.','교황|조언|경험 있는 사람에게 물어보세요.','연인|선택|마음이 가는 이유를 확인하세요.','전차|전진|방향을 정했다면 밀고 가도 좋습니다.','힘|인내|부드러움이 억지보다 강합니다.','은둔자|성찰|혼자 정리할 시간이 답을 줍니다.','운명의 수레바퀴|전환|흐름이 바뀌는 때, 유연하게 대응하세요.','정의|균형|사실을 따져 공정하게 판단하세요.','매달린 사람|관점|잠시 멈춰 거꾸로 바라보세요.','죽음|마무리|끝낼 것을 끝내야 새것이 들어옵니다.','절제|조화|섞고 맞추는 중간 길이 좋습니다.','악마|집착|나를 붙잡는 습관을 알아차리세요.','탑|변화|갑작스러운 일에는 기본부터 챙기세요.','별|희망|천천히 회복하고 있습니다.','달|불안|확실하지 않은 것은 확인하고 움직이세요.','태양|기쁨|드러내고 나누면 더 커집니다.','심판|각성|미뤘던 결정을 다시 마주할 때입니다.','세계|완성|한 바퀴를 잘 마무리합니다.'].map(s=>s.split('|'));
 
 
 /* img에 직접 만든 그림 주소를 넣으면 기본 그림 대신 표지로 쓰입니다 */
@@ -366,7 +410,7 @@ const put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const get=k=>{try{return localStorage.getItem(k)||''}catch(e){return''}};
 function save(title,text){put('hw-hist',JSON.stringify([{d:key,title,text},...hist().filter(h=>!(h.d===key&&h.title===title&&h.text===text))].slice(0,30)))}
 const views=['home','detail','play','ask','search','saved'];
-function go(v){views.forEach(i=>$(i).hidden=i!==v);$('detail-ads').hidden=v!=='detail';document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===(v==='detail'?'home':v)));if(v==='saved')renderSaved();scrollTo(0,0)}
+function go(v){views.forEach(i=>$(i).hidden=i!==v);syncAdSlots(v);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===(v==='detail'?'home':v)));if(v==='saved')renderSaved();scrollTo(0,0)}
 function open(id){
  const it=ITEMS.find(i=>i.id===id),two=id==='match';
  $('detail').innerHTML=`<button class="sub" id="back">← 목록으로</button><h2>${it.name}</h2><p class="sub">${it.sub}</p>
@@ -384,8 +428,9 @@ function open(id){
   }else{const el=mod(Math.floor((ti%10)/2)-Math.floor((dayIdx(a)%10)/2),5);
    score=58+hash($('a').value+key+id)%40;line=`${ANI[animal(a)]}띠 · ${sign(a)[0]} · ${STEM[dayIdx(a)%10]}${BR[dayIdx(a)%12]}일생`;
    body=`<p>${TEXT[id][el]}</p>`}
-  $('out').innerHTML=`<div class="box"><p class="sub">${key} · ${STEM[ti%10]}${BR[ti%12]}일 · ${line}</p><div class="score">${score}점</div>${body}</div>`+(two?pairRead(a,parse($('b').value))+saju(a,$('hr').value)+nameRead($('nm').value.trim()):deep(id,a,$('nm').value.trim(),$('hr').value))+'<div id="pro-report"></div>'+luckyCard(mod(Math.floor((ti%10)/2)-Math.floor((dayIdx(a)%10)/2),5));
+  $('out').innerHTML=`<div class="box"><p class="sub">${key} · ${STEM[ti%10]}${BR[ti%12]}일 · ${line}</p><div class="score">${score}점</div>${body}<p class="sub" style="margin:8px 0 0">🎉 완전 무료 · 공유하면 오늘의 운세도 함께 확인할 수 있어요.</p></div>`+adSlot('result-top-banner','detail')+(two?pairRead(a,parse($('b').value))+saju(a,$('hr').value)+nameRead($('nm').value.trim()):deep(id,a,$('nm').value.trim(),$('hr').value))+'<div id="pro-report"></div>'+luckyCard(mod(Math.floor((ti%10)/2)-Math.floor((dayIdx(a)%10)/2),5));
   if(window.SajuPro)SajuPro.mount($('pro-report'),{id:id,a:$('a').value,b:two?$('b').value:'',name:$('nm').value.trim(),h:$('hr').value,gender:$('gn').value,two:two});
+  if(typeof syncAdSlots==='function')syncAdSlots('detail');
   save(it.name,`${score}점 · ${line}`);$('out').scrollIntoView({behavior:'smooth'})};
  go('detail');
 }
@@ -516,24 +561,23 @@ function home(cat){
 }
 ['전체',...ITEMS.map(i=>i.cat)].forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>home(c);$('chips').append(b)});
 $('rail').onscroll=count;
-const ICON={home:['홈','<path d="M4 11 12 4l8 7v9H4z"/>'],play:['놀이터','<rect x="3" y="3" width="7" height="7" rx="2"/><path d="M17 3l4 7h-8zM4 14l6 6m0-6-6 6"/><circle cx="17" cy="17" r="4"/>'],ask:['질문하기','<path d="M4 20l1-4a8 8 0 1 1 3 3z"/><path d="M12 8v8m-4-4h8"/>'],search:['검색','<circle cx="11" cy="11" r="7"/><path d="m17 17 4 4"/>'],saved:['보관함','<path d="M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4m-8 4v9"/>']};
+const ICON={home:['홈','<path d="M4 11 12 4l8 7v9H4z"/>'],play:['타로운세','<rect x="3" y="3" width="7" height="7" rx="2"/><path d="M17 3l4 7h-8zM4 14l6 6m0-6-6 6"/><circle cx="17" cy="17" r="4"/>'],ask:['질문하기','<path d="M4 20l1-4a8 8 0 1 1 3 3z"/><path d="M12 8v8m-4-4h8"/>'],search:['검색','<circle cx="11" cy="11" r="7"/><path d="m17 17 4 4"/>'],saved:['보관함','<path d="M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4m-8 4v9"/>']};
 for(const[v,[n,p]]of Object.entries(ICON)){const b=document.createElement('button');b.dataset.v=v;b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>${n}`;b.onclick=()=>go(v);$('nav').append(b)}
-function shuffle(){
- const ids=CARDS.map((_,i)=>i);for(let i=ids.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[ids[i],ids[j]]=[ids[j],ids[i]]}
- $('tres').hidden=true;$('deck').innerHTML='';
- ids.slice(0,6).forEach((c,i)=>{const b=document.createElement('button');b.className='tarot';b.setAttribute('aria-label',`${i+1}번 카드`);b.innerHTML='<b>☾</b>';
-  b.onclick=()=>{const[n,k,t]=CARDS[c];b.innerHTML=`<b>${c}</b>${n}`;[...$('deck').children].forEach(x=>x.disabled=true);$('tres').hidden=false;$('tres').innerHTML=`<h3>${n} · ${k}</h3><p>${t}</p>`;save('타로 · '+n,t)};
-  $('deck').append(b)});
-}
-$('again').onclick=shuffle;shuffle();
 const ANS=['지금 해도 좋아요.','하루만 더 지켜보세요.','작게 시작하면 괜찮아요.','서두르면 아쉬움이 남아요.','마음이 이미 답을 알고 있어요.','믿을 만한 사람에게 먼저 물어보세요.','흐름은 당신 편이에요.','이번에는 쉬어 가는 쪽이 좋아요.'];
 $('qf').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();if(!q)return;const a=ANS[hash(q+key)%ANS.length];$('ans').hidden=false;$('ans').textContent=a;save('질문 · '+q,a)};
 $('s').oninput=()=>{const q=$('s').value.trim(),r=ITEMS.filter(i=>(i.cat+i.name+i.sub).includes(q));$('found').innerHTML=r.length?r.map(row).join(''):'<p class="sub">맞는 풀이가 없어요. 사랑이나 운명으로 찾아보세요.</p>';wire($('found'))};
 function renderSaved(){const h=hist();$('history').replaceChildren(...(h.length?h:[{title:'아직 기록이 없어요',text:'풀이를 보면 여기에 쌓입니다.',d:''}]).map(x=>{const d=document.createElement('div');d.className='box';for(const[t,v,c]of[['b',x.title],['p',x.text],['p',x.d,'sub']]){const e=document.createElement(t);e.textContent=v;if(c)e.className=c;d.append(e)}return d}))}
 $('wipe').onclick=()=>{try{localStorage.removeItem('hw-hist');localStorage.removeItem('hw-birth');localStorage.removeItem('hw-name');localStorage.removeItem('hw-hour');localStorage.removeItem('hw-gender');localStorage.removeItem('unse')}catch(e){}renderSaved()};
 $('lucky-home').innerHTML=luckyCard();
-const adminLink=$('admin-demo');if(adminLink)adminLink.onclick=e=>{e.preventDefault();if(window.SajuPro)SajuPro.adminToggle();};
-if(window.SajuPro&&SajuPro.refreshAdminLink)SajuPro.refreshAdminLink();
+/* ---- 광고 슬롯: 승인 전(단위 비어 있음)에는 모두 hidden, 채워지면 해당 화면에서만 표시 ---- */
+function adUnitOn(name){const a=window.DAYLUCK_ADS||{};return !!(a.enabled&&a.client&&a.units&&a.units[name]);}
+function adIns(name){const a=window.DAYLUCK_ADS;return `<ins class="adsbygoogle" style="display:block" data-ad-client="${a.client}" data-ad-slot="${a.units[name]}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;}
+function adSlot(name,view){const on=adUnitOn(name);return `<div class="ad-slot" data-ad-slot="${name}"${view?` data-ad-view="${view}"`:''} hidden><span class="ad-label">광고</span><div class="ad-box">${on?adIns(name):''}</div></div>`;}
+function prepareStaticAds(){document.querySelectorAll('.ad-slot[data-ad-slot]').forEach(el=>{const n=el.dataset.adSlot;if(!adUnitOn(n))return;const box=el.querySelector('.ad-box');if(box&&!box.children.length)box.innerHTML=adIns(n);});}
+function syncAdSlots(view){document.querySelectorAll('.ad-slot').forEach(el=>{const box=el.querySelector('.ad-box');const filled=!!(box&&box.children.length);const v=el.dataset.adView;const show=filled&&(!v||v===view);el.hidden=!show;if(show&&el.dataset.adPushed!=='1'){el.dataset.adPushed='1';try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}}});}
+window.DAYLUCK_AD_SLOT=adSlot;
+window.DAYLUCK_ON_REPORT_RENDERED=()=>syncAdSlots('detail');
+prepareStaticAds();
 $('s').oninput();home('전체');go('home');
 </script>
 </body>
