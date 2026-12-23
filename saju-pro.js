@@ -932,8 +932,8 @@
       var nameRel = dName === 0 ? '같은 기운으로 이어져 닮은 매력이 통합니다' : (dName === 1 || dName === 4) ? '서로 살리는 상생으로 이어져 부르는 소리부터 편안합니다' : '서로 누르는 상극으로 이어져 자극적이지만 조율이 필요합니다';
       h += '<p class="pr-note">두 이름을 나란히 부르면 ' + dA + '의 끝소리 ' + EL_S[lastA] + ' ↔ ' + dB + '의 첫소리 ' + EL_S[firstB] + ' — <b>' + nameRel + '</b>. ' + dA + '의 첫소리 ' + josa(EL_S[firstA], '과/와') + ' ' + dB + '의 끝소리 ' + josa(EL_S[lastB], '은/는') + ' ' + ((mod(lastB - firstA, 5) === 1 || mod(lastB - firstA, 5) === 4) ? '서로를 살려 주는 배열' : '서로 다른 결이라 각자 개성이 또렷한 배열') + '입니다.</p>';
     }
-    h += '<p class="pr-note"><b style="color:#f5f3f4">' + dA + ' 맞춤 한마디</b> — 용신은 ' + EL[yA.yong] + '. ' + dA + '의 색은 ' + ELEM_GUIDE[yA.yong].color.split(' ')[0] + ', 함께 있으면 좋은 방향은 ' + ELEM_GUIDE[yA.yong].dir + ' 쪽이며, 지치기 쉬운 때는 ' + EL_S[yA.gi] + ' 기운이 강한 곳을 피하세요.</p>';
-    h += '<p class="pr-note"><b style="color:#f5f3f4">' + dB + ' 맞춤 한마디</b> — 용신은 ' + EL[yB.yong] + '. ' + dB + '의 색은 ' + ELEM_GUIDE[yB.yong].color.split(' ')[0] + ', 함께 있으면 좋은 방향은 ' + ELEM_GUIDE[yB.yong].dir + ' 쪽이며, 지치기 쉬운 때는 ' + EL_S[yB.gi] + ' 기운이 강한 곳을 피하세요.</p></div>';
+    h += '<p class="pr-note"><b style="color:#f5f3f4">' + dA + ' 맞춤 한마디</b> — 용신은 ' + EL[yA.yong] + '. ' + dA + '의 색은 ' + ELEM_GUIDE[yA.yong].color.split(' ')[0] + ', 함께 있으면 좋은 방향은 ' + ELEM_GUIDE[yA.yong].dir + ' 방향이며, 지치기 쉬운 때는 ' + EL_S[yA.gi] + ' 기운이 강한 곳을 피하세요.</p>';
+    h += '<p class="pr-note"><b style="color:#f5f3f4">' + dB + ' 맞춤 한마디</b> — 용신은 ' + EL[yB.yong] + '. ' + dB + '의 색은 ' + ELEM_GUIDE[yB.yong].color.split(' ')[0] + ', 함께 있으면 좋은 방향은 ' + ELEM_GUIDE[yB.yong].dir + ' 방향이며, 지치기 쉬운 때는 ' + EL_S[yB.gi] + ' 기운이 강한 곳을 피하세요.</p></div>';
 
     /* ⑧ 갈등 해결 규칙 · 데이트·협업 */
     h += '<div class="pr-sec"><h3>⑧ 갈등 해결 규칙 · 잘 맞는 데이트·협업 <span class="pr-tag gold">정밀</span></h3>';
@@ -956,7 +956,7 @@
       '<span class="pr-chip on">' + esc(DAY_SHORT[relAB].split(' — ')[0]) + '</span>' +
       '<span class="pr-chip on">' + esc(D_SHORT[dKey].split(' — ')[0]) + '</span>' +
       '<span class="pr-chip on">' + esc(Y_SHORT[yKey].split(' — ')[0]) + '</span></div>';
-    h += '<p class="pr-note"><b style="color:#ffd479">총 결과 조합 한 줄 평</b> — “' + esc(E_SHORT[relAB].split(' — ')[0]) + ' · ' + esc(DAY_SHORT[relAB].split(' — ')[0]) + ' · ' + esc(D_SHORT[dKey].split(' — ')[0]) + ' · ' + esc(Y_SHORT[yKey].split(' — ')[0]) + '” 네 가지를 모으면 <b>' + total + '점(' + compatTexts(total) + ')</b>! ' + lblA + ' ♥ ' + josa(lblB, '은/는') + ' 가장 잘 맞는 쪽은 <b>' + best + ' ' + sc[best] + '점</b>, 조율이 필요한 쪽은 <b>' + worst + ' ' + sc[worst] + '점</b>이라 이 영역을 먼저 챙기면 관계가 한결 편안해집니다.</p>';
+    h += '<p class="pr-note"><b style="color:#ffd479">총 결과 조합 한 줄 평</b> — “' + esc(E_SHORT[relAB].split(' — ')[0]) + ' · ' + esc(DAY_SHORT[relAB].split(' — ')[0]) + ' · ' + esc(D_SHORT[dKey].split(' — ')[0]) + ' · ' + esc(Y_SHORT[yKey].split(' — ')[0]) + '” 네 가지를 모으면 <b>' + total + '점(' + compatTexts(total) + ')</b>! ' + lblA + ' ♥ ' + lblB + ' — 가장 잘 맞는 쪽은 <b>' + best + ' ' + sc[best] + '점</b>, 조율이 필요한 쪽은 <b>' + worst + ' ' + sc[worst] + '점</b>이라 이 영역을 먼저 챙기면 관계가 한결 편안해집니다.</p>';
     h += '<div class="pr-combo-keep"><b>✅ 지금 꼭 지킬 1가지</b><p>' + dA + ' · ' + dB + ' — ' + KEEP_ONE[worst] + '</p></div>';
     h += '</div>';
 
