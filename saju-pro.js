@@ -1217,7 +1217,7 @@
       var cls = 'pr-vt-age' + (b.cur ? ' cur' : '') + (b.best ? ' best' : '') + (b.worst && !b.best ? ' worst' : '');
       h += '<div class="' + cls + '"><span class="lb">' + b.label + (b.cur ? '<em>현재</em>' : '') + '</span>';
       h += '<span class="mt"><i style="width:' + clamp(b.score, 20, 96) + '%"></i></span>';
-      h += '<span class="bd">' + (b.best ? '★ ' : (b.care && !b.best ? '⚠ ' : '')) + b.badge + ' · ' + b.score + '점</span></div>';
+      h += '<span class="bd">' + (b.best ? '★황금기 ' : (b.care && !b.best ? '⚠주의 ' : '')) + b.badge + ' ' + b.score + '점</span></div>';
     });
     h += '</div>';
 
