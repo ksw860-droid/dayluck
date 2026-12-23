@@ -710,6 +710,18 @@
     none: '연지에 특별한 합충이 없는 무난한 띠 조합입니다 — 각자의 개성을 살리며 함께 만들어 가는 짝입니다.'
   };
 
+  /* ⑨ 총 결과 조합용 짧은 키워드 (네 가지 축: 오행 · 일간 · 일지 · 띠) */
+  var E_SHORT = ['같은 오행 — 나란히 가는 동반자', '상생 — 내가 상대를 채워 줌', '상극 — 내가 상대를 이끎', '상극 — 상대가 나를 이끎', '상생 — 상대가 나를 채워 줌'];
+  var DAY_SHORT = ['동료처럼 통하는 케미', '내가 표현하고 이끄는 케미', '현실을 함께 꾸리는 케미', '긴장 속에서 크는 케미', '받쳐 주고 배우는 케미'];
+  var D_SHORT = { yukhap: '육합 — 서로 끌어당김', samhap: '삼합 — 함께할 때 힘이 배로', chung: '충 — 끌림 속 부딪힘', hyeong: '형 — 예민한 잔소리 주의', pa: '파 — 서운함이 쌓이기 쉬움', hae: '해 — 말 안 하면 서운함', same: '같은 지지 — 닮은 고집', none: '무난 — 만들어 가는 리듬' };
+  var Y_SHORT = { yukhap: '육합 — 주변도 편안한 짝', samhap: '삼합 — 장기 계획에 강함', chung: '상충 — 정반대가 주는 배움', wonjin: '원진 — 말투에 서운함 주의', hyeong: '형 — 서운한 기준 충돌', pa: '파 — 새로움이 필요한 짝', hae: '해 — 표현이 보약', same: '같은 띠 — 공감대 큼', none: '무난 — 개성 존중' };
+  var KEEP_ONE = {
+    '재물': '한 달에 한 번, 둘이 함께 쓰는 돈 항목을 적어 확인하기',
+    '결혼': '집안일과 역할을 미리 글로 나눠 두기',
+    '연애': '일주일에 한 번, 고마웠던 순간을 말로 꺼내기',
+    '소통': '화가 날 때는 1시간 뒤에 다시 이야기하기'
+  };
+
   /* 관계 유형별 연애 화법 — {A}=나, {B}=상대 ([나→상대, 상대→나]) */
   var COMM_STYLE = [
     ['{A}는 {B}에게 “같이 정하자”고 물을 때 마음이 열립니다. {B}는 결론만 말하기보다 함께 고민을 나누면 좋습니다.',
@@ -855,7 +867,7 @@
     h += '<tr><td class="rowh">띠 · 별자리</td><td>' + ANI[animalOf(A.o)] + '띠 · ' + zA[0] + '</td><td>' + ANI[animalOf(B.o)] + '띠 · ' + zB[0] + '</td></tr>';
     h += '<tr><td class="rowh">일간 기질</td><td style="font-size:10.5px">' + DAY_BRIEF[A.dayStem] + '</td><td style="font-size:10.5px">' + DAY_BRIEF[B.dayStem] + '</td></tr></table></div>';
     h += '<div class="pr-bar" style="margin-top:10px"><span>종합 궁합 · ' + compatTexts(total) + '</span><span class="track"><i class="fill" style="width:' + total + '%"></i></span><b>' + total + '</b></div>';
-    h += '<p class="pr-note">' + (lblA === '나' ? '나와 ' : lblA + '과 ') + lblB + '의 종합 궁합은 <b>' + total + '점(' + compatTexts(total) + ')</b>입니다. 가장 잘 맞는 영역은 <b>' + best + ' ' + sc[best] + '점</b>, 가장 노력이 필요한 영역은 <b>' + worst + ' ' + sc[worst] + '점</b>이에요.</p></div>';
+    h += '<p class="pr-note">' + (lblA === '나' ? '나와 ' : lblA + '과 ') + lblB + '의 종합 궁합은 <b>' + total + '점(' + compatTexts(total) + ')</b>입니다. 두 사람의 네 가지 조합과 세부 점수는 아래에서 하나씩 풀어 드립니다.</p></div>';
 
     /* ② 일간 오행 25조합 — 감정 · 애정 표현 */
     h += '<div class="pr-sec"><h3>② 일간(천간) 오행 조합 — 감정·애정 표현 <span class="pr-tag gold">정밀</span></h3>';
@@ -928,6 +940,25 @@
     h += '<p class="pr-note" style="margin-top:0"><b style="color:#f5f3f4">' + dA + ' · ' + dB + '의 갈등 해결 3원칙</b></p><ul style="padding-left:18px;margin:4px 0;font-size:12px;line-height:1.65;color:var(--sub)">';
     CONFLICT_RULES[relAB].forEach(function (r) { h += '<li>' + r + '</li>'; });
     h += '</ul><p class="pr-note"><b style="color:#f5f3f4">잘 맞는 데이트·협업</b> — ' + DATE_COOP[relAB][0] + ' ' + DATE_COOP[relAB][1] + '</p></div>';
+
+    /* ⑨ 총 결과 조합 — 4축 요약 카드 */
+    h += '<div class="pr-sec" id="pr-total-combo"><h3>⑨ 총 결과 조합 <span class="pr-tag gold">총정리</span></h3>';
+    h += '<div class="pr-tablewrap"><table class="pr-table pr-combo-table"><tr><th>축</th><th>조합</th><th>한눈에</th></tr>';
+    h += '<tr><td class="rowh">오행 조합</td><td>' + EL_S[eA] + ' ↔ ' + EL_S[eB] + '<br>보완도 ' + comp + '%</td><td>' + E_SHORT[relAB] + '</td></tr>';
+    h += '<tr><td class="rowh">일간 조합</td><td>' + stName(A.dayStem) + ' ↔ ' + stName(B.dayStem) + '</td><td>' + DAY_SHORT[relAB] + '</td></tr>';
+    h += '<tr><td class="rowh">일지 조합</td><td>' + BR[A.dayBranch] + ' ↔ ' + BR[B.dayBranch] + '<br>' + dLabels.join(' · ') + '</td><td>' + D_SHORT[dKey] + '</td></tr>';
+    h += '<tr><td class="rowh">띠 조합</td><td>' + ANI[animalOf(A.o)] + '띠 ↔ ' + ANI[animalOf(B.o)] + '띠<br>' + yLabels.join(' · ') + '</td><td>' + Y_SHORT[yKey] + '</td></tr>';
+    h += '</table></div>';
+    h += '<div class="pr-combo-score"><div><span class="pr-combo-num">' + total + '</span><em>점 · ' + compatTexts(total) + '</em></div>' +
+      '<div class="pr-combo-tags"><b>' + dA + ' ♥ ' + dB + '</b><span>관계 키워드</span></div></div>';
+    h += '<div class="pr-chips" style="margin-top:8px">' +
+      '<span class="pr-chip on">' + esc(E_SHORT[relAB].split(' — ')[0]) + '</span>' +
+      '<span class="pr-chip on">' + esc(DAY_SHORT[relAB].split(' — ')[0]) + '</span>' +
+      '<span class="pr-chip on">' + esc(D_SHORT[dKey].split(' — ')[0]) + '</span>' +
+      '<span class="pr-chip on">' + esc(Y_SHORT[yKey].split(' — ')[0]) + '</span></div>';
+    h += '<p class="pr-note"><b style="color:#ffd479">총 결과 조합 한 줄 평</b> — “' + esc(E_SHORT[relAB].split(' — ')[0]) + ' · ' + esc(DAY_SHORT[relAB].split(' — ')[0]) + ' · ' + esc(D_SHORT[dKey].split(' — ')[0]) + ' · ' + esc(Y_SHORT[yKey].split(' — ')[0]) + '” 네 가지를 모으면 <b>' + total + '점(' + compatTexts(total) + ')</b>! ' + lblA + ' ♥ ' + josa(lblB, '은/는') + ' 가장 잘 맞는 쪽은 <b>' + best + ' ' + sc[best] + '점</b>, 조율이 필요한 쪽은 <b>' + worst + ' ' + sc[worst] + '점</b>이라 이 영역을 먼저 챙기면 관계가 한결 편안해집니다.</p>';
+    h += '<div class="pr-combo-keep"><b>✅ 지금 꼭 지킬 1가지</b><p>' + dA + ' · ' + dB + ' — ' + KEEP_ONE[worst] + '</p></div>';
+    h += '</div>';
 
     h += toolsBar() + '</section>';
     return h;

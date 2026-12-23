@@ -27,12 +27,11 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Brush+Script&family=Noto+Sans+KR:wght@400;700;900&display=swap">
 <style>body{margin:0}[hidden]{display:none!important}</style>
-<!-- ══════════ Google AdSense 게시자 코드 삽입 위치 (승인 후 주석 해제) ══════════
-     승인되면 아래 주석을 풀고 ca-pub-XXXXXXXXXXXXXXXX 를 실제 게시자 ID로 바꾸세요.
-     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
-     Google Search Console 소유권 확인 메타태그도 이 자리에 함께 넣으면 됩니다.
-     <meta name="google-site-verification" content="여기에-확인코드">
-     ══════════════════════════════════════════════════════════════════ -->
+<!-- ══════════ Google AdSense 게시자 코드 · 소유권 확인 메타태그 (pub-2436014514551894) ══════════ -->
+<meta name="google-adsense-account" content="ca-pub-2436014514551894">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2436014514551894" crossorigin="anonymous"></script>
+<!-- Google Search Console 소유권 확인 메타태그는 이 자리에 함께 넣으면 됩니다.
+     <meta name="google-site-verification" content="여기에-확인코드"> -->
 
 <!-- ══════════ 광고 슬롯 설정 — 애드센스 승인 후 아래 3개 값만 채우면 4곳에 자동 표시 ══════════
      · enabled: true · client: 'ca-pub-실제ID' · units: 각 광고 단위의 숫자 data-ad-slot ID
@@ -40,7 +39,7 @@
 <script id="dl-ad-config">
 window.DAYLUCK_ADS = {
   enabled: false,
-  client: '',
+  client: 'ca-pub-2436014514551894',
   units: {
     'home-bottom-banner': '',
     'result-top-banner': '',
@@ -266,6 +265,16 @@ table.pr-guide{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:6
 .pr-time4 div{border:1px solid var(--line);border-radius:12px;padding:9px 10px;background:#101013;font-size:11px;color:var(--sub)}
 .pr-time4 b{display:block;font-size:12.5px;color:var(--fg)}
 .pr-time4 .now{border-color:var(--red)}
+.pr-combo-table td:last-child{text-align:left;font-size:11px;line-height:1.55;color:var(--fg)}
+.pr-combo-score{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:12px 14px;border-radius:14px;border:1px solid #6d5320;background:linear-gradient(160deg,#241b09,#101013)}
+.pr-combo-num{font-size:34px;font-weight:900;color:#ffd479;line-height:1}
+.pr-combo-score em{font-style:normal;font-size:12px;color:var(--sub);margin-left:4px}
+.pr-combo-tags{text-align:right}
+.pr-combo-tags b{display:block;font-size:13px}
+.pr-combo-tags span{font-size:10px;color:var(--sub)}
+.pr-combo-keep{margin-top:10px;padding:10px 12px;border-radius:12px;background:#101013;border:1px solid var(--line)}
+.pr-combo-keep b{display:block;font-size:11px;color:#ffd479;margin-bottom:2px}
+.pr-combo-keep p{margin:0;font-size:12px;color:var(--fg);line-height:1.6}
 .pr-paynote{font-size:10.5px;color:var(--sub);line-height:1.6;margin:8px 0 0}
 .pr-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:2px}
 .pr-tools button{padding:8px 12px;border:1px solid var(--line);border-radius:99px;font-size:12px;color:var(--fg);background:#141416}
@@ -303,6 +312,11 @@ table.pr-guide{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:6
   .pr-three{break-inside:avoid}
   .pr-chip{border-color:#bbb!important;color:#111!important;background:#fff!important}
   .pr-tag{color:#555!important;border-color:#aaa!important;background:#fff!important}
+  .pr-combo-score,.pr-combo-keep{background:#fff!important;border-color:#ccc!important;color:#111!important}
+  .pr-combo-num{color:#7a4d00!important}
+  .pr-combo-keep b{color:#7a4d00!important}
+  .pr-combo-keep p{color:#111!important}
+  .pr-combo-table td:last-child{color:#111!important}
   h2,h3{page-break-after:avoid}
   a{color:#111!important;text-decoration:none!important}
 }
@@ -361,7 +375,7 @@ table.pr-guide{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:6
 </footer>
 </main>
 <nav aria-label="메뉴" id="nav"></nav>
-<script src="saju-pro.js?v=20261223c"></script>
+<script src="saju-pro.js?v=20261223d"></script>
 <script src="tarot.js?v=20261223"></script>
 <script>
 const $=id=>document.getElementById(id);
