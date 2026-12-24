@@ -175,6 +175,8 @@ nav [aria-current=true]{background:#ffffff26}
 .lucky-item b{font-size:13px;line-height:1.45;font-weight:700}
 .lucky-item .desc{font-size:11.5px;line-height:1.55;color:var(--sub)}
 .lucky-item .go-link{margin-top:auto;padding-top:6px;font-size:12px;font-weight:700;color:var(--fg)}
+.lucky-item .price{font-size:12.5px;font-weight:800;color:#ffb04a;line-height:1.35}
+.lucky-item .price small{display:block;margin-top:1px;font-size:9.5px;font-weight:400;color:var(--sub);line-height:1.45}
 .lucky-more{display:block;margin-top:12px;text-align:center;font-size:12.5px;color:var(--fg);text-decoration:underline;text-underline-offset:3px}
 .lucky-note{margin:10px 0 0;font-size:10.5px;line-height:1.65;color:var(--sub)}
 .ad-slot{margin:20px 0 4px}
@@ -746,12 +748,15 @@ function deep(id,a,name,h){
  <div class="box"><h3>2027년 정미년(丁未) 큰 흐름</h3><p>${YEAR[yr]}</p><p class="sub">정미년은 2027년 입춘(2월 4일 무렵)부터로 봅니다.</p></div>${saju(a,h)}${nameRead(name)}`;
 }
 /* ---- 데일리픽스 행운템 추천 카드 (쿠팡 파트너스 제휴 링크) ----
-   확인된 제휴 링크만 사용하며, 가격은 표시하지 않습니다(실시간 쿠팡 확인). */
+   확인된 제휴 링크만 사용합니다. 가격은 확인된 항목(NO.05·06)만 기준일을 붙여 표시하고,
+   실시간 가격·재고는 쿠팡에서 확인하도록 안내합니다. */
 const LUCKY_ITEMS=[
  ['01','스피디 양면발열 손난로 겸용 보조배터리 5200mAh','3초 만에 따뜻해지는 양면발열 손난로 · 보조배터리 겸용','https://link.coupang.com/a/jGtCxlemk0'],
  ['02','더클래스 안티포그 김서림 방지제','겨울 아침 앞유리·안경의 김서림을 맑게','https://link.coupang.com/a/jGtKp6mvx6'],
  ['03','버블싹 폼 클리너','물 없이 거품만 짜서 운동화를 깔끔하게','https://link.coupang.com/a/jGtNbtmutM'],
- ['04','누아트 LED 충전식 손난로 보조배터리 5000mAh','LED 온도 표시 · 양면발열 2in1 손난로','https://link.coupang.com/a/jGBaP7bAVU']
+ ['04','누아트 LED 충전식 손난로 보조배터리 5000mAh','LED 온도 표시 · 양면발열 2in1 손난로','https://link.coupang.com/a/jGBaP7bAVU'],
+ ['05','닥터메모리 무중력 아치 신발깔창','발편한 아치 깔창 · 발충격 32% 감소 설계 · 하루 걸음이 가벼워지는 이동운','https://link.coupang.com/a/jJpxQSMzmK','9,900원','2026.12.24 기준 · 실시간 가격은 쿠팡에서 확인'],
+ ['06','린델 1+1 꽃무늬 양털 기모 보온조끼','1+1 두 벌 · 한 벌당 8,450원 꼴 · 겨울 온기를 나누는 가정운 보온조끼','https://link.coupang.com/a/jJue5FOhfE','16,900원 (1+1)','2026.12.24 기준 · 실시간 가격·옵션은 쿠팡에서 확인']
 ];
 /* 순서: 비겁, 식상, 재성, 관성, 인성 (TEXT 와 같은 순서) */
 const LUCKY_TIP=[
@@ -765,8 +770,8 @@ function luckyCard(el){
  const tip=el==null?null:LUCKY_TIP[el];
  return `<section class="lucky" aria-label="오늘의 기운을 보완하는 데일리픽스 추천">
  <h3>오늘의 기운을 보완하는 데일리픽스</h3>
- <p class="sub">${tip?`오늘 나에게 들어오는 기운은 <b>${tip[0]}</b>. ${tip[1]}`:'겨울날 몸과 일상을 챙겨 주는 실속 아이템 네 가지. 생년월일을 넣고 풀이를 보면 오늘의 기운에 맞는 행운템을 표시해 드려요.'}</p>
- <div class="lucky-grid">${LUCKY_ITEMS.map(([no,name,desc,href])=>`<a class="lucky-item${tip&&tip[2]===no?' is-today':''}" href="${href}" target="_blank" rel="sponsored noopener noreferrer"><span class="no">NO. ${no}${tip&&tip[2]===no?' · 오늘의 추천':''}</span><b>${name}</b><span class="desc">${desc}</span><span class="go-link">쿠팡에서 보기 →</span></a>`).join('')}</div>
+ <p class="sub">${tip?`오늘 나에게 들어오는 기운은 <b>${tip[0]}</b>. ${tip[1]}`:'겨울날 몸과 일상을 챙겨 주는 실속 아이템 여섯 가지. 생년월일을 넣고 풀이를 보면 오늘의 기운에 맞는 행운템을 표시해 드려요.'}</p>
+ <div class="lucky-grid">${LUCKY_ITEMS.map(([no,name,desc,href,price,pnote])=>`<a class="lucky-item${tip&&tip[2]===no?' is-today':''}" href="${href}" target="_blank" rel="sponsored noopener noreferrer"><span class="no">NO. ${no}${tip&&tip[2]===no?' · 오늘의 추천':''}</span><b>${name}</b><span class="desc">${desc}</span>${price?`<span class="price">${price}<small>${pnote||'실시간 가격은 쿠팡에서 확인'}</small></span>`:''}<span class="go-link">쿠팡에서 보기 →</span></a>`).join('')}</div>
  <a class="lucky-more" href="https://ksw860-droid.github.io/daily-picks/" target="_blank" rel="noopener">데일리픽스 전체 모음 보기 →</a>
  <p class="lucky-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 실시간 쿠팡에서 확인하세요. 운세 내용은 재미와 참고용입니다.</p>
  </section>`;
