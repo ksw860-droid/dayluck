@@ -190,6 +190,19 @@ nav [aria-current=true]{background:#ffffff26}
 .naver-login-btn:active{opacity:.85}
 .naver-login-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .naver-box{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#0f1012;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+/* ===== 네이버 로그인 완료 상태 ===== */
+.naver-done{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;max-width:100%}
+.naver-badge{display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border-radius:10px;background:linear-gradient(180deg,#15271c,#0e1612);border:1px solid #1f6b3d;color:#bff5d4;font-weight:700;font-size:11.5px;line-height:1;white-space:nowrap}
+.naver-badge .chk{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;background:#03c75a;color:#fff;font-size:9.5px;font-weight:900;line-height:1;flex:0 0 auto}
+.naver-badge .nm{max-width:76px;overflow:hidden;text-overflow:ellipsis;color:#ffd479}
+.naver-logout{padding:7px 9px;border-radius:10px;border:1px solid var(--line);background:#17131a;color:var(--sub);font-size:11.5px;font-weight:700;line-height:1;white-space:nowrap}
+.naver-logout:active{opacity:.8}
+.naver-logout:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.naver-ok-banner{display:flex;align-items:center;gap:9px;margin:0 0 10px;padding:11px 13px;border-radius:14px;background:linear-gradient(180deg,#1c1710,#121016);border:1px solid #6d5320;color:#ffe7b0;font-size:13px;font-weight:700;line-height:1.45}
+.naver-ok-banner .chk{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:#03c75a;color:#fff;font-size:12px;font-weight:900}
+.naver-ok-banner .txt{flex:1;min-width:0}
+.naver-ok-banner .txt small{display:block;font-size:11px;font-weight:400;color:#c9c5ca}
+.naver-ok-banner .x{flex:0 0 auto;padding:4px 6px;border-radius:8px;color:var(--sub);font-size:14px;line-height:1}
 .dl-modal{position:fixed;inset:0;z-index:50;background:#000b;display:flex;align-items:center;justify-content:center;padding:18px}
 .dl-modal-card{width:100%;max-width:360px;background:#17131a;border:1px solid #5b3a41;border-radius:18px;padding:18px 16px 14px;box-shadow:0 18px 50px #000c}
 .dl-modal-card h4{margin:0 0 8px;font-size:16px}
@@ -795,6 +808,62 @@ function prepareStaticAds(){document.querySelectorAll('.ad-slot[data-ad-slot]').
 function syncAdSlots(view){document.querySelectorAll('.ad-slot').forEach(el=>{const box=el.querySelector('.ad-box');const filled=!!(box&&box.children.length);const v=el.dataset.adView;const show=filled&&(!v||v===view);el.hidden=!show;if(show&&el.dataset.adPushed!=='1'){el.dataset.adPushed='1';try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}}});}
 window.DAYLUCK_AD_SLOT=adSlot;
 window.DAYLUCK_ON_REPORT_RENDERED=()=>syncAdSlots('detail');
+/* ══════════ 네이버 로그인 완료 상태 — Worker 콜백 리다이렉트(/?naver_ok=1&name=...) 처리 ══════════
+   · 이름 권한 해제·값 없음('회원' 등)이면 이름 없이 "네이버 로그인 완료"만 표시
+   · localStorage(dayluck_naver_login)에 상태 저장, 주소창 쿼리는 history.replaceState로 정리
+   · 로그아웃 시 저장 상태를 지우고 기존 [data-naver-login] 버튼으로 복구 */
+(function(){
+ const NK='dayluck_naver_login';
+ let p=null;try{p=new URLSearchParams(location.search)}catch(e){}
+ const arrived=!!(p&&p.get('naver_ok')==='1');
+ function cleanName(v){v=String(v==null?'':v).replace(/[\u0000-\u001f<>"'`]/g,'').trim().slice(0,20);return (v&&v!=='회원'&&v!=='네이버회원')?v:''}
+ function readSt(){try{const o=JSON.parse(localStorage.getItem(NK)||'null');return (o&&o.naverLoggedIn===true)?o:null}catch(e){return null}}
+ function writeSt(name){try{localStorage.setItem(NK,JSON.stringify({naverLoggedIn:true,name:name||'',at:Date.now()}))}catch(e){}}
+ function clearSt(){try{localStorage.removeItem(NK)}catch(e){}}
+ if(arrived){
+  writeSt(cleanName(p.get('name')));
+  try{p.delete('naver_ok');p.delete('name');p.delete('state');p.delete('code');const q=p.toString();history.replaceState(null,'',location.pathname+(q?'?'+q:'')+location.hash)}catch(e){}
+ }
+ function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+ function paint(){
+  const st=readSt();
+  document.querySelectorAll('[data-naver-login]').forEach(function(btn){
+   let done=btn.nextElementSibling;
+   if(!done||!done.classList||!done.classList.contains('naver-done')){
+    done=document.createElement('span');done.className='naver-done';done.setAttribute('data-naver-done','');
+    btn.parentNode.insertBefore(done,btn.nextSibling);
+   }
+   if(st){
+    btn.hidden=true;done.hidden=false;
+    done.innerHTML='<span class="naver-badge" role="status" aria-label="네이버 로그인 완료">'+
+      (st.name?'<span class="chk" aria-hidden="true">✓</span><span class="nm">'+esc(st.name)+'</span>님 · 로그인 완료':'<span class="chk" aria-hidden="true">✓</span>네이버 로그인 완료')+
+      '</span><button type="button" class="naver-logout" data-naver-logout aria-label="네이버 로그아웃">로그아웃</button>';
+   }else{
+    btn.hidden=false;done.hidden=true;done.innerHTML='';
+   }
+  });
+ }
+ let banner=null,bannerTimer=0;
+ function closeBanner(){if(banner&&banner.parentNode)banner.parentNode.removeChild(banner);banner=null;if(bannerTimer)clearTimeout(bannerTimer)}
+ function showBanner(name){
+  closeBanner();
+  banner=document.createElement('div');
+  banner.className='naver-ok-banner';banner.setAttribute('role','status');banner.setAttribute('aria-live','polite');
+  banner.innerHTML='<span class="chk" aria-hidden="true">✓</span><span class="txt">네이버 로그인이 완료되었습니다.'+
+   (name?'<small>'+esc(name)+'님, 환영합니다.</small>':'<small>이제 모든 풀이를 그대로 이용할 수 있어요.</small>')+
+   '</span><button type="button" class="x" data-banner-close aria-label="알림 닫기">✕</button>';
+  const main=document.querySelector('main');
+  if(main)main.insertBefore(banner,main.firstChild);else document.body.insertBefore(banner,document.body.firstChild);
+  banner.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.closest('[data-banner-close]'))closeBanner()});
+  bannerTimer=setTimeout(closeBanner,15000);
+ }
+ document.addEventListener('click',function(ev){
+  const b=ev.target&&ev.target.closest?ev.target.closest('[data-naver-logout]'):null;
+  if(!b)return;ev.preventDefault();clearSt();closeBanner();paint();
+ });
+ paint();
+ if(arrived){const st=readSt();showBanner(st?st.name:'')}
+})();
 prepareStaticAds();
 $('s').oninput();home('전체');go('home');
 function routeFromUrl(){let t='';try{t=(location.hash.replace(/^#\/?/,'')||new URLSearchParams(location.search).get('tab')||'').toLowerCase()}catch(e){}
