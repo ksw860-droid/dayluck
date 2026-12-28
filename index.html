@@ -11,12 +11,16 @@
 <link rel="canonical" href="https://dayluck.net/">
 <link rel="alternate" hreflang="ko" href="https://dayluck.net/">
 <link rel="alternate" hreflang="ja" href="https://dayluck.net/ja/">
+<link rel="alternate" hreflang="zh-Hant" href="https://dayluck.net/zh/">
+<link rel="alternate" hreflang="en" href="https://dayluck.net/en/">
 <link rel="alternate" hreflang="x-default" href="https://dayluck.net/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000000'/%3E%3Ccircle cx='27' cy='34' r='19' fill='%23ff2f55'/%3E%3Ccircle cx='36' cy='27' r='16' fill='%23000000'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="오늘의운세타로 · 오늘의 사주">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="오늘의운세타로 | 사주·타로·궁합·동물관상 - 오늘의 사주">
 <meta property="og:description" content="오늘의운세타로에서 무료로 보는 오늘의 운세·사주·타로 3장·궁합·150종 동물관상. 생년월일 하나로 일진·오행·2027년 월별 운세까지 한 번에.">
 <meta property="og:url" content="https://dayluck.net/">
@@ -212,9 +216,12 @@ nav [aria-current=true]{background:#ffffff26}
 .naver-ok-banner .txt small{display:block;font-size:11px;font-weight:400;color:#c9c5ca}
 .naver-ok-banner .x{flex:0 0 auto;padding:4px 6px;border-radius:8px;color:var(--sub);font-size:14px;line-height:1}
 .topbar{flex-wrap:wrap;row-gap:8px}
-.topbar-right{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex:0 0 auto;flex-wrap:wrap}
+.topbar-right{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex:1 1 auto;min-width:0;flex-wrap:wrap}
 .lang-switch{display:inline-flex;align-items:center;gap:4px;padding:7px 10px;border-radius:99px;border:1px solid var(--line);color:var(--sub);font-size:11.5px;font-weight:700;text-decoration:none;white-space:nowrap;line-height:1}
 .lang-switch:hover,.lang-switch:focus-visible{border-color:var(--red);color:var(--fg)}
+.lang-nav{display:flex;align-items:center;justify-content:flex-end;gap:4px;flex-wrap:wrap}
+.lang-switch[aria-current=page]{border-color:var(--red);color:#fff;background:#2a0c14}
+@media (max-width:420px){.logo-sub{display:none}.lang-nav{gap:2px}.lang-switch{padding:5px 5px;font-size:9.5px;gap:1px}}
 @media (max-width:380px){.naver-badge{font-size:10.5px;padding:6px 8px;gap:4px}.naver-badge .nm{max-width:58px}.naver-logout{padding:6px 8px;font-size:10.5px}}
 .dl-modal{position:fixed;inset:0;z-index:50;background:#000b;display:flex;align-items:center;justify-content:center;padding:18px}
 .dl-modal-card{width:100%;max-width:360px;background:#17131a;border:1px solid #5b3a41;border-radius:18px;padding:18px 16px 14px;box-shadow:0 18px 50px #000c}
@@ -551,7 +558,7 @@ table.pr-guide{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:6
 @media (max-width:350px){.an-art{width:86px;height:86px}.an-art span{font-size:46px}.an-side-name{font-size:14px}.an-bar{grid-template-columns:80px 1fr 34px}.an-gwan-type p{font-size:13.5px}}
 </style>
 <main>
-<div class="topbar"><div class="logo">홍월<span class="logo-sub">dayluck.net</span></div><div class="topbar-right"><a class="lang-switch" href="/ja/" hreflang="ja" lang="ja" aria-label="日本語版に切り替え">🇯🇵 日本語</a><button type="button" class="naver-login-btn" data-naver-login aria-label="네이버로 3초 로그인"><i class="n-mark">N</i>네이버로 3초 로그인</button></div></div>
+<div class="topbar"><div class="logo">홍월<span class="logo-sub">dayluck.net</span></div><div class="topbar-right"><div class="lang-nav" aria-label="언어"><a class="lang-switch" href="/" hreflang="ko" lang="ko" aria-current="page">🇰🇷 한국어</a><a class="lang-switch" href="/ja/" hreflang="ja" lang="ja">🇯🇵 日本語</a><a class="lang-switch" href="/zh/" hreflang="zh-Hant" lang="zh-Hant">🇹🇼 中文</a><a class="lang-switch" href="/en/" hreflang="en" lang="en">🇬🇧 EN</a></div><button type="button" class="naver-login-btn" data-naver-login aria-label="네이버로 3초 로그인"><i class="n-mark">N</i>네이버로 3초 로그인</button></div></div>
 <section id="home">
  <div class="chips" id="chips"></div>
  <div class="wrap"><div class="rail" id="rail"></div><div class="count" id="count"></div></div>
@@ -598,6 +605,9 @@ table.pr-guide{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:6
   <a href="about.html">소개</a>
   <a href="terms.html">이용약관</a>
   <a href="privacy.html">개인정보처리방침</a>
+  <a href="/ja/" hreflang="ja">日本語</a>
+  <a href="/zh/" hreflang="zh-Hant">中文</a>
+  <a href="/en/" hreflang="en">English</a>
  </div>
  <p>홍월 사주 · DayLuck · dayluck.net · <b>모든 풀이 100% 무료</b></p>
  <p>운세는 재미와 참고용이며, 의료·법률·재무 등 전문 상담을 대신하지 않습니다.</p>
