@@ -6,6 +6,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://dayluck.net/ja/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dayluck.net/zh/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dayluck.net/en/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dayluck.net/vi/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://dayluck.net/th/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://dayluck.net/id/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dayluck.net/"/>
     <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
@@ -17,6 +20,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://dayluck.net/ja/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dayluck.net/zh/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dayluck.net/en/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dayluck.net/vi/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://dayluck.net/th/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://dayluck.net/id/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dayluck.net/"/>
     <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
@@ -28,6 +34,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://dayluck.net/ja/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dayluck.net/zh/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dayluck.net/en/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dayluck.net/vi/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://dayluck.net/th/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://dayluck.net/id/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dayluck.net/"/>
     <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
@@ -39,6 +48,51 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://dayluck.net/ja/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dayluck.net/zh/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dayluck.net/en/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dayluck.net/vi/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://dayluck.net/th/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://dayluck.net/id/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dayluck.net/"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://dayluck.net/vi/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://dayluck.net/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dayluck.net/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dayluck.net/zh/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dayluck.net/en/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dayluck.net/vi/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://dayluck.net/th/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://dayluck.net/id/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dayluck.net/"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://dayluck.net/th/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://dayluck.net/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dayluck.net/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dayluck.net/zh/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dayluck.net/en/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dayluck.net/vi/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://dayluck.net/th/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://dayluck.net/id/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dayluck.net/"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://dayluck.net/id/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://dayluck.net/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dayluck.net/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dayluck.net/zh/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dayluck.net/en/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dayluck.net/vi/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://dayluck.net/th/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://dayluck.net/id/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dayluck.net/"/>
     <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
@@ -62,17 +116,11 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://dayluck.net/ja/terms.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dayluck.net/zh/terms.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dayluck.net/en/terms.html"/>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://dayluck.net/privacy.html</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://dayluck.net/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://dayluck.net/ja/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dayluck.net/zh/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://dayluck.net/en/privacy.html"/>
-    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dayluck.net/vi/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://dayluck.net/th/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://dayluck.net/id/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dayluck.net/terms.html"/>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
@@ -82,16 +130,10 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://dayluck.net/ja/terms.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dayluck.net/zh/terms.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dayluck.net/en/terms.html"/>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://dayluck.net/ja/privacy.html</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://dayluck.net/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://dayluck.net/ja/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dayluck.net/zh/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://dayluck.net/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dayluck.net/vi/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://dayluck.net/th/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://dayluck.net/id/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dayluck.net/terms.html"/>
     <lastmod>2026-12-28</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
@@ -102,16 +144,10 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://dayluck.net/ja/terms.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dayluck.net/zh/terms.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dayluck.net/en/terms.html"/>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://dayluck.net/zh/privacy.html</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://dayluck.net/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://dayluck.net/ja/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dayluck.net/zh/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://dayluck.net/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dayluck.net/vi/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://dayluck.net/th/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://dayluck.net/id/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dayluck.net/terms.html"/>
     <lastmod>2026-12-28</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
@@ -122,6 +158,94 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://dayluck.net/ja/terms.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dayluck.net/zh/terms.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dayluck.net/en/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dayluck.net/vi/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://dayluck.net/th/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://dayluck.net/id/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dayluck.net/terms.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://dayluck.net/vi/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://dayluck.net/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dayluck.net/ja/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dayluck.net/zh/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dayluck.net/en/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dayluck.net/vi/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://dayluck.net/th/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://dayluck.net/id/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dayluck.net/terms.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://dayluck.net/th/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://dayluck.net/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dayluck.net/ja/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dayluck.net/zh/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dayluck.net/en/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dayluck.net/vi/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://dayluck.net/th/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://dayluck.net/id/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dayluck.net/terms.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://dayluck.net/id/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://dayluck.net/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dayluck.net/ja/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dayluck.net/zh/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dayluck.net/en/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dayluck.net/vi/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://dayluck.net/th/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://dayluck.net/id/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dayluck.net/terms.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://dayluck.net/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://dayluck.net/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dayluck.net/ja/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dayluck.net/zh/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dayluck.net/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dayluck.net/vi/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://dayluck.net/th/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://dayluck.net/id/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dayluck.net/privacy.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://dayluck.net/ja/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://dayluck.net/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dayluck.net/ja/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dayluck.net/zh/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dayluck.net/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dayluck.net/vi/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://dayluck.net/th/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://dayluck.net/id/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dayluck.net/privacy.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://dayluck.net/zh/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://dayluck.net/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dayluck.net/ja/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dayluck.net/zh/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dayluck.net/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dayluck.net/vi/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://dayluck.net/th/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://dayluck.net/id/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dayluck.net/privacy.html"/>
     <lastmod>2026-12-28</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
@@ -132,6 +256,52 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://dayluck.net/ja/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dayluck.net/zh/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dayluck.net/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dayluck.net/vi/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://dayluck.net/th/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://dayluck.net/id/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dayluck.net/privacy.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://dayluck.net/vi/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://dayluck.net/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dayluck.net/ja/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dayluck.net/zh/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dayluck.net/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dayluck.net/vi/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://dayluck.net/th/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://dayluck.net/id/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dayluck.net/privacy.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://dayluck.net/th/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://dayluck.net/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dayluck.net/ja/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dayluck.net/zh/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dayluck.net/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dayluck.net/vi/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://dayluck.net/th/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://dayluck.net/id/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dayluck.net/privacy.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://dayluck.net/id/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://dayluck.net/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dayluck.net/ja/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dayluck.net/zh/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dayluck.net/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dayluck.net/vi/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://dayluck.net/th/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://dayluck.net/id/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dayluck.net/privacy.html"/>
     <lastmod>2026-12-28</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
