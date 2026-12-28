@@ -599,7 +599,7 @@ table.ja-pillars .el0{color:#3fbf7f}table.ja-pillars .el1{color:#ff4d5e}table.ja
 .lang-nav a{display:inline-flex;align-items:center;gap:3px;padding:7px 9px;border-radius:99px;border:1px solid var(--line);color:var(--sub);font-size:11px;font-weight:700;text-decoration:none;white-space:nowrap;line-height:1}
 .lang-nav a:hover,.lang-nav a:focus-visible{border-color:var(--red);color:var(--fg)}
 .lang-nav a[aria-current=page]{border-color:var(--red);color:#fff;background:#2a0c14}
-@media (max-width:420px){.logo{font-size:24px}.logo-sub{display:none}.lang-nav{gap:3px}.lang-nav a{padding:6px 7px;font-size:10.5px;gap:2px}}
+@media (max-width:480px){.logo{font-size:24px}.logo-sub{display:none}.lang-nav{gap:2px}.lang-nav a{padding:4px 5px;font-size:10px;gap:1px}}
 
 /* English tweaks: wider label columns for longer words */
 .ja-elbar{grid-template-columns:52px 1fr 54px}
