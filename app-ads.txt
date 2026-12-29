@@ -1,0 +1,3 @@
+# DayLuck (dayluck.net) — AdMob app-ads.txt
+# Publisher ID: pub-2436014514551894 (same Google account as AdSense)
+google.com, pub-2436014514551894, DIRECT, f08c47fec0942fa0
