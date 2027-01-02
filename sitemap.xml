@@ -15,7 +15,7 @@
     <xhtml:link rel="alternate" hreflang="km" href="https://dayluck.net/km/"/>
     <xhtml:link rel="alternate" hreflang="lo" href="https://dayluck.net/lo/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dayluck.net/"/>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -230,7 +230,7 @@
   </url>
   <url>
     <loc>https://dayluck.net/guide.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -695,5 +695,53 @@
     <lastmod>2026-12-29</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://dayluck.net/guide/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://dayluck.net/guide/2027-jeongmi-unse.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://dayluck.net/guide/ilgan-10-characters.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dayluck.net/guide/sipsung-10.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dayluck.net/guide/tarot-major-22.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dayluck.net/guide/gunghap-reading.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dayluck.net/guide/animal-gwansang.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dayluck.net/guide/ohaeng-daily-life.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>
