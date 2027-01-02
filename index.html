@@ -124,6 +124,38 @@
         "@type": "Answer",
         "text": "아니요. 동물관상 사진은 기기 안에서만 분석하며 서버로 보내지 않습니다."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "운세 결과가 다른 사이트와 달라요.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "절입 시각과 시주 경계, 음간의 12운성 셈법 등은 유파와 구현마다 조금씩 다릅니다. 데이럭은 태양의 황경으로 절입 시각을 정밀 계산하고 통설 기준표를 쓰지만, 같은 사주라도 다른 풀이가 나올 수 있습니다. 운세는 재미와 참고용입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "생일을 음력으로 넣어야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "양력으로 넣으시면 됩니다. 음력 생일만 알고 있다면 양력 생일로 바꿔서 입력해 주세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "운세 용어가 어려워요. 어디서 찾아볼 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "사주 가이드(guide.html)에 만세력·60갑자·오행·십성·12운성·신살·타로 용어를 정리해 두었고, 운세 칼럼(guide/)에서 일간 10간, 십성 10가지, 타로 22장, 궁합, 동물관상, 2027 정미년 운세를 더 깊이 풀어 드립니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이름과 생년월일은 어디에 저장되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이용하는 기기의 브라우저 저장소(localStorage)에만 저장되며 운영자의 서버로 전송되지 않습니다. 보관함의 보관한 기록 모두 지우기나 브라우저의 사이트 데이터 삭제로 언제든 지울 수 있습니다."
+      }
     }
   ]
 }
@@ -512,7 +544,7 @@ table.pr-guide{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:6
   :root{color-scheme:light}
   html,body{background:#fff!important}
   body{color:#111!important;font-size:12px}
-  #home,#play,#animal,#ask,#search,#saved,nav#nav,.site-footer,.ad-slot,.lucky,.chips,.wrap,form#f,#back,.go,.pr-tools,.pr-share,.tr-deck,.tr-topics,.tr-actions{display:none!important}
+  #home,#play,#animal,#ask,#search,#saved,#site-guide,.faq,nav#nav,.site-footer,.ad-slot,.lucky,.chips,.wrap,form#f,#back,.go,.pr-tools,.pr-share,.tr-deck,.tr-topics,.tr-actions{display:none!important}
   #detail{display:block!important}
   main{max-width:none!important;margin:0!important;padding:0!important}
   #detail>h2,#detail>p.sub{color:#111!important}
@@ -647,6 +679,26 @@ table.pr-guide{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:6
 .faq details{padding:8px 0;border-bottom:1px solid var(--line)}
 .faq summary{cursor:pointer;font-weight:700;font-size:13.5px;color:var(--fg);list-style-position:outside}
 .faq details p{font-size:12.5px;color:var(--sub);line-height:1.65;margin:4px 0 2px}
+/* ===== 사이트 소개·운세 칼럼(정적 콘텐츠) ===== */
+#site-guide{margin:26px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:13px;line-height:1.75;color:var(--sub)}
+#site-guide h2{font-size:16px;color:var(--fg);margin:22px 0 6px}
+#site-guide h2:first-child{margin-top:0}
+#site-guide p{margin:6px 0}
+#site-guide b{color:var(--fg)}
+#site-guide ol,#site-guide ul{padding-left:18px;margin:6px 0}
+#site-guide li{margin:3px 0}
+#site-guide a{color:var(--fg)}
+.sg-links{display:flex;flex-wrap:wrap;gap:6px 10px;margin:12px 0}
+.sg-links a{font-size:12px;padding:5px 10px;border:1px solid var(--line);border-radius:99px;text-decoration:none;color:var(--sub)}
+.sg-links a:hover{color:var(--fg);border-color:#77747b}
+.sg-cards{display:grid;gap:8px;margin:10px 0}
+.sg-cards a{display:block;background:#0f1012;border:1px solid var(--line);border-radius:14px;padding:11px 13px;text-decoration:none}
+.sg-cards a b{display:block;font-size:13.5px;margin-bottom:2px}
+.sg-cards a span{display:block;font-size:12px;color:var(--sub);line-height:1.6}
+.sg-cards a:hover{border-color:#77747b}
+#site-guide table{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0}
+#site-guide th,#site-guide td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
+#site-guide th{background:#101013;color:var(--sub);white-space:nowrap}
 </style>
 <main>
 <div class="topbar"><div class="logo">홍월<span class="logo-sub">dayluck.net</span></div><div class="topbar-right"><div class="lang-nav" aria-label="언어"><a class="lang-switch" href="/" hreflang="ko" lang="ko" aria-current="page">🇰🇷 한국어</a><a class="lang-switch" href="/ja/" hreflang="ja" lang="ja">🇯🇵 日本語</a><a class="lang-switch" href="/zh/" hreflang="zh-Hant" lang="zh-Hant">🇹🇼 中文</a><a class="lang-switch" href="/en/" hreflang="en" lang="en">🇬🇧 EN</a><a class="lang-switch" href="/vi/" hreflang="vi" lang="vi">🇻🇳 VI</a><a class="lang-switch" href="/th/" hreflang="th" lang="th">🇹🇭 ไทย</a><a class="lang-switch" href="/id/" hreflang="id" lang="id">🇮🇩 ID</a><a class="lang-switch" href="/ms/" hreflang="ms" lang="ms">🇲🇾 MS</a><a class="lang-switch" href="/tl/" hreflang="tl" lang="tl">🇵🇭 TL</a><a class="lang-switch" href="/my/" hreflang="my" lang="my">🇲🇲 MY</a><a class="lang-switch" href="/km/" hreflang="km" lang="km">🇰🇭 KM</a><a class="lang-switch" href="/lo/" hreflang="lo" lang="lo">🇱🇦 LO</a></div><button type="button" class="naver-login-btn" data-naver-login aria-label="네이버로 3초 로그인"><i class="n-mark">N</i>네이버로 3초 로그인</button></div></div>
@@ -691,6 +743,56 @@ table.pr-guide{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:6
  <span class="ad-label">광고</span>
  <div class="ad-box" id="ad-footer"></div>
 </div>
+<!-- ══════════ 정적 소개·운세 해설 (검색·심사용 본문) ══════════ -->
+<section id="site-guide" aria-label="데이럭 소개와 운세 해설">
+ <h2>데이럭(DayLuck) 오늘의운세타로란?</h2>
+ <p>데이럭은 태어난 날과 시간만으로 <b>오늘의 기운</b>, <b>무료 사주풀이</b>, <b>2027 정미년(丁未) 신년운세</b>, <b>타로 3장</b>, <b>궁합</b>, <b>띠별·별자리 운세</b>, <b>동물관상</b>을 펼쳐 보는 무료 운세 웹앱입니다. 절기(입춘·경칩 등)의 정확한 시각을 기준으로 만세력 여덟 글자를 세우고, 천간·지지·오행·십성·12운성·신살을 전통 기준표로 계산합니다.</p>
+ <p>회원가입도 결제도 필요 없습니다. 오늘의 기운부터 정밀 사주 리포트, 정밀 궁합 리포트, PDF 인쇄·저장까지 모든 풀이를 100% 무료로, 횟수 제한 없이 볼 수 있습니다. 입력한 이름·생년월일·태어난 시간은 서버로 전송되지 않고 이용하는 기기의 브라우저에만 저장됩니다.</p>
+
+ <h2>이 사이트에서 할 수 있는 일</h2>
+ <table>
+  <tr><th>메뉴</th><th>내용</th></tr>
+  <tr><td>월령 · 오늘의 기운</td><td>오늘의 점수와 핵심 풀이, 타고난 사주 여섯~여덟 글자, 일간 기질, 음양·오행 분포</td></tr>
+  <tr><td>연리 · 두 사람의 궁합</td><td>띠·별자리·일간·일지와 오행 보완도, 정밀 궁합 리포트(재물·결혼·연애·소통 4영역)</td></tr>
+  <tr><td>홍연 · 사랑 / 금맥 · 재물 / 청명 · 건강 / 등룡 · 사업</td><td>주제별 오늘의 흐름과 행운의 열쇠, 시간대별 운세</td></tr>
+  <tr><td>타로운세 · 타로 3장</td><td>메이저 아르카나 22장으로 과거·현재·미래 3장 스프레드와 종합 리딩</td></tr>
+  <tr><td>동물관상</td><td>사진 한 장으로 150종 동물 중 닮은 동물 찾기 (사진은 기기 안에서만 분석)</td></tr>
+  <tr><td>정밀 사주 리포트</td><td>십성·지장간·12운성·신살, 용신 처방, 2027 정미년 12개월 월별 운세, 10년 대운, PDF 저장</td></tr>
+ </table>
+
+ <h2>운세 결과, 이렇게 읽으면 좋아요</h2>
+ <ol>
+  <li><b>점수보다 이유를 보세요</b> — 점수는 같은 날 같은 사람에게 늘 같은 값이 나오는 재미 요소입니다. 그 아래에 적힌 오행·십성 풀이가 읽을거리입니다.</li>
+  <li><b>내 사주 여덟 글자를 먼저 확인하세요</b> — 일간(나)과 월지(계절)를 알면 다른 풀이도 훨씬 쉽게 이해됩니다.</li>
+  <li><b>한 번에 하나씩</b> — 오늘의 기운, 궁합, 타로 중 궁금한 것부터 하나 골라 차분히 읽어 보세요.</li>
+  <li><b>운세는 재미와 참고로</b> — 의료·법률·재무 같은 중요한 결정은 전문가와 상의하세요.</li>
+ </ol>
+
+ <h2>운세는 어떻게 계산되나요?</h2>
+ <p>양력 생년월일을 60갑자 일진으로 바꾸고, 태양의 황경(太陽黃經)을 계산해 구한 절입 시각으로 년주와 월주를 정합니다. 태어난 시간을 고르면 시주를 더해 여덟 글자가 되고, 여기에서 오행의 분포, 십성(비견·겁재·식신·상관·편재·정재·편관·정관·편인·정인), 지장간, 12운성, 신살(도화·역마·화개·천을귀인·문창귀인·홍염·양인·백호·괴강)을 전통 기준표로 계산합니다. 자세한 용어와 계산 방식은 <a href="guide.html">사주 가이드</a>에 정리해 두었습니다.</p>
+
+ <h2>운세 칼럼 — 직접 쓰고 정리한 해설</h2>
+ <p>사주와 타로를 처음 보는 분들을 위해 홍월 사주가 직접 쓰고 정리한 해설입니다. 궁금한 주제부터 하나씩 읽어 보세요.</p>
+ <div class="sg-cards">
+  <a href="guide/2027-jeongmi-unse.html"><b>2027 정미년(丁未) 신년운세 총정리</b><span>정미의 간지 의미, 오행의 공기, 열두 띠별 흐름, 열두 달의 리듬과 한 해를 보내는 다섯 가지</span></a>
+  <a href="guide/ilgan-10-characters.html"><b>일간 10간 깊이 읽기 — 갑목부터 계수까지</b><span>내 사주의 '나'를 뜻하는 일간 열 가지 기질과 강점, 주의점, 어울리는 습관</span></a>
+  <a href="guide/sipsung-10.html"><b>십성 10가지 — 비견에서 정인까지</b><span>성격과 재능, 재물과 관계를 읽는 열 개의 이름과 겹쳐 나올 때의 모습</span></a>
+  <a href="guide/tarot-major-22.html"><b>타로 메이저 아르카나 22장 해석</b><span>정·역방향 키워드와 한 줄 해석, 과거·현재·미래 3장 스프레드 읽는 법</span></a>
+  <a href="guide/gunghap-reading.html"><b>궁합 보는 법 — 띠·별자리·일간·일지</b><span>육합·삼합·충·형·해, 별자리 네 원소, 일간 오행 25조합과 네 영역 점수</span></a>
+  <a href="guide/animal-gwansang.html"><b>동물관상이란? 150종 동물과 촬영 팁</b><span>사진이 기기 안에서 분석되는 원리, 150종 분류, 결과가 잘 나오는 사진 고르기</span></a>
+  <a href="guide/ohaeng-daily-life.html"><b>오행 균형과 일상 습관</b><span>목·화·토·금·수, 부족한 기운을 채우는 현실적인 습관과 개운법의 의미</span></a>
+  <a href="guide/"><b>운세 칼럼 전체 보기 →</b><span>사주·타로·궁합·동물관상 해설 모음</span></a>
+ </div>
+
+ <div class="sg-links">
+  <a href="guide/">운세 칼럼</a>
+  <a href="guide.html">사주 가이드</a>
+  <a href="about.html">서비스 소개</a>
+  <a href="terms.html">이용약관</a>
+  <a href="privacy.html">개인정보처리방침</a>
+ </div>
+ <p style="font-size:11.5px">운세는 재미와 참고용이며, 의료·법률·재무 등 전문 상담을 대신하지 않습니다. 문의: ksw860@naver.com (울프밀리터리 · 대표 김상완)</p>
+</section>
 <section class="faq" id="faq" aria-label="자주 묻는 질문">
  <h2>자주 묻는 질문</h2>
  <details><summary>데이럭 오늘의운세타로는 무료인가요?</summary><p>네. 오늘의운세, 사주풀이, 무료타로 3장, 궁합, 동물관상 등 모든 풀이를 100% 무료로 볼 수 있습니다.</p></details>
@@ -698,9 +800,14 @@ table.pr-guide{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:6
  <details><summary>2027 신년운세는 무엇을 알려 주나요?</summary><p>2027년 정미년(丁未)의 큰 흐름과 12개월 월별 운세, 10년 대운, 연령대별 흐름을 알려 드립니다.</p></details>
  <details><summary>무료타로·궁합·동물관상도 볼 수 있나요?</summary><p>네. 무료타로는 메이저 아르카나 22장으로 과거·현재·미래 3장 스프레드를 보고, 궁합은 두 사람의 띠·별자리와 사주 8관점을 풀어 드리며, 동물관상은 사진으로 150종 동물 중 닮은 동물을 찾아 드립니다.</p></details>
  <details><summary>동물관상 사진은 서버로 전송되나요?</summary><p>아니요. 동물관상 사진은 기기 안에서만 분석하며 서버로 보내지 않습니다.</p></details>
+ <details><summary>운세 결과가 다른 사이트와 달라요.</summary><p>절입 시각과 시주 경계(23시 전후), 음간의 12운성 셈법 등은 유파와 구현마다 조금씩 다릅니다. 데이럭은 태양의 황경으로 절입 시각을 정밀 계산하고 통설 기준표를 쓰지만, 같은 사주라도 다른 풀이가 나올 수 있습니다. 운세는 재미와 참고용입니다.</p></details>
+ <details><summary>생일을 음력으로 넣어야 하나요?</summary><p>양력으로 넣으시면 됩니다. 음력 생일만 알고 있다면 양력 생일로 바꿔서 입력해 주세요.</p></details>
+ <details><summary>운세 용어가 어려워요. 어디서 찾아볼 수 있나요?</summary><p><a href="guide.html">사주 가이드</a>에 만세력·60갑자·오행·십성·12운성·신살·타로 용어를 정리해 두었고, <a href="guide/">운세 칼럼</a>에서 일간 10간, 십성 10가지, 타로 22장, 궁합, 동물관상, 2027 정미년 운세를 더 깊이 풀어 드립니다.</p></details>
+ <details><summary>이름과 생년월일은 어디에 저장되나요?</summary><p>이용하는 기기의 브라우저 저장소(localStorage)에만 저장되며 운영자의 서버로 전송되지 않습니다. 보관함의 ‘보관한 기록 모두 지우기’나 브라우저의 사이트 데이터 삭제로 언제든 지울 수 있습니다. 네이버 로그인은 선택 사항이며, 로그인하지 않아도 모든 풀이를 무료로 이용할 수 있습니다.</p></details>
 </section>
 <footer class="site-footer">
  <div class="foot-links" role="navigation" aria-label="사이트 안내">
+  <a href="guide/">운세 칼럼</a>
   <a href="guide.html">사주 가이드</a>
   <a href="about.html">소개</a>
   <a href="terms.html">이용약관</a>
